@@ -88,7 +88,7 @@ class LogSweepTest {
         Path p = Path.of("").toAbsolutePath();
         while (p != null) {
             if (Files.isDirectory(p.resolve("common").resolve("src").resolve("main").resolve("java"))
-                    && Files.exists(p.resolve("settings.gradle"))) {
+                    && Files.exists(p.resolve("settings.gradle.kts"))) {
                 return p;
             }
             p = p.getParent();
