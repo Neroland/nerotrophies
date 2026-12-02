@@ -42,6 +42,11 @@ bytecode for 1.20.5-1.21.x, Java 17 for 1.20-1.20.4.
 Every build script is Kotlin DSL: `settings.gradle.kts`, `stonecutter.gradle.kts` (the real root script; there is no
 root `build.gradle.kts`) and each loader's `build.gradle.kts`, which is the central script for all of its nodes.
 
+The scripts apply the `za.co.neroland.*` convention plugins from
+[neroland-gradle](https://github.com/Neroland/neroland-gradle) (`settings`, `controller`, `neoforge`, `forge`, `fabric`)
+and hold only what this mod does differently, through the `neroland { }` extension. Change shared build behaviour in
+neroland-gradle, not here; plugin and loader-tool versions are pinned there.
+
 Never run a plain `build`: the root `:fabric`, `:forge` and `:neoforge` projects are vestigial containers. Build
 the cells explicitly, 26.x first, then 1.21.11 down to 1.21.1:
 

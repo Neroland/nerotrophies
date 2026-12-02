@@ -6,6 +6,13 @@ All notable changes to NeroTrophies are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.4.2] - 2026-12-02
+
+### Changed
+
+- Build: the Gradle scripts now apply the shared Neroland convention plugins (`za.co.neroland.*`, neroland-gradle
+  0.1.0) and keep only what NeroTrophies does differently. The jars' contents are unchanged.
+
 ## [0.4.1] - 2026-12-01
 
 ### Changed
