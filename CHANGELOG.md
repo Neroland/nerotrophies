@@ -6,6 +6,18 @@ All notable changes to NeroTrophies are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-05
+
+### Changed
+
+- Award cards (trophy earned, collection complete, and the retroactive summary) now appear in the top-left corner
+  instead of the vanilla toast corner. They go through Neroland Core's shared HUD notification stack, so they
+  stack with other Nero mods' notifications, such as NeroQuests' unlock cards, instead of overlapping them. The
+  card looks the same; the stack's corner, card count and on/off switch are Neroland Core client settings.
+- Requires Neroland Core 1.28.0.
+- Build: NeoForge 21.1.268, 26.1.2.130, 26.2.0.95 and 26.3.0.119; Forge 26.3-66.1.9; Fabric API 0.92.13+1.20.1,
+  0.116.19+1.21.1, 0.141.7+1.21.11, 0.155.4+26.1.2, 0.161.1+26.2 and 0.169.0+26.3.
+
 ## [0.4.3] - 2026-12-03
 
 ### Changed
