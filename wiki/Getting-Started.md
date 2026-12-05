@@ -8,8 +8,10 @@ all you need. Every other Nero mod you install adds its own trophies automatical
 ## 2. Earn something
 
 Play. Trophies are awarded when you do things: reach a new world, build a machine, tame a creature, defeat a boss,
-finish a quest chain. A small toast and a sound tell you when one lands, and its tier sets the sound and the toast
-style (see [Tiers](Tiers)).
+finish a quest chain. A small card in the top-left corner and a sound tell you when one lands, and its tier sets the
+sound and the card's style (see [Tiers](Tiers)). The card shares Neroland Core's notification stack with the other
+Nero mods, so it stacks with, for example, NeroQuests' unlock cards instead of covering them. To move the stack to
+the top right, or hide it, see Neroland Core's `hudNotificationsCorner` and `hudNotificationsEnabled` settings.
 
 Work you did before NeroTrophies was installed usually counts too: when you log in, the server quietly checks your
 advancements, statistics, milestones and the items you hold, and records the trophies you already deserve. Those

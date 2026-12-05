@@ -2,13 +2,13 @@ package za.co.neroland.nerotrophies.client.toast;
 
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.gui.components.toasts.Toast;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 
 import org.jetbrains.annotations.Nullable;
 
+import za.co.neroland.nerolandcore.client.notify.HudNotification;
 import za.co.neroland.nerolandcore.trophy.TrophyTier;
 
 import za.co.neroland.nerotrophies.block.Trims;
@@ -22,12 +22,14 @@ import za.co.neroland.nerotrophies.network.RecordPayload;
 import za.co.neroland.nerotrophies.registry.TrophyIds;
 
 /**
- * The award toast: the vanilla 160x32 footprint, drawn in code so the frame
- * can animate, with the medallions, pip cells and sheen mask from {@code trophy_toast.png}. Three kinds: a trophy earned (per tier), a collection completed, and the retroactive summary (no sound, no sheen).
- * The title and icon are looked up at draw time from the player's own record, which arrives just after the toast, so
+ * The award card: 160x32, drawn in code so the frame can animate, with the medallions, pip cells and sheen mask from
+ * {@code trophy_toast.png}. Three kinds: a trophy earned (per tier), a collection completed, and the retroactive
+ * summary (no sound, no sheen). It is shown through Neroland Core's shared HUD notification stack (top left by
+ * default), which places, slides and times it; this class only paints it.
+ * The title and icon are looked up at draw time from the player's own record, which arrives just after the card, so
  * a hidden trophy's real title only ever reaches its earner. Client only.
  */
-public final class AwardToast implements Toast {
+public final class AwardToast {
 
     public static final Identifier SHEET = TrophyIds.id("textures/gui/trophy_toast.png");
     private static final int SHEET_W = 128;
@@ -48,10 +50,6 @@ public final class AwardToast implements Toast {
     private final int count;
     private final long durationMs;
 
-    //? if >=1.21.2 {
-    private Toast.Visibility visibility = Toast.Visibility.SHOW;
-    //?}
-
     public AwardToast(AwardToastPayload payload) {
         this.kind = payload.kind();
         this.id = payload.id();
@@ -60,7 +58,7 @@ public final class AwardToast implements Toast {
         this.durationMs = duration(this.kind, this.tier);
     }
 
-    /** Time on screen: bronze, silver 5 s; gold 6 s; nero 7 s; collection 7 s; summary 5 s. */
+    /** Time fully on screen: bronze, silver 5 s; gold 6 s; nero 7 s; collection 7 s; summary 5 s. */
     static long duration(byte kind, @Nullable TrophyTier tier) {
         if (kind == AwardToastPayload.KIND_COLLECTION) {
             return 7000L;
@@ -75,49 +73,12 @@ public final class AwardToast implements Toast {
         };
     }
 
-    // ---- the per-line Toast contract ------------------------------------------------------------------------------
-
-    //? if >=1.21.2 {
-    @Override
-    public Toast.Visibility getWantedVisibility() {
-        return this.visibility;
-    }
-
-    @Override
-    public void update(net.minecraft.client.gui.components.toasts.ToastManager manager, long visibleFor) {
-        this.visibility = visibleFor >= this.durationMs * manager.getNotificationDisplayTimeMultiplier()
-                ? Toast.Visibility.HIDE : Toast.Visibility.SHOW;
-    }
-    //?}
-
-    //? if >=26.1 {
-    @Override
-    public void extractRenderState(GuiGraphicsExtractor g, Font font, long visibleFor) {
-        this.draw(g, font, visibleFor);
-    }
-    //?} else if >=1.21.2 {
-    /*@Override
-    public void render(GuiGraphicsExtractor g, Font font, long visibleFor) {
-        this.draw(g, font, visibleFor);
-    }
-    *///?} else {
-    /*@Override
-    public Toast.Visibility render(GuiGraphicsExtractor g,
-            net.minecraft.client.gui.components.toasts.ToastComponent component, long visibleFor) {
-        this.draw(g, component.getMinecraft().font, visibleFor);
-        return visibleFor >= this.durationMs * component.getNotificationDisplayTimeMultiplier()
-                ? Toast.Visibility.HIDE : Toast.Visibility.SHOW;
-    }
-    *///?}
-
-    @Override
-    public int width() {
-        return WIDTH;
-    }
-
-    @Override
-    public int height() {
-        return HEIGHT;
+    /** The card for Core's notification stack. */
+    public HudNotification notification() {
+        return HudNotification.builder(za.co.neroland.nerotrophies.NeroTrophiesCommon.MOD_ID)
+                .duration(this.durationMs)
+                .painter(WIDTH, HEIGHT, (g, font, ageMs, more) -> this.draw(g, font, ageMs))
+                .build();
     }
 
     // ---- drawing --------------------------------------------------------------------------------------------------

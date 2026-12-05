@@ -1,7 +1,8 @@
 package za.co.neroland.nerotrophies.client.toast;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.components.toasts.Toast;
+
+import za.co.neroland.nerolandcore.client.notify.NeroNotifications;
 
 import za.co.neroland.nerotrophies.client.net.ClientTrophyNet;
 import za.co.neroland.nerotrophies.client.particle.TrophyParticles;
@@ -9,7 +10,8 @@ import za.co.neroland.nerotrophies.network.AwardToastPayload;
 
 /**
  * Award feedback, shared by every loader: subscribes to the {@code award_toast} hook (contract 2C section 4) and, for
- * each payload the server sent this earner, shows the toast, plays the tier or collection sound and spawns the burst.
+ * each payload the server sent this earner, posts the award card to Neroland Core's shared HUD notification stack
+ * (top left by default), plays the tier or collection sound and spawns the burst.
  * The retroactive summary shows its toast only: no per-trophy sound and no burst. Each loader's
  * feedback glue calls {@link #init} once on the physical client and {@link #tick} at the end of every client tick.
  */
@@ -39,7 +41,7 @@ public final class AwardFeedback {
         if (mc.player == null) {
             return;
         }
-        show(new AwardToast(payload));
+        NeroNotifications.post(new AwardToast(payload).notification());
         switch (payload.kind()) {
             case AwardToastPayload.KIND_TROPHY -> {
                 if (payload.tier() != null) {
@@ -55,16 +57,5 @@ public final class AwardFeedback {
                 // Retroactive summary: the toast alone.
             }
         }
-    }
-
-    private static void show(Toast toast) {
-        Minecraft mc = Minecraft.getInstance();
-        //? if >=26.2 {
-        mc.gui.toastManager().addToast(toast);
-        //?} else if >=1.21.2 {
-        /*mc.getToastManager().addToast(toast);
-        *///?} else {
-        /*mc.getToasts().addToast(toast);
-        *///?}
     }
 }
