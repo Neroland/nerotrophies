@@ -7,7 +7,7 @@ for milestones from every Nero mod, awards **trophies** defined in JSON, and giv
 pedestals and cabinets so a base becomes a record of what its owner has done across the ecosystem. The trophy
 registry and API live in Neroland Core; this mod is the provider, the store and the blocks.
 
-**Status: 0.0.1-alpha.1 — empty scaffold.** One entry class per loader, common init, the creative tab, config and
+**Status: 0.5.1 — empty scaffold.** One entry class per loader, common init, the creative tab, config and
 opt-out telemetry. No content, no store, no network payloads yet.
 
 ## Repository layout

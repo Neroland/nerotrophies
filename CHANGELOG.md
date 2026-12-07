@@ -6,6 +6,19 @@ All notable changes to NeroTrophies are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.5.1] - 2026-12-07
+
+### Fixed
+
+- Crash reporting could crash the game: when another mod logged an error whose exception chain loops back on
+  itself, the log listener followed the loop until the stack overflowed and the log call threw. It now walks each
+  chain once, stops after 64 exceptions, and never lets its own failure reach the code that was logging.
+- The check that skips other mods' mixin failures stops after 32 causes, so a looping cause chain cannot hang it.
+
+### Changed
+
+- Dependencies: Neroland Core 1.29.0, neroland-gradle 0.2.1.
+
 ## [0.5.0] - 2026-12-05
 
 ### Changed
