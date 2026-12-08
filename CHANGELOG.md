@@ -6,6 +6,16 @@ All notable changes to NeroTrophies are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-08
+
+### Added
+
+- Minecraft 26.4 on NeoForge and Fabric. Forge has not released 26.4 yet, so there is no Forge 26.4 jar for now.
+
+### Changed
+
+- Dependencies: Neroland Core 1.30.0, Forge 26.2-65.1.7, Forge 26.3-66.1.11, the Neroland convention plugins 0.3.0.
+
 ## [0.5.0] - 2026-12-05
 
 ### Changed
