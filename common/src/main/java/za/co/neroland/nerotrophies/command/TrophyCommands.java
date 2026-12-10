@@ -13,7 +13,13 @@ import com.mojang.brigadier.suggestion.SuggestionProvider;
 
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+//? if >=26.4 {
+/*import net.minecraft.commands.suggestions.SuggestionContext;
+import net.minecraft.server.permissions.PermissionCheck;
+import net.minecraft.server.permissions.Permissions;
+*///?} else {
 import net.minecraft.commands.SharedSuggestionProvider;
+//?}
 import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.commands.arguments.IdentifierArgument;
 import net.minecraft.network.chat.ClickEvent;
@@ -50,7 +56,11 @@ public final class TrophyCommands {
     private static final List<Consumer<LiteralArgumentBuilder<CommandSourceStack>>> EXTENSIONS = new ArrayList<>();
 
     private static final SuggestionProvider<CommandSourceStack> TROPHIES = (c, b) ->
+            //? if >=26.4 {
+            /*SuggestionContext.suggestResource(
+            *///?} else {
             SharedSuggestionProvider.suggestResource(
+            //?}
                     TrophyApi.definitions(c.getSource().getServer()).trophies().keySet(), b);
 
     private TrophyCommands() {
@@ -69,22 +79,38 @@ public final class TrophyCommands {
                 .then(Commands.literal("list")
                         .executes(c -> listOwn(c))
                         .then(Commands.argument("player", EntityArgument.player())
+                                //? if >=26.4 {
+                                /*.requires(Commands.hasPermission(new PermissionCheck.Require(Permissions.COMMANDS_GAMEMASTER)))
+                                *///?} else {
                                 .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+                                //?}
                                 .executes(c -> listOther(c, EntityArgument.getPlayer(c, "player")))))
                 .then(Commands.literal("award")
+                        //? if >=26.4 {
+                        /*.requires(Commands.hasPermission(new PermissionCheck.Require(Permissions.COMMANDS_GAMEMASTER)))
+                        *///?} else {
                         .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+                        //?}
                         .then(Commands.argument("player", EntityArgument.player())
                                 .then(Commands.argument("trophy", IdentifierArgument.id()).suggests(TROPHIES)
                                         .executes(c -> award(c, EntityArgument.getPlayer(c, "player"),
                                                 IdentifierArgument.getId(c, "trophy"))))))
                 .then(Commands.literal("revoke")
+                        //? if >=26.4 {
+                        /*.requires(Commands.hasPermission(new PermissionCheck.Require(Permissions.COMMANDS_GAMEMASTER)))
+                        *///?} else {
                         .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+                        //?}
                         .then(Commands.argument("player", EntityArgument.player())
                                 .then(Commands.argument("trophy", IdentifierArgument.id()).suggests(TROPHIES)
                                         .executes(c -> revoke(c, EntityArgument.getPlayer(c, "player"),
                                                 IdentifierArgument.getId(c, "trophy"))))))
                 .then(Commands.literal("reload")
+                        //? if >=26.4 {
+                        /*.requires(Commands.hasPermission(new PermissionCheck.Require(Permissions.COMMANDS_GAMEMASTER)))
+                        *///?} else {
                         .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+                        //?}
                         .executes(TrophyCommands::reload))
                 .then(Commands.literal("announce")
                         .then(Commands.literal("on").executes(c -> toggle(c, true, true)))
@@ -95,7 +121,9 @@ public final class TrophyCommands {
                 .then(Commands.literal("export")
                         .executes(c -> export(c, c.getSource().getPlayerOrException(), true))
                         .then(Commands.argument("player", EntityArgument.player())
-                                //? if >=1.21.11 {
+                                //? if >=26.4 {
+                                /*.requires(Commands.hasPermission(new PermissionCheck.Require(Permissions.COMMANDS_ADMIN)))
+                                *///?} else if >=1.21.11 {
                                 .requires(Commands.hasPermission(Commands.LEVEL_ADMINS))
                                 //?} else {
                                 /*.requires(s -> s.hasPermission(Commands.LEVEL_ADMINS))

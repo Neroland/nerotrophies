@@ -91,11 +91,19 @@ public class CabinetMenu extends AbstractContainerMenu {
         }
         for (int row = 0; row < 3; row++) {
             for (int col = 0; col < 9; col++) {
+                //? if >=26.4 {
+                /*this.addSlot(new Slot(inventory, 9 + row * 9 + col, 8 + col * 18, 104 + row * 18, Slot.Section.INVENTORY));
+                *///?} else {
                 this.addSlot(new Slot(inventory, 9 + row * 9 + col, 8 + col * 18, 104 + row * 18));
+                //?}
             }
         }
         for (int col = 0; col < 9; col++) {
+            //? if >=26.4 {
+            /*this.addSlot(new Slot(inventory, col, 8 + col * 18, 162, Slot.Section.HOTBAR));
+            *///?} else {
             this.addSlot(new Slot(inventory, col, 8 + col * 18, 162));
+            //?}
         }
         this.addDataSlots(data);
     }
@@ -235,7 +243,11 @@ public class CabinetMenu extends AbstractContainerMenu {
     /** A cabinet slot: one item of any kind (only genuine trophies count toward the collection). */
     static final class DisplaySlot extends Slot {
         DisplaySlot(Container container, int index, int x, int y) {
+            //? if >=26.4 {
+            /*super(container, index, x, y, Slot.Section.CONTAINER);
+            *///?} else {
             super(container, index, x, y);
+            //?}
         }
 
         @Override

@@ -46,6 +46,11 @@ public final class AwardSounds {
 
     /** Plays {@code sound} as a UI sound (non-positional) on this client. */
     public static void play(SoundEvent sound) {
+        //? if >=26.4 {
+        /*Minecraft.getInstance().getSoundManager()
+                .play(SimpleSoundInstance.forUI(net.minecraft.core.Holder.direct(sound), 1.0F, 1.0F));
+        *///?} else {
         Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(sound, 1.0F, 1.0F));
+        //?}
     }
 }

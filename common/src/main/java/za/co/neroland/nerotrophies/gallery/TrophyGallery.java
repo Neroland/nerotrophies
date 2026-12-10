@@ -45,7 +45,10 @@ public final class TrophyGallery {
 
     /** Operator check. */
     private static boolean allowed(CommandSourceStack source) {
-        //? if >=1.21.11 {
+        //? if >=26.4 {
+        /*return Commands.hasPermission(new net.minecraft.server.permissions.PermissionCheck.Require(
+                net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER)).test(source);
+        *///?} else if >=1.21.11 {
         return Commands.hasPermission(Commands.LEVEL_GAMEMASTERS).test(source);
         //?} else {
         /*return source.hasPermission(Commands.LEVEL_GAMEMASTERS);

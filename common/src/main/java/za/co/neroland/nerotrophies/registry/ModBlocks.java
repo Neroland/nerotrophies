@@ -4,7 +4,11 @@ import java.util.function.Function;
 
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.block.Block;
+//? if >=26.4 {
+/*import net.minecraft.world.level.block.sounds.BlockSoundSets;
+*///?} else {
 import net.minecraft.world.level.block.SoundType;
+//?}
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 
@@ -32,7 +36,11 @@ public final class ModBlocks {
             RegistrationProvider.get(Registries.BLOCK, NeroTrophiesCommon.MOD_ID);
 
     public static final RegistryEntry<Block> TROPHY = BLOCKS.register(TrophyIds.TROPHY,
+            //? if >=26.4 {
+            /*key -> new TrophyBlock(PropertiesCompat.block(key).strength(0.8F).sound(BlockSoundSets.METAL).noOcclusion()));
+            *///?} else {
             key -> new TrophyBlock(PropertiesCompat.block(key).strength(0.8F).sound(SoundType.METAL).noOcclusion()));
+            //?}
     public static final RegistryEntry<Block> DISPLAY_PEDESTAL = display(TrophyIds.DISPLAY_PEDESTAL,
             DisplayPedestalBlock::new);
     public static final RegistryEntry<Block> TROPHY_CABINET = display(TrophyIds.TROPHY_CABINET,
@@ -40,7 +48,11 @@ public final class ModBlocks {
     public static final RegistryEntry<Block> WALL_CABINET = display(TrophyIds.WALL_CABINET, WallCabinetBlock::new);
     public static final RegistryEntry<Block> TROPHY_PLAQUE = display(TrophyIds.TROPHY_PLAQUE, TrophyPlaqueBlock::new);
     public static final RegistryEntry<Block> TROPHY_SPOTLIGHT = BLOCKS.register(TrophyIds.TROPHY_SPOTLIGHT,
+            //? if >=26.4 {
+            /*key -> new TrophySpotlightBlock(PropertiesCompat.block(key).strength(0.8F).sound(BlockSoundSets.METAL)
+            *///?} else {
             key -> new TrophySpotlightBlock(PropertiesCompat.block(key).strength(0.8F).sound(SoundType.METAL)
+            //?}
                     .noOcclusion().lightLevel(state -> 14)));
 
     private ModBlocks() {
@@ -48,7 +60,11 @@ public final class ModBlocks {
 
     private static RegistryEntry<Block> display(String id, Function<BlockBehaviour.Properties, Block> factory) {
         return BLOCKS.register(id, key -> factory.apply(PropertiesCompat.block(key).strength(1.5F)
+                //? if >=26.4 {
+                /*.sound(BlockSoundSets.METAL).noOcclusion().lightLevel(ModBlocks::glow)));
+                *///?} else {
                 .sound(SoundType.METAL).noOcclusion().lightLevel(ModBlocks::glow)));
+                //?}
     }
 
     private static int glow(BlockState state) {
