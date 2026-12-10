@@ -8,6 +8,7 @@ All notable changes to NeroTrophies are documented here. The format follows
 
 ### Changed
 
+- Store page: drop the out-of-date alpha and beta labels.
 - Store page: the NeroLink app is out of beta, so the description now links to the app instead of the beta sign-up.
 
 ## [0.6.1] - 2026-12-10
