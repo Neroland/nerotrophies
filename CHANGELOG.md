@@ -17,7 +17,7 @@ All notable changes to NeroTrophies are documented here. The format follows
 
 ### Changed
 
-- Dependencies: Neroland Core 1.29.0, neroland-gradle 0.2.1.
+- Dependencies: Neroland Core 1.30.1, neroland-gradle 0.3.0.
 
 ## [0.5.0] - 2026-12-05
 
