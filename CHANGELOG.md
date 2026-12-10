@@ -13,6 +13,13 @@ All notable changes to NeroTrophies are documented here. The format follows
 - Minecraft 26.4: trophies show their tier sprite again. 26.4 moved item model `select` properties into a client
   registry, so `nerotrophies:trophy_tier` was never registered and the trophy item model failed to load. Each loader
   now registers the property there on 26.4; older versions are unchanged.
+- Minecraft 26.4: creating or loading a world no longer stops on "Preparing for world creation". 26.4 rejects
+  Brigadier's own suggestion providers when it builds the command tree, and the trophy tab completion used one. It now
+  goes through Neroland Core's `CommandArguments.suggest`, which picks the right kind for each Minecraft version.
+
+### Changed
+
+- Dependencies: Neroland Core 1.32.0.
 
 ## [0.6.1] - 2026-12-10
 
