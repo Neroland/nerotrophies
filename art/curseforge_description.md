@@ -14,8 +14,6 @@ NeroTrophies is the **achievement layer** of the Neroland ecosystem. It listens 
 
 Built on **Neroland Core**, the only mod it requires. Every other Nero mod is optional: its trophies simply appear when it is installed.
 
-*(Beta — 0.1.0-beta.1, the first feature release.)*
-
 ---
 
 ## What it adds
