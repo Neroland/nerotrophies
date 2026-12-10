@@ -6,7 +6,7 @@ All notable changes to NeroTrophies are documented here. The format follows
 
 ## [Unreleased]
 
-## [0.5.1] - 2026-12-07
+## [0.6.1] - 2026-12-10
 
 ### Fixed
 
@@ -17,7 +17,18 @@ All notable changes to NeroTrophies are documented here. The format follows
 
 ### Changed
 
-- Dependencies: Neroland Core 1.30.1, neroland-gradle 0.3.0.
+- Dependencies: Neroland Core 1.31.1.
+
+## [0.6.0] - 2026-12-08
+
+### Added
+
+- Minecraft 26.4 on NeoForge, Fabric and Forge.
+- The code is updated for the Minecraft 26.4 API (block sound sets, menu slot sections, the new screen, command permission and client registry calls).
+
+### Changed
+
+- Dependencies: Forge 26.4-67.0.0, NeoForge 26.4.0.4-beta, Fabric API 0.169.3+26.4, Neroland Core 1.31.0, Forge 26.2-65.1.7, Forge 26.3-66.1.11, the Neroland convention plugins 0.3.0.
 
 ## [0.5.0] - 2026-12-05
 

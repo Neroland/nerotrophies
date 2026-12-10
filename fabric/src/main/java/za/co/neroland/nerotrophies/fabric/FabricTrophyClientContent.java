@@ -12,7 +12,9 @@ import net.fabricmc.fabric.api.client.rendering.v1.BlockColorRegistry;
 /*import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.fabricmc.fabric.api.client.rendering.v1.ColorProviderRegistry;
 *///?}
+//? if <26.4 {
 import net.fabricmc.fabric.api.client.rendering.v1.BlockEntityRendererRegistry;
+//?}
 import net.minecraft.client.gui.screens.MenuScreens;
 
 import za.co.neroland.nerotrophies.client.render.CabinetRenderer;
@@ -41,6 +43,15 @@ public final class FabricTrophyClientContent {
 
     public static void register() {
         TrophyRenderClient.init();
+        //? if >=26.4 {
+        /*blockEntityRenderer(ModBlockEntities.TROPHY.get(), ctx -> new TrophyRenderer());
+        blockEntityRenderer(ModBlockEntities.DISPLAY_PEDESTAL.get(), ctx -> new PedestalRenderer());
+        blockEntityRenderer(ModBlockEntities.TROPHY_CABINET.get(), ctx -> new CabinetRenderer());
+        blockEntityRenderer(ModBlockEntities.WALL_CABINET.get(), ctx -> new CabinetRenderer());
+        blockEntityRenderer(ModBlockEntities.TROPHY_PLAQUE.get(), ctx -> new PlaqueRenderer());
+        menuScreen(ModMenuTypes.TROPHY_CABINET.get(), TrophyCabinetScreen::new);
+        menuScreen(ModMenuTypes.WALL_CABINET.get(), TrophyCabinetScreen::new);
+        *///?} else {
         BlockEntityRendererRegistry.register(ModBlockEntities.TROPHY.get(), ctx -> new TrophyRenderer());
         BlockEntityRendererRegistry.register(ModBlockEntities.DISPLAY_PEDESTAL.get(), ctx -> new PedestalRenderer());
         BlockEntityRendererRegistry.register(ModBlockEntities.TROPHY_CABINET.get(), ctx -> new CabinetRenderer());
@@ -48,6 +59,7 @@ public final class FabricTrophyClientContent {
         BlockEntityRendererRegistry.register(ModBlockEntities.TROPHY_PLAQUE.get(), ctx -> new PlaqueRenderer());
         MenuScreens.register(ModMenuTypes.TROPHY_CABINET.get(), TrophyCabinetScreen::new);
         MenuScreens.register(ModMenuTypes.WALL_CABINET.get(), TrophyCabinetScreen::new);
+        //?}
         //? if >=26.1 {
         BlockColorRegistry.register(List.copyOf(DisplayTints.sources()), DisplayTints.blocks());
         //?} else {
@@ -67,6 +79,32 @@ public final class FabricTrophyClientContent {
         ClientTickEvents.END_CLIENT_TICK.register(mc -> TrophyRenderClient.tick());
     }
 
+    //? if >=26.4 {
+    /*// 26.4 keeps block-entity renderers and menu screens in client registries; Fabric leaves them open until
+    // mod initialisation ends.
+    private static <T extends net.minecraft.world.level.block.entity.BlockEntity,
+            S extends net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState> void blockEntityRenderer(
+            net.minecraft.world.level.block.entity.BlockEntityType<? extends T> type,
+            net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider<T, S> provider) {
+        net.minecraft.core.Registry.register(
+                net.minecraft.client.core.registries.BuiltInClientRegistries.BLOCK_ENTITY_RENDERER,
+                net.minecraft.resources.ResourceKey.create(
+                        net.minecraft.client.core.registries.ClientRegistries.BLOCK_ENTITY_RENDERER,
+                        net.minecraft.core.registries.BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(type)),
+                provider);
+    }
+
+    private static <M extends net.minecraft.world.inventory.AbstractContainerMenu,
+            U extends net.minecraft.client.gui.screens.Screen & net.minecraft.client.gui.screens.inventory.MenuAccess<M>>
+            void menuScreen(net.minecraft.world.inventory.MenuType<M> type, MenuScreens.ScreenConstructor<M, U> ctor) {
+        net.minecraft.core.Registry.register(net.minecraft.client.core.registries.BuiltInClientRegistries.MENU_SCREEN,
+                net.minecraft.resources.ResourceKey.create(
+                        net.minecraft.client.core.registries.ClientRegistries.MENU_SCREEN,
+                        net.minecraft.core.registries.BuiltInRegistries.MENU.getKey(type)),
+                ctor);
+    }
+
+    *///?}
     /** Chunk layers for Fabric 1.21.x; 26.x picks each quad's layer from its texture alpha, so nothing is declared. */
     private static void layers() {
         //? if >=26.1 {

@@ -1,7 +1,9 @@
 package za.co.neroland.nerotrophies.forge;
 
 import net.minecraft.client.gui.screens.MenuScreens;
+//? if <26.4 {
 import net.minecraftforge.client.event.EntityRenderersEvent;
+//?}
 import net.minecraftforge.client.event.RegisterColorHandlersEvent;
 import net.minecraftforge.client.event.RegisterKeyMappingsEvent;
 import net.minecraftforge.event.TickEvent;
@@ -33,10 +35,22 @@ public final class ForgeTrophyClientContent {
     }
 
     private static void screens() {
+        //? if >=26.4 {
+        /*ForgeClientRegistries.screen(ModMenuTypes.TROPHY_CABINET.get(), TrophyCabinetScreen::new);
+        ForgeClientRegistries.screen(ModMenuTypes.WALL_CABINET.get(), TrophyCabinetScreen::new);
+        // 26.4: no RegisterRenderers event; block-entity renderers go into the client registry here.
+        ForgeClientRegistries.blockEntityRenderer(ModBlockEntities.TROPHY.get(), ctx -> new TrophyRenderer());
+        ForgeClientRegistries.blockEntityRenderer(ModBlockEntities.DISPLAY_PEDESTAL.get(), ctx -> new PedestalRenderer());
+        ForgeClientRegistries.blockEntityRenderer(ModBlockEntities.TROPHY_CABINET.get(), ctx -> new CabinetRenderer());
+        ForgeClientRegistries.blockEntityRenderer(ModBlockEntities.WALL_CABINET.get(), ctx -> new CabinetRenderer());
+        ForgeClientRegistries.blockEntityRenderer(ModBlockEntities.TROPHY_PLAQUE.get(), ctx -> new PlaqueRenderer());
+        *///?} else {
         MenuScreens.register(ModMenuTypes.TROPHY_CABINET.get(), TrophyCabinetScreen::new);
         MenuScreens.register(ModMenuTypes.WALL_CABINET.get(), TrophyCabinetScreen::new);
+        //?}
     }
 
+    //? if <26.4 {
     private static void renderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerBlockEntityRenderer(ModBlockEntities.TROPHY.get(), ctx -> new TrophyRenderer());
         event.registerBlockEntityRenderer(ModBlockEntities.DISPLAY_PEDESTAL.get(), ctx -> new PedestalRenderer());
@@ -44,6 +58,7 @@ public final class ForgeTrophyClientContent {
         event.registerBlockEntityRenderer(ModBlockEntities.WALL_CABINET.get(), ctx -> new CabinetRenderer());
         event.registerBlockEntityRenderer(ModBlockEntities.TROPHY_PLAQUE.get(), ctx -> new PlaqueRenderer());
     }
+    //?}
 
     private static void colours(RegisterColorHandlersEvent.Block event) {
         //? if >=26.1 {
@@ -56,7 +71,9 @@ public final class ForgeTrophyClientContent {
     //? if >=1.21.9 {
     public static void init(net.minecraftforge.eventbus.api.bus.BusGroup modBus) {
         TrophyRenderClient.init();
+        //? if <26.4 {
         EntityRenderersEvent.RegisterRenderers.BUS.addListener(ForgeTrophyClientContent::renderers);
+        //?}
         FMLClientSetupEvent.getBus(modBus).addListener(event -> event.enqueueWork(ForgeTrophyClientContent::screens));
         RegisterColorHandlersEvent.Block.BUS.addListener(ForgeTrophyClientContent::colours);
         RegisterKeyMappingsEvent.BUS.addListener(event -> TrophyKeys.all().forEach(event::register));
