@@ -51,7 +51,9 @@ public final class TrophyItemProperties {
     }
 
     public static void register() {
-        //? if >=1.21.4 {
+        //? if >=26.4 {
+        /*// 26.4 keeps select properties in a client registry; each loader adds TrophyTierProperty.TYPE there.
+        *///?} else if >=1.21.4 {
         put(TROPHY_TIER, TrophyTierProperty.TYPE);
         //?} else {
         /*net.minecraft.client.renderer.item.ItemProperties.registerGeneric(TROPHY_TIER,
@@ -59,7 +61,7 @@ public final class TrophyItemProperties {
         *///?}
     }
 
-    //? if >=1.21.4 {
+    //? if >=1.21.4 && <26.4 {
     /**
      * Adds the select property type to vanilla's id mapper, found by type (the field is private outside Fabric's access
      * widener and Forge has no event for it); failing that the trophy shows its "unknown" sprite.
@@ -82,6 +84,8 @@ public final class TrophyItemProperties {
                     e.getClass().getSimpleName());
         }
     }
+    //?}
+    //? if >=1.21.4 {
 
     /** {@code nerotrophies:trophy_tier}. */
     public record TrophyTierProperty()

@@ -51,6 +51,10 @@ public final class FabricTrophyClientContent {
         blockEntityRenderer(ModBlockEntities.TROPHY_PLAQUE.get(), ctx -> new PlaqueRenderer());
         menuScreen(ModMenuTypes.TROPHY_CABINET.get(), TrophyCabinetScreen::new);
         menuScreen(ModMenuTypes.WALL_CABINET.get(), TrophyCabinetScreen::new);
+        net.minecraft.core.Registry.register(
+                net.minecraft.client.core.registries.BuiltInClientRegistries.SELECT_ITEM_MODEL_PROPERTY_TYPE,
+                za.co.neroland.nerotrophies.client.render.TrophyItemProperties.TROPHY_TIER,
+                za.co.neroland.nerotrophies.client.render.TrophyItemProperties.TrophyTierProperty.TYPE);
         *///?} else {
         BlockEntityRendererRegistry.register(ModBlockEntities.TROPHY.get(), ctx -> new TrophyRenderer());
         BlockEntityRendererRegistry.register(ModBlockEntities.DISPLAY_PEDESTAL.get(), ctx -> new PedestalRenderer());

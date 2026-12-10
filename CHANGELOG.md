@@ -6,6 +6,14 @@ All notable changes to NeroTrophies are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.6.2] - 2026-12-10
+
+### Fixed
+
+- Minecraft 26.4: trophies show their tier sprite again. 26.4 moved item model `select` properties into a client
+  registry, so `nerotrophies:trophy_tier` was never registered and the trophy item model failed to load. Each loader
+  now registers the property there on 26.4; older versions are unchanged.
+
 ## [0.6.1] - 2026-12-10
 
 ### Fixed
