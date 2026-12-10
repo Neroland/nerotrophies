@@ -41,6 +41,7 @@ import za.co.neroland.nerotrophies.data.TrophyState;
 import za.co.neroland.nerotrophies.engine.Announcements;
 import za.co.neroland.nerotrophies.engine.EngineServer;
 import za.co.neroland.nerotrophies.engine.TrophyEngine;
+import za.co.neroland.nerolandcore.command.CommandArguments;
 
 /**
  * {@code /nerotrophies}: {@code list}, {@code announce on|off}, {@code showname on|off}, {@code export} for every
@@ -92,7 +93,7 @@ public final class TrophyCommands {
                         .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
                         //?}
                         .then(Commands.argument("player", EntityArgument.player())
-                                .then(Commands.argument("trophy", IdentifierArgument.id()).suggests(TROPHIES)
+                                .then(Commands.argument("trophy", IdentifierArgument.id()).suggests(CommandArguments.suggest(TROPHIES))
                                         .executes(c -> award(c, EntityArgument.getPlayer(c, "player"),
                                                 IdentifierArgument.getId(c, "trophy"))))))
                 .then(Commands.literal("revoke")
@@ -102,7 +103,7 @@ public final class TrophyCommands {
                         .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
                         //?}
                         .then(Commands.argument("player", EntityArgument.player())
-                                .then(Commands.argument("trophy", IdentifierArgument.id()).suggests(TROPHIES)
+                                .then(Commands.argument("trophy", IdentifierArgument.id()).suggests(CommandArguments.suggest(TROPHIES))
                                         .executes(c -> revoke(c, EntityArgument.getPlayer(c, "player"),
                                                 IdentifierArgument.getId(c, "trophy"))))))
                 .then(Commands.literal("reload")

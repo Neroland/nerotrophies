@@ -44,6 +44,10 @@ public final class ForgeTrophyClientContent {
         ForgeClientRegistries.blockEntityRenderer(ModBlockEntities.TROPHY_CABINET.get(), ctx -> new CabinetRenderer());
         ForgeClientRegistries.blockEntityRenderer(ModBlockEntities.WALL_CABINET.get(), ctx -> new CabinetRenderer());
         ForgeClientRegistries.blockEntityRenderer(ModBlockEntities.TROPHY_PLAQUE.get(), ctx -> new PlaqueRenderer());
+        ForgeClientRegistries.registerClient(
+                net.minecraft.client.core.registries.BuiltInClientRegistries.SELECT_ITEM_MODEL_PROPERTY_TYPE,
+                za.co.neroland.nerotrophies.client.render.TrophyItemProperties.TROPHY_TIER,
+                za.co.neroland.nerotrophies.client.render.TrophyItemProperties.TrophyTierProperty.TYPE);
         *///?} else {
         MenuScreens.register(ModMenuTypes.TROPHY_CABINET.get(), TrophyCabinetScreen::new);
         MenuScreens.register(ModMenuTypes.WALL_CABINET.get(), TrophyCabinetScreen::new);

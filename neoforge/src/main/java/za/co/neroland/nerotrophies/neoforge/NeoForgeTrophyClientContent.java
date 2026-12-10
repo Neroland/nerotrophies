@@ -53,6 +53,9 @@ public final class NeoForgeTrophyClientContent {
                 screen(helper, ModMenuTypes.TROPHY_CABINET.get(), TrophyCabinetScreen::new);
                 screen(helper, ModMenuTypes.WALL_CABINET.get(), TrophyCabinetScreen::new);
             });
+            event.register(net.minecraft.client.core.registries.ClientRegistries.SELECT_ITEM_MODEL_PROPERTY_TYPE,
+                    helper -> helper.register(za.co.neroland.nerotrophies.client.render.TrophyItemProperties.TROPHY_TIER,
+                            za.co.neroland.nerotrophies.client.render.TrophyItemProperties.TrophyTierProperty.TYPE));
         });
         *///?} else {
         modBus.addListener((EntityRenderersEvent.RegisterRenderers event) -> {

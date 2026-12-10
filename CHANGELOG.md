@@ -6,8 +6,20 @@ All notable changes to NeroTrophies are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.6.2] - 2026-12-10
+
+### Fixed
+
+- Minecraft 26.4: trophies show their tier sprite again. 26.4 moved item model `select` properties into a client
+  registry, so `nerotrophies:trophy_tier` was never registered and the trophy item model failed to load. Each loader
+  now registers the property there on 26.4; older versions are unchanged.
+- Minecraft 26.4: creating or loading a world no longer stops on "Preparing for world creation". 26.4 rejects
+  Brigadier's own suggestion providers when it builds the command tree, and the trophy tab completion used one. It now
+  goes through Neroland Core's `CommandArguments.suggest`, which picks the right kind for each Minecraft version.
+
 ### Changed
 
+- Dependencies: Neroland Core 1.32.0.
 - Store page: drop the out-of-date alpha and beta labels.
 - Store page: the NeroLink app is out of beta, so the description now links to the app instead of the beta sign-up.
 
