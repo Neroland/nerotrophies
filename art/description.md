@@ -1,6 +1,6 @@
-[![NeroLink App — Beta](https://img.shields.io/badge/NeroLink_App-Now_in_Beta-60d4e8?style=for-the-badge)](https://nerolandmc.net/nerolink/#beta) [![Explore the Neroland ecosystem](https://img.shields.io/badge/Explore-The_Neroland_Ecosystem-1a5a6c?style=for-the-badge)](https://nerolandmc.net/ecosystem/)
+[![NeroLink App](https://img.shields.io/badge/NeroLink_App-Available_Now-60d4e8?style=for-the-badge)](https://nerolandmc.net/nerolink/) [![Explore the Neroland ecosystem](https://img.shields.io/badge/Explore-The_Neroland_Ecosystem-1a5a6c?style=for-the-badge)](https://nerolandmc.net/ecosystem/)
 
-> 📱 **NeroLink App Beta — your Neroland world on your phone.** Check energy, alerts and machines live, claim quest rewards and search your storage without logging in. **[Join the beta at nerolandmc.net →](https://nerolandmc.net/nerolink/#beta)**
+> 📱 **The NeroLink App — your Neroland world on your phone.** Check energy, alerts and machines live, claim quest rewards and search your storage without logging in. **[Get the app at nerolandmc.net →](https://nerolandmc.net/nerolink/)**
 >
 > 🌌 **Explore the Neroland ecosystem.** See how NeroTrophies fits together with the rest of the Nero mods — every mod, wiki and changelog in one place. **[View the ecosystem at nerolandmc.net →](https://nerolandmc.net/ecosystem/)** · [NeroTrophies on the website](https://nerolandmc.net/mods/nerotrophies/)
 
@@ -13,8 +13,6 @@
 NeroTrophies is the **achievement layer** of the Neroland ecosystem. It listens for milestones from vanilla Minecraft, Neroland Core and every Nero mod you have installed, and awards **trophies** in four tiers. Each trophy is a real block you can place, and it carries the gamertag of the player who earned it. Group them into **collections**, show them off in cabinets that light up as a collection fills, and follow your progress in the **Trophy Book** or in the **NeroLink app**.
 
 Built on **Neroland Core**, the only mod it requires. Every other Nero mod is optional: its trophies simply appear when it is installed.
-
-*(Beta — 0.1.0-beta.1, the first feature release.)*
 
 ---
 
