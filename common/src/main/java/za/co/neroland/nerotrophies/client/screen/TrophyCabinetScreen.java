@@ -344,7 +344,21 @@ public class TrophyCabinetScreen extends AbstractContainerScreen<CabinetMenu> {
     // Per-line entry points
     // ============================================================================================
 
-    //? if >=26.1 {
+    //? if >=26.4 {
+    /*@Override
+    public void extractContents(GuiGraphicsExtractor g) {
+        int mouseX = g.mouseX();
+        int mouseY = g.mouseY();
+        this.drawAll(g, mouseX, mouseY);
+        super.extractContents(g);
+        this.drawList(g, mouseX, mouseY);
+    }
+
+    @Override
+    protected void extractLabels(GuiGraphicsExtractor g) {
+        Gui.text(g, this.font, this.playerInventoryTitle, 8, 92, TrophyColours.TEXT_2);
+    }
+    *///?} else if >=26.1 {
     @Override
     public void extractContents(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
         this.drawAll(g, mouseX, mouseY);
