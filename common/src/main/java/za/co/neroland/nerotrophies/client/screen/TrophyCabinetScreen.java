@@ -345,7 +345,7 @@ public class TrophyCabinetScreen extends AbstractContainerScreen<CabinetMenu> {
     // ============================================================================================
 
     //? if >=26.4 {
-    /*@Override
+    @Override
     public void extractContents(GuiGraphicsExtractor g) {
         int mouseX = g.mouseX();
         int mouseY = g.mouseY();
@@ -358,8 +358,8 @@ public class TrophyCabinetScreen extends AbstractContainerScreen<CabinetMenu> {
     protected void extractLabels(GuiGraphicsExtractor g) {
         Gui.text(g, this.font, this.playerInventoryTitle, 8, 92, TrophyColours.TEXT_2);
     }
-    *///?} else if >=26.1 {
-    @Override
+    //?} else if >=26.1 {
+    /*@Override
     public void extractContents(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
         this.drawAll(g, mouseX, mouseY);
         super.extractContents(g, mouseX, mouseY, partialTick);
@@ -370,7 +370,7 @@ public class TrophyCabinetScreen extends AbstractContainerScreen<CabinetMenu> {
     protected void extractLabels(GuiGraphicsExtractor g, int mouseX, int mouseY) {
         Gui.text(g, this.font, this.playerInventoryTitle, 8, 92, TrophyColours.TEXT_2);
     }
-    //?} else {
+    *///?} else {
     /*@Override
     protected void renderBg(GuiGraphicsExtractor g, float partialTick, int mouseX, int mouseY) {
         this.drawAll(g, mouseX, mouseY);

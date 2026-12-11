@@ -7,7 +7,7 @@ for milestones from every Nero mod, awards **trophies** defined in JSON, and giv
 pedestals and cabinets so a base becomes a record of what its owner has done across the ecosystem. The trophy
 registry and API live in Neroland Core; this mod is the provider, the store and the blocks.
 
-**Status: 0.6.0** (`mod_version`; Core pin 1.30.0). It began (0.0.1-alpha.1) as an empty scaffold: one entry class
+**Status: 0.7.0** (`mod_version`; Core pin 1.33.0). It began (0.0.1-alpha.1) as an empty scaffold: one entry class
 per loader, common init, the creative tab, config and opt-out telemetry.
 
 ## Repository layout
@@ -53,10 +53,10 @@ the cells explicitly, 26.x first, then 1.21.11 down to 1.21.1:
 ```text
 ./gradlew :neoforge:26.3:build :fabric:26.3:build :forge:26.3:build \
           :neoforge:26.2:build :fabric:26.2:build :forge:26.2:build ...
-./gradlew :fabric:26.3:ecjCheck
+./gradlew :fabric:26.4:ecjCheck
 ```
 
-All 57 cells must build and `:fabric:26.3:ecjCheck` must pass at every gate. `ecjCheck` runs the Eclipse
+All 57 cells must build and `:fabric:26.4:ecjCheck` must pass at every gate. `ecjCheck` runs the Eclipse
 analyzer with `tools/ecj.prefs` (the same settings VS Code uses) and fails only on errors. Any unit tests in
 `common/src/test/java` run as part of every NeoForge cell build.
 

@@ -260,15 +260,15 @@ public final class GalleryLevel implements GalleryWorld {
             messages[i] = i < lines.size() ? component(lines.get(i)) : Component.empty();
         }
         //? if >=26.3 {
-        /*SignText text = new SignText(List.of(messages), List.of(messages), DyeColor.WHITE, true);
+        SignText text = new SignText(List.of(messages), List.of(messages), DyeColor.WHITE, true);
         sign.setText(text, net.minecraft.world.level.block.entity.SignTextSlot.FRONT);
-        *///?} else {
-        SignText text = new SignText();
+        //?} else {
+        /*SignText text = new SignText();
         for (int i = 0; i < 4; i++) {
             text = text.setMessage(i, messages[i]);
         }
         text = text.setColor(DyeColor.WHITE).setHasGlowingText(true);
         sign.setText(text, true);
-        //?}
+        *///?}
     }
 }

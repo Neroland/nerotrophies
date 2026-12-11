@@ -84,11 +84,11 @@ public final class Gui {
     public static void blit(GuiGraphicsExtractor g, Identifier sheet, int x, int y, int u, int v, int w, int h,
             int texW, int texH, int argb) {
         //? if >=26.4 {
-        /*g.blit(net.minecraft.client.gui.GuiPipeline.TEXTURED, sheet, x, y, u, v, w, h, w, h, texW, texH, argb);
-        *///?} else if >=1.21.6 {
-        g.blit(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED, sheet, x, y, u, v, w, h, w, h, texW, texH,
+        g.blit(net.minecraft.client.gui.GuiPipeline.TEXTURED, sheet, x, y, u, v, w, h, w, h, texW, texH, argb);
+        //?} else if >=1.21.6 {
+        /*g.blit(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED, sheet, x, y, u, v, w, h, w, h, texW, texH,
                 argb);
-        //?} else if >=1.21.2 {
+        *///?} else if >=1.21.2 {
         /*g.blit(net.minecraft.client.renderer.RenderType::guiTextured, sheet, x, y, u, v, w, h, w, h, texW, texH,
                 argb);
         *///?} else {

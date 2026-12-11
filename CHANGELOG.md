@@ -6,6 +6,16 @@ All notable changes to NeroTrophies are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-11
+
+### Changed
+
+- Dependencies: Neroland Core 1.33.0, Forge 26.4-67.0.2 and NeoForge 26.4.0.16-beta.
+- The Boomtown trophy (`nerocolonies/population_50`) shows Neroland Core's Capacity Module
+  (`nerolandcore:capacity_module`) as its icon. The module moved from NeroColonies into Core, and the old
+  `nerocolonies:capacity_module` id no longer exists.
+- Build: the main development target is now Minecraft 26.4 (settings plugin 0.4.0); older lines are backports.
+
 ## [0.6.2] - 2026-12-10
 
 ### Fixed
