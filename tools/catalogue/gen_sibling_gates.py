@@ -138,7 +138,7 @@ T = [
     ("nerocolonies", "population_25", "silver", False, "nerocolonies:colony_beacon",
      gate("nerocolonies:population_25"), "Bustling", "Grow a colony you own to 25 Nerans.", "COLO-GATE-10",
      "credited to the colony owner"),
-    ("nerocolonies", "population_50", "gold", False, "nerocolonies:capacity_module",
+    ("nerocolonies", "population_50", "gold", False, "nerolandcore:capacity_module",
      gate("nerocolonies:population_50"), "Boomtown", "Grow a colony you own to 50 Nerans.", "COLO-GATE-10",
      "credited to the colony owner"),
     # NeroCompanion
