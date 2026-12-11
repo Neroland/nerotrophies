@@ -48,13 +48,13 @@ public final class NeroTrophiesForge {
                 (net.minecraftforge.event.TickEvent.ServerTickEvent.Post event) ->
                         NeroTrophiesCommon.onServerTick(event.getServer()));
         //?} else {
-        net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(
+        /^net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(
                 (net.minecraftforge.event.TickEvent.ServerTickEvent event) -> {
                     if (event.phase == net.minecraftforge.event.TickEvent.Phase.END) {
                         NeroTrophiesCommon.onServerTick(event.getServer());
                     }
                 });
-        //?}
+        ^///?}
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(
                 (net.minecraftforge.event.RegisterCommandsEvent event) ->
                         NeroTrophiesCommon.registerCommands(event.getDispatcher()));

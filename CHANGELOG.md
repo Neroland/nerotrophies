@@ -14,6 +14,7 @@ All notable changes to NeroTrophies are documented here. The format follows
 - The Boomtown trophy (`nerocolonies/population_50`) shows Neroland Core's Capacity Module
   (`nerolandcore:capacity_module`) as its icon. The module moved from NeroColonies into Core, and the old
   `nerocolonies:capacity_module` id no longer exists.
+- Build: the main development target is now Minecraft 26.4 (settings plugin 0.4.0); older lines are backports.
 
 ## [0.6.2] - 2026-12-10
 

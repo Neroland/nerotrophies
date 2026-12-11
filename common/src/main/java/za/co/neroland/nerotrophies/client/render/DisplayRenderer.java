@@ -172,18 +172,18 @@ public abstract class DisplayRenderer<T extends DisplayBlockEntity, S extends Di
 
     public static void rotateY(PoseStack pose, float degrees) {
         //? if >=26.3 {
-        /*pose.rotate(Axis.YP.rotationDegrees(degrees));
-        *///?} else {
-        pose.mulPose(Axis.YP.rotationDegrees(degrees));
-        //?}
+        pose.rotate(Axis.YP.rotationDegrees(degrees));
+        //?} else {
+        /*pose.mulPose(Axis.YP.rotationDegrees(degrees));
+        *///?}
     }
 
     public static void rotateX(PoseStack pose, float degrees) {
         //? if >=26.3 {
-        /*pose.rotate(Axis.XP.rotationDegrees(degrees));
-        *///?} else {
-        pose.mulPose(Axis.XP.rotationDegrees(degrees));
-        //?}
+        pose.rotate(Axis.XP.rotationDegrees(degrees));
+        //?} else {
+        /*pose.mulPose(Axis.XP.rotationDegrees(degrees));
+        *///?}
     }
 
     /** {@code light} with its block light raised to at least {@code floor} (a genuine trophy never goes dark). */

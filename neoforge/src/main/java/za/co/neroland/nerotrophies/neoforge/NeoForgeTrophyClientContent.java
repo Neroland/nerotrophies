@@ -5,13 +5,13 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 //?}
 //? if <26.4 {
-import net.neoforged.neoforge.client.event.EntityRenderersEvent;
-//?}
+/*import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+*///?}
 import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 //? if >=1.20.4 <26.4 {
-import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
-//?}
+/*import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
+*///?}
 import net.neoforged.neoforge.common.NeoForge;
 
 import za.co.neroland.nerotrophies.client.render.CabinetRenderer;
@@ -40,7 +40,7 @@ public final class NeoForgeTrophyClientContent {
     public static void init(IEventBus modBus) {
         TrophyRenderClient.init();
         //? if >=26.4 {
-        /*// 26.4 keeps block-entity renderers and menu screens in client registries, filled through RegisterEvent.
+        // 26.4 keeps block-entity renderers and menu screens in client registries, filled through RegisterEvent.
         modBus.addListener((net.neoforged.neoforge.registries.RegisterEvent event) -> {
             event.register(net.minecraft.client.core.registries.ClientRegistries.BLOCK_ENTITY_RENDERER, helper -> {
                 renderer(helper, ModBlockEntities.TROPHY.get(), ctx -> new TrophyRenderer());
@@ -57,22 +57,22 @@ public final class NeoForgeTrophyClientContent {
                     helper -> helper.register(za.co.neroland.nerotrophies.client.render.TrophyItemProperties.TROPHY_TIER,
                             za.co.neroland.nerotrophies.client.render.TrophyItemProperties.TrophyTierProperty.TYPE));
         });
-        *///?} else {
-        modBus.addListener((EntityRenderersEvent.RegisterRenderers event) -> {
+        //?} else {
+        /*modBus.addListener((EntityRenderersEvent.RegisterRenderers event) -> {
             event.registerBlockEntityRenderer(ModBlockEntities.TROPHY.get(), ctx -> new TrophyRenderer());
             event.registerBlockEntityRenderer(ModBlockEntities.DISPLAY_PEDESTAL.get(), ctx -> new PedestalRenderer());
             event.registerBlockEntityRenderer(ModBlockEntities.TROPHY_CABINET.get(), ctx -> new CabinetRenderer());
             event.registerBlockEntityRenderer(ModBlockEntities.WALL_CABINET.get(), ctx -> new CabinetRenderer());
             event.registerBlockEntityRenderer(ModBlockEntities.TROPHY_PLAQUE.get(), ctx -> new PlaqueRenderer());
         });
-        //?}
+        *///?}
         //? if >=26.4 {
         //?} else if >=1.20.4 {
-        modBus.addListener((RegisterMenuScreensEvent event) -> {
+        /*modBus.addListener((RegisterMenuScreensEvent event) -> {
             event.register(ModMenuTypes.TROPHY_CABINET.get(), TrophyCabinetScreen::new);
             event.register(ModMenuTypes.WALL_CABINET.get(), TrophyCabinetScreen::new);
         });
-        //?} else {
+        *///?} else {
         /*// NeoForge 20.2 / 20.3 have no RegisterMenuScreensEvent: screens go through vanilla MenuScreens in client setup.
         modBus.addListener((net.neoforged.fml.event.lifecycle.FMLClientSetupEvent event) -> event.enqueueWork(() -> {
             net.minecraft.client.gui.screens.MenuScreens.register(ModMenuTypes.TROPHY_CABINET.get(), TrophyCabinetScreen::new);
@@ -103,7 +103,7 @@ public final class NeoForgeTrophyClientContent {
     }
     //? if >=26.4 {
 
-    /*private static <T extends net.minecraft.world.level.block.entity.BlockEntity,
+    private static <T extends net.minecraft.world.level.block.entity.BlockEntity,
             S extends net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState> void renderer(
             net.neoforged.neoforge.registries.RegisterEvent.RegisterHelper<
                     net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider<?, ?>> helper,
@@ -120,5 +120,5 @@ public final class NeoForgeTrophyClientContent {
                     net.minecraft.client.gui.screens.MenuScreens.ScreenConstructor<M, U> constructor) {
         helper.register(net.minecraft.core.registries.BuiltInRegistries.MENU.getKey(type), constructor);
     }
-    *///?}
+    //?}
 }

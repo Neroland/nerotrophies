@@ -2,8 +2,8 @@ package za.co.neroland.nerotrophies.forge;
 
 import net.minecraft.client.gui.screens.MenuScreens;
 //? if <26.4 {
-import net.minecraftforge.client.event.EntityRenderersEvent;
-//?}
+/*import net.minecraftforge.client.event.EntityRenderersEvent;
+*///?}
 import net.minecraftforge.client.event.RegisterColorHandlersEvent;
 import net.minecraftforge.client.event.RegisterKeyMappingsEvent;
 import net.minecraftforge.event.TickEvent;
@@ -36,7 +36,7 @@ public final class ForgeTrophyClientContent {
 
     private static void screens() {
         //? if >=26.4 {
-        /*ForgeClientRegistries.screen(ModMenuTypes.TROPHY_CABINET.get(), TrophyCabinetScreen::new);
+        ForgeClientRegistries.screen(ModMenuTypes.TROPHY_CABINET.get(), TrophyCabinetScreen::new);
         ForgeClientRegistries.screen(ModMenuTypes.WALL_CABINET.get(), TrophyCabinetScreen::new);
         // 26.4: no RegisterRenderers event; block-entity renderers go into the client registry here.
         ForgeClientRegistries.blockEntityRenderer(ModBlockEntities.TROPHY.get(), ctx -> new TrophyRenderer());
@@ -48,21 +48,21 @@ public final class ForgeTrophyClientContent {
                 net.minecraft.client.core.registries.BuiltInClientRegistries.SELECT_ITEM_MODEL_PROPERTY_TYPE,
                 za.co.neroland.nerotrophies.client.render.TrophyItemProperties.TROPHY_TIER,
                 za.co.neroland.nerotrophies.client.render.TrophyItemProperties.TrophyTierProperty.TYPE);
-        *///?} else {
-        MenuScreens.register(ModMenuTypes.TROPHY_CABINET.get(), TrophyCabinetScreen::new);
+        //?} else {
+        /*MenuScreens.register(ModMenuTypes.TROPHY_CABINET.get(), TrophyCabinetScreen::new);
         MenuScreens.register(ModMenuTypes.WALL_CABINET.get(), TrophyCabinetScreen::new);
-        //?}
+        *///?}
     }
 
     //? if <26.4 {
-    private static void renderers(EntityRenderersEvent.RegisterRenderers event) {
+    /*private static void renderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerBlockEntityRenderer(ModBlockEntities.TROPHY.get(), ctx -> new TrophyRenderer());
         event.registerBlockEntityRenderer(ModBlockEntities.DISPLAY_PEDESTAL.get(), ctx -> new PedestalRenderer());
         event.registerBlockEntityRenderer(ModBlockEntities.TROPHY_CABINET.get(), ctx -> new CabinetRenderer());
         event.registerBlockEntityRenderer(ModBlockEntities.WALL_CABINET.get(), ctx -> new CabinetRenderer());
         event.registerBlockEntityRenderer(ModBlockEntities.TROPHY_PLAQUE.get(), ctx -> new PlaqueRenderer());
     }
-    //?}
+    *///?}
 
     private static void colours(RegisterColorHandlersEvent.Block event) {
         //? if >=26.1 {
@@ -76,8 +76,8 @@ public final class ForgeTrophyClientContent {
     public static void init(net.minecraftforge.eventbus.api.bus.BusGroup modBus) {
         TrophyRenderClient.init();
         //? if <26.4 {
-        EntityRenderersEvent.RegisterRenderers.BUS.addListener(ForgeTrophyClientContent::renderers);
-        //?}
+        /*EntityRenderersEvent.RegisterRenderers.BUS.addListener(ForgeTrophyClientContent::renderers);
+        *///?}
         FMLClientSetupEvent.getBus(modBus).addListener(event -> event.enqueueWork(ForgeTrophyClientContent::screens));
         RegisterColorHandlersEvent.Block.BUS.addListener(ForgeTrophyClientContent::colours);
         RegisterKeyMappingsEvent.BUS.addListener(event -> TrophyKeys.all().forEach(event::register));
@@ -103,11 +103,11 @@ public final class ForgeTrophyClientContent {
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(
                 (TickEvent.ClientTickEvent.Post event) -> TrophyRenderClient.tick());
         //?} else {
-        net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(
+        /^net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(
                 (TickEvent.ClientTickEvent event) -> {
                     if (event.phase == TickEvent.Phase.END) TrophyRenderClient.tick();
                 });
-        //?}
+        ^///?}
     }
     *///?} else {
     /*public static void init(net.minecraftforge.eventbus.api.IEventBus modBus) {
@@ -120,11 +120,11 @@ public final class ForgeTrophyClientContent {
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(
                 (TickEvent.ClientTickEvent.Post event) -> TrophyRenderClient.tick());
         //?} else {
-        net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(
+        /^net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(
                 (TickEvent.ClientTickEvent event) -> {
                     if (event.phase == TickEvent.Phase.END) TrophyRenderClient.tick();
                 });
-        //?}
+        ^///?}
         modBus.addListener((RegisterColorHandlersEvent.Item event) ->
                 event.register((stack, tintIndex) -> DisplayTints.itemColour(tintIndex),
                         ModBlocks.DISPLAY_PEDESTAL.get(), ModBlocks.TROPHY_CABINET.get(),

@@ -128,11 +128,11 @@ public class TrophyBookScreen extends Screen {
 
     private static void play(SoundEvent sound) {
         //? if >=26.4 {
-        /*net.minecraft.client.Minecraft.getInstance().getSoundManager()
+        net.minecraft.client.Minecraft.getInstance().getSoundManager()
                 .play(SimpleSoundInstance.forUI(net.minecraft.core.Holder.direct(sound)));
-        *///?} else {
-        net.minecraft.client.Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(sound, 1.0F));
-        //?}
+        //?} else {
+        /*net.minecraft.client.Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(sound, 1.0F));
+        *///?}
     }
 
     // ============================================================================================
@@ -857,18 +857,18 @@ public class TrophyBookScreen extends Screen {
     *///?}
 
     //? if >=26.4 {
-    /*@Override
+    @Override
     public void extractRenderState(GuiGraphicsExtractor g) {
         super.extractRenderState(g);
         this.draw(g, g.mouseX(), g.mouseY());
     }
-    *///?} else if >=26.1 {
-    @Override
+    //?} else if >=26.1 {
+    /*@Override
     public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
         super.extractRenderState(g, mouseX, mouseY, partialTick);
         this.draw(g, mouseX, mouseY);
     }
-    //?} else {
+    *///?} else {
     /*@Override
     public void render(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
         super.render(g, mouseX, mouseY, partialTick);

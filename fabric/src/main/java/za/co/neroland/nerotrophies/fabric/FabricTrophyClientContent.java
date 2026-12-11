@@ -13,8 +13,8 @@ import net.fabricmc.fabric.api.client.rendering.v1.BlockColorRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.ColorProviderRegistry;
 *///?}
 //? if <26.4 {
-import net.fabricmc.fabric.api.client.rendering.v1.BlockEntityRendererRegistry;
-//?}
+/*import net.fabricmc.fabric.api.client.rendering.v1.BlockEntityRendererRegistry;
+*///?}
 import net.minecraft.client.gui.screens.MenuScreens;
 
 import za.co.neroland.nerotrophies.client.render.CabinetRenderer;
@@ -44,7 +44,7 @@ public final class FabricTrophyClientContent {
     public static void register() {
         TrophyRenderClient.init();
         //? if >=26.4 {
-        /*blockEntityRenderer(ModBlockEntities.TROPHY.get(), ctx -> new TrophyRenderer());
+        blockEntityRenderer(ModBlockEntities.TROPHY.get(), ctx -> new TrophyRenderer());
         blockEntityRenderer(ModBlockEntities.DISPLAY_PEDESTAL.get(), ctx -> new PedestalRenderer());
         blockEntityRenderer(ModBlockEntities.TROPHY_CABINET.get(), ctx -> new CabinetRenderer());
         blockEntityRenderer(ModBlockEntities.WALL_CABINET.get(), ctx -> new CabinetRenderer());
@@ -55,15 +55,15 @@ public final class FabricTrophyClientContent {
                 net.minecraft.client.core.registries.BuiltInClientRegistries.SELECT_ITEM_MODEL_PROPERTY_TYPE,
                 za.co.neroland.nerotrophies.client.render.TrophyItemProperties.TROPHY_TIER,
                 za.co.neroland.nerotrophies.client.render.TrophyItemProperties.TrophyTierProperty.TYPE);
-        *///?} else {
-        BlockEntityRendererRegistry.register(ModBlockEntities.TROPHY.get(), ctx -> new TrophyRenderer());
+        //?} else {
+        /*BlockEntityRendererRegistry.register(ModBlockEntities.TROPHY.get(), ctx -> new TrophyRenderer());
         BlockEntityRendererRegistry.register(ModBlockEntities.DISPLAY_PEDESTAL.get(), ctx -> new PedestalRenderer());
         BlockEntityRendererRegistry.register(ModBlockEntities.TROPHY_CABINET.get(), ctx -> new CabinetRenderer());
         BlockEntityRendererRegistry.register(ModBlockEntities.WALL_CABINET.get(), ctx -> new CabinetRenderer());
         BlockEntityRendererRegistry.register(ModBlockEntities.TROPHY_PLAQUE.get(), ctx -> new PlaqueRenderer());
         MenuScreens.register(ModMenuTypes.TROPHY_CABINET.get(), TrophyCabinetScreen::new);
         MenuScreens.register(ModMenuTypes.WALL_CABINET.get(), TrophyCabinetScreen::new);
-        //?}
+        *///?}
         //? if >=26.1 {
         BlockColorRegistry.register(List.copyOf(DisplayTints.sources()), DisplayTints.blocks());
         //?} else {
@@ -84,7 +84,7 @@ public final class FabricTrophyClientContent {
     }
 
     //? if >=26.4 {
-    /*// 26.4 keeps block-entity renderers and menu screens in client registries; Fabric leaves them open until
+    // 26.4 keeps block-entity renderers and menu screens in client registries; Fabric leaves them open until
     // mod initialisation ends.
     private static <T extends net.minecraft.world.level.block.entity.BlockEntity,
             S extends net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState> void blockEntityRenderer(
@@ -108,7 +108,7 @@ public final class FabricTrophyClientContent {
                 ctor);
     }
 
-    *///?}
+    //?}
     /** Chunk layers for Fabric 1.21.x; 26.x picks each quad's layer from its texture alpha, so nothing is declared. */
     private static void layers() {
         //? if >=26.1 {

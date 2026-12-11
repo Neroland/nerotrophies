@@ -300,10 +300,10 @@ public class CabinetBlockEntity extends DisplayBlockEntity {
 
     @Override
     //? if >=26.4 {
-    /*protected void writeClientExtra(CompoundTag tag, net.minecraft.core.HolderGetter.Provider registries) {
-    *///?} else if >=1.20.5 {
-    protected void writeClientExtra(CompoundTag tag, HolderLookup.Provider registries) {
-    //?} else {
+    protected void writeClientExtra(CompoundTag tag, net.minecraft.core.HolderGetter.Provider registries) {
+    //?} else if >=1.20.5 {
+    /*protected void writeClientExtra(CompoundTag tag, HolderLookup.Provider registries) {
+    *///?} else {
     /*protected void writeClientExtra(CompoundTag tag) {
     *///?}
         tag.putLongArray(PIPS_KEY, new long[] {this.mask, this.memberCount, this.poolIndex, this.poolLength});

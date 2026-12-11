@@ -485,20 +485,20 @@ public abstract class DisplayBlockEntity extends BlockEntity {
 
     /** Client-only fields written into the update tag; the base has none. */
     //? if >=26.4 {
-    /*protected void writeClientExtra(CompoundTag tag, net.minecraft.core.HolderGetter.Provider registries) {
-    *///?} else if >=1.20.5 {
-    protected void writeClientExtra(CompoundTag tag, HolderLookup.Provider registries) {
-    //?} else {
+    protected void writeClientExtra(CompoundTag tag, net.minecraft.core.HolderGetter.Provider registries) {
+    //?} else if >=1.20.5 {
+    /*protected void writeClientExtra(CompoundTag tag, HolderLookup.Provider registries) {
+    *///?} else {
     /*protected void writeClientExtra(CompoundTag tag) {
     *///?}
     }
 
     @Override
     //? if >=26.4 {
-    /*public CompoundTag getUpdateTag(net.minecraft.core.HolderGetter.Provider registries) {
-    *///?} else if >=1.20.5 {
-    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
-    //?} else {
+    public CompoundTag getUpdateTag(net.minecraft.core.HolderGetter.Provider registries) {
+    //?} else if >=1.20.5 {
+    /*public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+    *///?} else {
     /*public CompoundTag getUpdateTag() {
     *///?}
         CompoundTag tag = new CompoundTag();
