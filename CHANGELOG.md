@@ -6,6 +6,18 @@ All notable changes to NeroTrophies are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.7.1] - 2026-12-11
+
+### Fixed
+
+- Fabric 26.4: the game could crash while creating or loading a world, because the `/nerotrophies gallery` command
+  used a check that Minecraft 26.4 no longer accepts. It now uses Minecraft's own operator check; who may use the
+  gallery is unchanged (operators, as a player in creative mode).
+
+### Changed
+
+- Dependencies: Forge 26.4-67.0.4 and NeoForge 26.4.0.19-beta.
+
 ## [0.7.0] - 2026-12-11
 
 ### Changed

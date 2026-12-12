@@ -1,6 +1,7 @@
 package za.co.neroland.nerotrophies.gallery;
 
 import java.util.Optional;
+import java.util.function.Predicate;
 
 import com.mojang.brigadier.context.CommandContext;
 
@@ -33,7 +34,7 @@ public final class TrophyGallery {
     /** Common init step 7. */
     public static void init() {
         TrophyCommands.extend(root -> root.then(Commands.literal("gallery")
-                .requires(TrophyGallery::allowed)
+                .requires(operators())
                 .executes(TrophyGallery::build)
                 .then(Commands.literal("clear").executes(TrophyGallery::clear))));
     }
@@ -43,15 +44,18 @@ public final class TrophyGallery {
         GalleryService.attach(server).tick();
     }
 
-    /** Operator check. */
-    private static boolean allowed(CommandSourceStack source) {
+    /**
+     * Operator check (permission level 2). On 26.4 this must be the {@code Commands.hasPermission} check itself:
+     * Minecraft 26.4 rejects any other predicate (a method reference or lambda) in {@code requires(...)}.
+     */
+    private static Predicate<CommandSourceStack> operators() {
         //? if >=26.4 {
         return Commands.hasPermission(new net.minecraft.server.permissions.PermissionCheck.Require(
-                net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER)).test(source);
+                net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER));
         //?} else if >=1.21.11 {
-        /*return Commands.hasPermission(Commands.LEVEL_GAMEMASTERS).test(source);
+        /*return Commands.hasPermission(Commands.LEVEL_GAMEMASTERS);
         *///?} else {
-        /*return source.hasPermission(Commands.LEVEL_GAMEMASTERS);
+        /*return source -> source.hasPermission(Commands.LEVEL_GAMEMASTERS);
         *///?}
     }
 
