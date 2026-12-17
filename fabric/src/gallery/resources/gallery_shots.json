@@ -1,0 +1,19 @@
+{
+  "prefix": "nerotrophies",
+  "origin": { "pos": [0.5, 200.0, 0.5], "yaw": 0.0, "pitch": 0.0 },
+  "setup": [
+    "/nerotrophies gallery",
+    "wait 200"
+  ],
+  "shots": [
+    { "slug": "trophy_hall", "commands": [], "camera": [-17.0, 202.4, 12.2], "yaw": -8.0, "pitch": 8.0, "settleTicks": 80 },
+    { "slug": "lobby", "commands": [], "camera": [-18.0, 202.0, 3.6], "yaw": -81.7, "pitch": 7.0 },
+    { "slug": "tier_row", "commands": [], "camera": [7.5, 200.4, 3.3], "yaw": 0.0, "pitch": 9.0 },
+    { "slug": "display_copies", "commands": [], "camera": [-5.5, 200.4, 3.6], "yaw": 0.0, "pitch": 9.0 },
+    { "slug": "minecraft_bay", "commands": [], "camera": [13.5, 201.2, 11.8], "yaw": -65.8, "pitch": 11.0 },
+    { "slug": "collection_cabinets", "commands": [], "camera": [-14.5, 201.6, 12.0], "yaw": 95.7, "pitch": 3.0 },
+    { "slug": "specimens", "commands": [], "camera": [-15.5, 201.0, 28.5], "yaw": 63.4, "pitch": 14.0 },
+    { "slug": "cabinet_screen", "commands": [], "camera": [-17.5, 200.5, 11.5], "yaw": 90.0, "pitch": 10.0, "open": [-20, 202, 11] },
+    { "slug": "trophy_book", "commands": ["item replace entity @s weapon.mainhand with nerotrophies:trophy_book"], "camera": [7.5, 200.4, 3.3], "yaw": 0.0, "pitch": 9.0, "useItem": true }
+  ]
+}
