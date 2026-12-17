@@ -6,7 +6,7 @@ All notable changes to NeroTrophies are documented here. The format follows
 
 ## [Unreleased]
 
-## [0.7.3] - 2026-12-17
+## [0.7.4] - 2026-12-17
 
 ### Added
 
@@ -16,6 +16,16 @@ All notable changes to NeroTrophies are documented here. The format follows
 ### Changed
 
 - Builds against Neroland Core 1.35.2. Neroland Core 1.35.2 or newer is now required.
+
+## [0.7.3] - 2026-12-17
+
+### Fixed
+
+- Forge 1.21 and newer: advancement-based trophies were not awarded. Forge reads mixin configs only from the jar manifest, which did not name them, so these mixins never ran there. The jar now lists them (Neroland convention plugins 0.6.0).
+
+### Changed
+
+- Dependencies: Neroland Core 1.35.2.
 
 ## [0.7.2] - 2026-12-14
 
