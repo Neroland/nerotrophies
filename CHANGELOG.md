@@ -6,6 +6,12 @@ All notable changes to NeroTrophies are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.8.1] - 2026-12-20
+
+### Fixed
+
+- The Minecraft 26.4 builds compile again.
+
 ## [0.8.0] - 2026-12-20
 
 ### Added
