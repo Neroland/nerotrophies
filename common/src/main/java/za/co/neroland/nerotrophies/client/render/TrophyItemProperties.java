@@ -51,8 +51,8 @@ public final class TrophyItemProperties {
     }
 
     public static void register() {
-        //? if >=26.4 {
         // 26.4 keeps select properties in a client registry; each loader adds TrophyTierProperty.TYPE there.
+        //? if >=26.4 {
         //?} else if >=1.21.4 {
         /*put(TROPHY_TIER, TrophyTierProperty.TYPE);
         *///?} else {
