@@ -83,6 +83,10 @@ public final class NeroTrophiesCommon {
         // 7. Commands are registered by each loader through registerCommands; the gallery extends them here.
         TrophyGallery.init();
 
+        // 7b. Nero Mods Demo: the exhibit in Core's demo world. Core's demo worlds exist on Minecraft 26.3 and newer.
+        //? if >=26.3
+        za.co.neroland.nerotrophies.demo.NeroTrophiesDemoModule.register();
+
         // 8. The NeroLink module (Core's link API) goes last and swallows its own failures.
         TrophyLinkModule.init();
     }
