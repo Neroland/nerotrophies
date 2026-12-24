@@ -6,6 +6,10 @@ All notable changes to NeroTrophies are documented here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- Rewritten store page description: shorter, current, with a first-hour guide.
+
 ## [0.8.2] - 2026-12-24
 
 ### Fixed
