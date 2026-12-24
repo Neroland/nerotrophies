@@ -742,5 +742,19 @@
   "nerotrophies.gui.gauge.count.done": "All done",
   "nerotrophies.gui.gauge.count.none": "Nothing here yet",
   "nerotrophies.gui.gauge.progress.amount": "Progress: %s / %s (%s%%)",
-  "nerotrophies.gui.gauge.progress.left": "%s more to earn it"
+  "nerotrophies.gui.gauge.progress.left": "%s more to earn it",
+  "demo.nerotrophies.name": "NeroTrophies",
+  "demo.nerotrophies.guide.1": "NeroTrophies: a record of what you did",
+  "demo.nerotrophies.guide.2": "Earn trophies in every Nero mod",
+  "demo.nerotrophies.guide.3": "Show them on pedestals and in cabinets",
+  "demo.nerotrophies.guide.4": "Walk east: four small displays",
+  "demo.nerotrophies.guide.5": "These copies belong to nobody, so no names",
+  "demo.nerotrophies.tiers.title": "Four tiers",
+  "demo.nerotrophies.tiers.try": "Click a pedestal with an empty hand to take one",
+  "demo.nerotrophies.cabinets.title": "Trophy cabinets",
+  "demo.nerotrophies.cabinets.try": "Open one: six slots, a collection and a trim",
+  "demo.nerotrophies.wall.title": "Genuine or replica",
+  "demo.nerotrophies.wall.try": "In your world the plate shows who earned it",
+  "demo.nerotrophies.colours.title": "Colours and materials",
+  "demo.nerotrophies.colours.try": "Use any dye on a pedestal to recolour it"
 }

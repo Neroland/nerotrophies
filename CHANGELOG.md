@@ -6,6 +6,24 @@ All notable changes to NeroTrophies are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.9.0] - 2026-12-24
+
+### Added
+
+- A NeroTrophies exhibit in Neroland Core's demo world (Singleplayer, Nero Mods Demo) on Minecraft 26.3 and newer: the
+  four tiers, joined Trophy Cabinets, a trophy wall and the finishes, each with a short sign. Every trophy there has a
+  blank name plate.
+
+### Changed
+
+- Requires Neroland Core 1.37.2.
+- Updated NeoForge, Forge and Fabric API to their latest builds.
+- Crash reports name two tags differently (mc_side and build), because Sentry reserves the old names.
+
+### Fixed
+
+- The creative inventory no longer crashes when a Forge client joins a server without NeroTrophies.
+
 ## [0.8.1] - 2026-12-20
 
 ### Fixed
