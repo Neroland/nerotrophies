@@ -22,9 +22,21 @@ public final class ForgeTrophyFeedbackClient {
 
     public static void init(FMLJavaModLoadingContext context) {
         //? if >=26.4 {
-        // 26.4: no particle-provider event; the providers go into the client registry during client setup.
-        net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent.getBus(context.getModBusGroup()).addListener(
-                event -> event.enqueueWork(() -> TrophyParticles.registerAll(ForgeClientRegistries::spriteParticle)));
+        // 26.4: no particle-provider event; the providers go straight into the client registry.
+        // Particle providers are read once, when vanilla builds its particle resources, so they go in as soon as
+        // NeroTrophies' particle types exist (after its own DeferredRegister, hence LOWEST) instead of at client setup.
+        net.minecraftforge.registries.RegisterEvent.getBus(context.getModBusGroup()).addListener(
+                net.minecraftforge.eventbus.api.listener.Priority.LOWEST, event -> {
+                    if (event.getRegistryKey().equals(net.minecraft.core.registries.Registries.PARTICLE_TYPE)) {
+                        TrophyParticles.registerAll(ForgeClientRegistries::spriteParticle);
+                        // The trophy item model names this property; item models parse in the first resource load,
+                        // which is also before client setup.
+                        ForgeClientRegistries.registerClient(
+                                net.minecraft.client.core.registries.BuiltInClientRegistries.SELECT_ITEM_MODEL_PROPERTY_TYPE,
+                                za.co.neroland.nerotrophies.client.render.TrophyItemProperties.TROPHY_TIER,
+                                za.co.neroland.nerotrophies.client.render.TrophyItemProperties.TrophyTierProperty.TYPE);
+                    }
+                });
         TickEvent.ClientTickEvent.Post.BUS.addListener(event -> AwardFeedback.tick());
         ClientPlayerNetworkEvent.LoggingOut.BUS.addListener(event -> TrophyParticles.clear());
         //?} else if >=1.21.9 {
