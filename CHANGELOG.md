@@ -9,7 +9,8 @@ All notable changes to NeroTrophies are documented here. The format follows
 ### Changed
 
 - For contributors: the Run, Debug and Server tasks in the workspace now build the Neroland mods they need before the game
-  starts, through `tools/launch.py`. They also cover Minecraft 26.4.1.
+  starts, through `tools/launch.py`, and the Fabric jars Gradle asks for whichever loader you start. They also cover
+  Minecraft 26.4.1.
 
 ## [0.9.0] - 2026-12-24
 
