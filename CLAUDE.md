@@ -7,7 +7,7 @@ for milestones from every Nero mod, awards **trophies** defined in JSON, and giv
 pedestals and cabinets so a base becomes a record of what its owner has done across the ecosystem. The trophy
 registry and API live in Neroland Core; this mod is the provider, the store and the blocks.
 
-**Status: 0.9.0** (`mod_version`; Core pin 1.37.3). 0.9.0 adds `demo/NeroTrophiesDemoModule`, the exhibit for Core's
+**Status: 0.10.0** (`mod_version`; Core pin 1.39.2). 0.10.0 gives the block textures the family's shading. 0.9.0 adds `demo/NeroTrophiesDemoModule`, the exhibit for Core's
 Nero Mods Demo world (`>=26.3` only; its trophies use blank or replica stamps, so no name is stored or shown; check it
 with `:fabric:26.4.1:captureDemo`). The mod began (0.0.1-alpha.1) as an empty scaffold: one entry class
 per loader, common init, the creative tab, config and opt-out telemetry.
@@ -19,7 +19,7 @@ per loader, common init, the creative tab, config and opt-out telemetry.
 | `common/src/main/java/za/co/neroland/nerotrophies/` | Loader-agnostic code (vanilla + Core APIs only, no loader imports) |
 | `common/src/main/resources/` | Shared assets, lang, mixin config, `pack.mcmeta`, mod-list logo |
 | `fabric/`, `forge/`, `neoforge/` | One branch per loader: entry points, `PlatformInfo` implementation, manifest templates |
-| `tools/` | `ecj.prefs` (analyzer settings), `gen_logo.py` (family logo), the Gradle MCP server |
+| `tools/` | `ecj.prefs` (analyzer settings), `gen_logo.py` (family logo), `neroland_style.py` (block texture finish), `art/` (texture and model generators), the Gradle MCP server |
 | `art/` | Logo outputs |
 | `wiki/` | Player-facing wiki pages, published to the public GitHub wiki |
 
@@ -100,6 +100,9 @@ Neroland Core is resolved from `mavenLocal()` or GitHub Packages; see [USING-COR
 - **Numbered init.** `NeroTrophiesCommon.init()` runs fixed, numbered steps; new work fills the reserved slot.
 - **One `MenuOpener` for every GUI** once screens arrive. Never call `Player#openMenu` directly.
 - **Block-entity renderers cull by distance and frustum** and never return a blanket `true` from `shouldRender`.
+- **Block textures go through `tools/neroland_style.py`** (`save_block`; `--check` fails on an unfinished one). It keeps
+  every pixel's colour and only changes shading; glow, tint and ghost layers are skipped by name, see-through textures by their
+  alpha. Never run a hue change over a block. `tools/art/gen_trophy_art.py` draws the textures and calls it (`--check`).
 - **Item highlight tags** (`neroland:highlight/*`) on every item.
 - **Config through Core's `ConfigSchema`** (`config/nerotrophies.properties`).
 - **Opt-out Sentry telemetry** with no personal data. The DSN is a compile-time constant in

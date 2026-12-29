@@ -6,8 +6,14 @@ All notable changes to NeroTrophies are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.10.0] - 2026-12-28
+
 ### Changed
 
+- Block textures have new, slightly brighter shading. Every block keeps its own colours. The cabinet
+  glass, the spotlight beam and the glow on silver, gold and nero trophies are unchanged.
+- Requires Neroland Core 1.39.2.
+- For contributors: block textures are finished by `tools/neroland_style.py` (`--check`).
 - For contributors: the Run, Debug and Server tasks in the workspace now build the Neroland mods they need before the game
   starts, through `tools/launch.py`, and the Fabric jars Gradle asks for whichever loader you start. They also cover
   Minecraft 26.4.1.
