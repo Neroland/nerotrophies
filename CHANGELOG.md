@@ -6,6 +6,10 @@ All notable changes to NeroTrophies are documented here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- For contributors: `tools/launch.py`, which the Run, Debug and Server tasks use, also starts on Python 3.8.
+
 ## [0.10.0] - 2026-12-28
 
 ### Changed
