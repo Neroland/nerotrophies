@@ -4,6 +4,17 @@ All notable changes to NeroTrophies are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [0.12.0] - 2027-01-01
+
+### Added
+
+- The **Hall of Fame** for NeroColonies 1.15.0 and later: a stepped pyramid with a trophy cup on top, in three levels. Its
+  Curator honours the trophies that the colony's owner has earned, which raises the colony's morale.
+
+### Changed
+
+- Built against NeoForge 26.4.1.9-beta on Minecraft 26.4.1.
+
 ## [0.11.0] - 2027-01-01
 
 ### Added

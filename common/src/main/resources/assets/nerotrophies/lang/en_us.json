@@ -962,5 +962,8 @@
   "screen.nerotrophies.season.join": "Join season",
   "screen.nerotrophies.season.hall.switch": "Show my name in the hall",
   "screen.nerotrophies.season.hall.hint": "This is off until you turn it on. Your name then shows on records and in the standings.",
-  "screen.nerotrophies.season.hall.hint2": "Turn it off again and your records are removed from the hall."
+  "screen.nerotrophies.season.hall.hint2": "Turn it off again and your records are removed from the hall.",
+  "blueprint.nerotrophies.hall_of_fame_1": "Hall of Fame I",
+  "blueprint.nerotrophies.hall_of_fame_2": "Hall of Fame II",
+  "blueprint.nerotrophies.hall_of_fame_3": "Hall of Fame III"
 }

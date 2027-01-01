@@ -33,6 +33,7 @@ All of these are optional, and most trophies come from the other Nero mods you i
 - **[Nerospace](https://www.curseforge.com/minecraft/mc-mods/nerospace)** gives you an Astronaut collection for your journey off Earth.
 - **[NeroCreatures](https://www.curseforge.com/minecraft/mc-mods/nerocreatures)** adds the Boss Hunter collection, for players who go looking for trouble.
 - **[NeroQuests](https://www.curseforge.com/minecraft/mc-mods/neroquests)** adds Hall of Fame, a quest chapter about building your trophy room.
+- **[NeroColonies](https://www.curseforge.com/minecraft/mc-mods/nerocolonies)**: your colony can build a Hall of Fame, and your trophies raise its morale.
 - **[NeroDecor](https://www.curseforge.com/minecraft/mc-mods/nerodecor)** can recolour your displays with its Chroma lighting.
 - **[NeroEconomy](https://www.curseforge.com/minecraft/mc-mods/neroeconomy)** can pay coins for trophies, if the server turns that on.
 

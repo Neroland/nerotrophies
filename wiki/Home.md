@@ -26,6 +26,7 @@ Trophies never gate gameplay. They are a record and a cosmetic: nothing in any m
 - [Display Blocks](Display-Blocks): the trophy, pedestal, cabinets, plaque and spotlight
 - [Collections](Collections): sets of trophies that unlock cabinet trims
 - [Trophy Seasons](Trophy-Seasons): weekly challenges, medals, crews and the Hall of Records
+- [Colony Hall of Fame](Colony-Hall-of-Fame): a building for NeroColonies where your trophies raise morale
 - [Demo World](Demo-World): walk through a ready-made trophy hall
 
 **The catalogue**
