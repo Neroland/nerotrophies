@@ -35,7 +35,8 @@ public class TrophyItem extends BlockItem {
         if (stamp == null) {
             return super.getName(stack);
         }
-        return Component.translatable(TrophyItemHooks.trophyTitle.apply(stamp.trophy()));
+        return za.co.neroland.nerotrophies.season.SeasonAwards.title(stamp.trophy())
+                .orElseGet(() -> Component.translatable(TrophyItemHooks.trophyTitle.apply(stamp.trophy())));
     }
 
     //? if >=1.21.5 {

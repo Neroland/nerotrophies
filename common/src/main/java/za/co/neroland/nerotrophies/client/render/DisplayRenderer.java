@@ -36,12 +36,12 @@ import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
 import za.co.neroland.nerotrophies.block.DisplayProps;
-import za.co.neroland.nerotrophies.blockentity.DisplayBlockEntity;
 
 /**
  * The shared base of NeroTrophies' block-entity renderers. Every per-line difference of the renderer API (the 1.21.9
@@ -53,10 +53,10 @@ import za.co.neroland.nerotrophies.blockentity.DisplayBlockEntity;
  * frustum-tests {@link #getRenderBoundingBox}. Client only.
  */
 //? if >=1.21.9 {
-public abstract class DisplayRenderer<T extends DisplayBlockEntity, S extends DisplayRenderer.State>
+public abstract class DisplayRenderer<T extends BlockEntity, S extends DisplayRenderer.State>
         implements BlockEntityRenderer<T, S> {
 //?} else {
-/*public abstract class DisplayRenderer<T extends DisplayBlockEntity, S extends DisplayRenderer.State>
+/*public abstract class DisplayRenderer<T extends BlockEntity, S extends DisplayRenderer.State>
         implements LegacyBlockEntityRenderer<T, S> {
 *///?}
 

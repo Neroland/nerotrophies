@@ -24,6 +24,7 @@ import net.minecraft.world.level.Level;
 
 import za.co.neroland.nerolandcore.trophy.TrophyApi;
 
+import za.co.neroland.nerotrophies.season.SeasonAwards;
 import za.co.neroland.nerotrophies.component.TrophyStamp;
 import za.co.neroland.nerotrophies.data.TrophyState;
 import za.co.neroland.nerotrophies.engine.NameSync;
@@ -259,7 +260,7 @@ public final class ServerNameSync implements NameSync {
 
             @Override
             public NamesUpdatePayload.View view(Identifier trophy) {
-                return TrophyApi.definition(s, trophy)
+                return SeasonAwards.find(s, trophy)
                         .map(d -> new NamesUpdatePayload.View(trophy, PayloadIo.tierByte(d.tier()), d.icon()))
                         .orElse(null);
             }

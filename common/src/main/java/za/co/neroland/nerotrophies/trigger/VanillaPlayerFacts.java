@@ -36,7 +36,7 @@ import za.co.neroland.nerolandcore.reputation.ReputationApi;
  * read-only progression, reputation and currency APIs. Identical on every loader and MC line. One instance serves one
  * player for one tick; the inventory is scanned at most once per instance. Server thread only; never logs.
  */
-final class VanillaPlayerFacts implements PlayerFacts {
+public final class VanillaPlayerFacts implements PlayerFacts {
 
     private record StatKey(Identifier type, Identifier stat) {
     }
@@ -49,7 +49,7 @@ final class VanillaPlayerFacts implements PlayerFacts {
     private final ServerPlayer player;
     private Map<Item, Long> inventory;
 
-    VanillaPlayerFacts(MinecraftServer server, ServerPlayer player) {
+    public VanillaPlayerFacts(MinecraftServer server, ServerPlayer player) {
         this.server = server;
         this.player = player;
     }

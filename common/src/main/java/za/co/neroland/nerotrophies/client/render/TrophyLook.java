@@ -90,6 +90,12 @@ public final class TrophyLook {
         return TrophyItemHooks.defaultKey("trophy", trophy, "title");
     }
 
+    /** A trophy's title, worked out from the id for season medals and cups. */
+    public static net.minecraft.network.chat.MutableComponent title(Identifier trophy) {
+        return za.co.neroland.nerotrophies.season.SeasonAwards.title(trophy)
+                .orElseGet(() -> net.minecraft.network.chat.Component.translatable(titleKey(trophy)));
+    }
+
     /** A collection's title lang key from the viewer's record, else Core's default key. */
     public static String collectionTitleKey(Identifier collection) {
         RecordPayload record = ClientTrophyRecord.current();

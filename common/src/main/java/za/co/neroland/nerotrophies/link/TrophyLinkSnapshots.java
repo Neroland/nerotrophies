@@ -23,6 +23,8 @@ import za.co.neroland.nerolandcore.trophy.TrophyDefinition;
 import za.co.neroland.nerolandcore.trophy.TrophyDefinitions;
 import za.co.neroland.nerolandcore.trophy.TrophyTier;
 
+import za.co.neroland.nerotrophies.season.CrewLook;
+import za.co.neroland.nerotrophies.season.SeasonAwards;
 import za.co.neroland.nerotrophies.data.TrophyRecord;
 import za.co.neroland.nerotrophies.data.TrophyState;
 import za.co.neroland.nerotrophies.engine.TriggerEvaluator;
@@ -118,6 +120,7 @@ public final class TrophyLinkSnapshots implements LinkSnapshotProvider {
     public static JsonObject trophies(@Nullable TrophyRecord record, TrophyDefinitions.Snapshot defs, LinkText text,
             RecordBuilder.ProgressSource progress, long now) {
         List<TrophyDefinition> sorted = new ArrayList<>(defs.trophies().values());
+        sorted.addAll(SeasonAwards.earnedBy(record));
         sorted.sort(ORDER);
         JsonArray shown = new JsonArray();
         List<TrophyDefinition> masked = new ArrayList<>();
@@ -185,7 +188,9 @@ public final class TrophyLinkSnapshots implements LinkSnapshotProvider {
     }
 
     static String title(TrophyDefinition d, LinkText text) {
-        return text.resolve(d.title(), LinkText.humanise(d.id()));
+        String title = text.resolve(d.title(), LinkText.humanise(d.id()));
+        return SeasonAwards.parse(d.id()).map(a -> title.replace("%1$s", Integer.toString(a.season())).replace("%2$s",
+                a.isCup() ? text.resolve(CrewLook.nameKey(a.crew()), LinkText.humanise(d.id())) : "")).orElse(title);
     }
 
     static String title(TrophyCollection c, LinkText text) {

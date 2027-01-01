@@ -14,6 +14,7 @@ import net.minecraft.resources.Identifier;
 import za.co.neroland.nerolandcore.trophy.TrophyDefinition;
 import za.co.neroland.nerolandcore.trophy.TrophyDefinitions;
 
+import za.co.neroland.nerotrophies.season.SeasonAwards;
 import za.co.neroland.nerotrophies.NeroTrophiesCommon;
 import za.co.neroland.nerotrophies.component.TrophyStamp;
 
@@ -58,7 +59,7 @@ public final class TrophyExport {
         for (TrophyRecord.Earned e : record.earnedEntries()) {
             JsonObject row = new JsonObject();
             row.addProperty("id", e.trophy().toString());
-            TrophyDefinition def = defs.trophies().get(e.trophy());
+            TrophyDefinition def = SeasonAwards.find(defs, e.trophy()).orElse(null);
             if (def != null) {
                 row.addProperty("title", def.title());
                 row.addProperty("tier", def.tier().getSerializedName());

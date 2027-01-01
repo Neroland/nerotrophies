@@ -76,11 +76,13 @@ public final class NeroTrophiesCommon {
 
         // 5. Trigger evaluation (owned by trigger/): installs the TriggerEvaluator and the live listeners.
         TrophyTriggers.init();
+        za.co.neroland.nerotrophies.season.SeasonEngine.init();
 
         // 6. Network payloads on NeroTrophies' own channel, before any loader builds it (payloads owned by network/).
         TrophyNetwork.init();
 
         // 7. Commands are registered by each loader through registerCommands; the gallery extends them here.
+        za.co.neroland.nerotrophies.season.SeasonCommands.init();
         TrophyGallery.init();
 
         // 7b. Nero Mods Demo: the exhibit in Core's demo world. Core's demo worlds exist on Minecraft 26.3 and newer.

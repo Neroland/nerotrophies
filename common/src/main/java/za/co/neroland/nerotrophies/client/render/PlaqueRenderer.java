@@ -55,7 +55,7 @@ public class PlaqueRenderer extends DisplayRenderer<PlaqueBlockEntity, PlaqueRen
             state.title = stack.getHoverName().getString();
         } else {
             state.other.clear();
-            state.title = stamp == null ? "" : Component.translatable(TrophyLook.titleKey(stamp.trophy())).getString();
+            state.title = stamp == null ? "" : TrophyLook.title(stamp.trophy()).getString();
         }
     }
 

@@ -11,6 +11,7 @@ import za.co.neroland.nerotrophies.NeroTrophiesCommon;
 import za.co.neroland.nerotrophies.blockentity.CabinetBlockEntity;
 import za.co.neroland.nerotrophies.blockentity.PedestalBlockEntity;
 import za.co.neroland.nerotrophies.blockentity.PlaqueBlockEntity;
+import za.co.neroland.nerotrophies.blockentity.SeasonPanelBlockEntity;
 import za.co.neroland.nerotrophies.blockentity.TrophyBlockEntity;
 
 /**
@@ -37,6 +38,10 @@ public final class ModBlockEntities {
     public static final RegistryEntry<BlockEntityType<PlaqueBlockEntity>> TROPHY_PLAQUE =
             BLOCK_ENTITIES.register(TrophyIds.TROPHY_PLAQUE, key -> BlockEntityTypeCompat.create(
                     PlaqueBlockEntity::new, ModBlocks.TROPHY_PLAQUE.get()));
+
+    public static final RegistryEntry<BlockEntityType<SeasonPanelBlockEntity>> SEASON_PANEL =
+            BLOCK_ENTITIES.register(TrophyIds.SEASON_PANEL, key -> BlockEntityTypeCompat.create(
+                    SeasonPanelBlockEntity::new, ModBlocks.SEASON_BOARD.get(), ModBlocks.RECORD_WALL.get()));
 
     private ModBlockEntities() {
     }

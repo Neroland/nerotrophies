@@ -37,6 +37,9 @@ public final class DisplayProps {
     /** A cabinet joins its neighbour on that side (same block, same facing, same binding). */
     public static final BooleanProperty LEFT = BooleanProperty.create("left");
     public static final BooleanProperty RIGHT = BooleanProperty.create("right");
+    /** Record Wall: joined to a wall tile of the same facing above or below. */
+    public static final BooleanProperty UP = BooleanProperty.create("up");
+    public static final BooleanProperty DOWN = BooleanProperty.create("down");
     public static final EnumProperty<TrimStyle> TRIM = EnumProperty.create("trim", TrimStyle.class);
 
     private DisplayProps() {

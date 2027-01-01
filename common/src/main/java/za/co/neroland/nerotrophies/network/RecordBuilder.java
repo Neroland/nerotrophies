@@ -12,6 +12,7 @@ import za.co.neroland.nerolandcore.trophy.TrophyCollection;
 import za.co.neroland.nerolandcore.trophy.TrophyDefinition;
 import za.co.neroland.nerolandcore.trophy.TrophyDefinitions;
 
+import za.co.neroland.nerotrophies.season.SeasonAwards;
 import za.co.neroland.nerotrophies.data.TrophyRecord;
 import za.co.neroland.nerotrophies.data.TrophyState;
 import za.co.neroland.nerotrophies.engine.TriggerEvaluator;
@@ -48,6 +49,7 @@ public final class RecordBuilder {
             ProgressSource progress, long now, long cooldownMillis) {
         TrophyRecord record = state.record(player).orElse(null);
         List<TrophyDefinition> sorted = new ArrayList<>(defs.trophies().values());
+        sorted.addAll(SeasonAwards.earnedBy(record));
         sorted.sort(ORDER);
         List<RecordPayload.CollectionView> collections = collections(record, defs);
         long budget = RECORD_BUDGET_BYTES;

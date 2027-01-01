@@ -5,7 +5,7 @@ import java.util.List;
 import za.co.neroland.nerotrophies.registry.TrophyIds;
 
 /**
- * The twelve cabinet trims: a trim id, the frame style it draws and its accent colour (tint index
+ * The cabinet trims: a trim id, the frame style it draws and its accent colour (tint index
  * 2). The order is the order the cabinet screen steps through. An unknown id (a pack removed it) draws as
  * {@code standard} and is never rewritten.
  */
@@ -27,7 +27,12 @@ public final class Trims {
             new Trim("wild_teal", TrimStyle.WILD, 0x56CCC4),
             new Trim("neon_pink", TrimStyle.NEON, 0xFF3FA4),
             new Trim("neon_rose", TrimStyle.NEON, 0xE8788E),
-            new Trim("prism", TrimStyle.PRISM, 0x9B6BFF));
+            new Trim("prism", TrimStyle.PRISM, 0x9B6BFF),
+            // Won with a silver or gold medal in a Trophy Season.
+            new Trim("season_aurora", TrimStyle.ORBITAL, 0x7CF5C8),
+            new Trim("season_ember", TrimStyle.LAUREL, 0xFF7A3C),
+            new Trim("season_tide", TrimStyle.WILD, 0x4AA8FF),
+            new Trim("season_royal", TrimStyle.NEON, 0xB388FF));
 
     private Trims() {
     }

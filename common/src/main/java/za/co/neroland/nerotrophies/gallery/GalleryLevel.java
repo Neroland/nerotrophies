@@ -28,6 +28,7 @@ import za.co.neroland.nerolandcore.trophy.TrophyApi;
 import za.co.neroland.nerolandcore.trophy.TrophyDefinition;
 import za.co.neroland.nerolandcore.trophy.TrophyTier;
 
+import za.co.neroland.nerotrophies.season.SeasonAwards;
 import za.co.neroland.nerotrophies.block.DisplayProps;
 import za.co.neroland.nerotrophies.block.Trims;
 import za.co.neroland.nerotrophies.blockentity.CabinetBlockEntity;
@@ -175,7 +176,7 @@ public final class GalleryLevel implements GalleryWorld {
     }
 
     private TrophyTier tierOf(TrophyStamp stamp) {
-        return TrophyApi.definition(this.level.getServer(), stamp.trophy()).map(TrophyDefinition::tier)
+        return SeasonAwards.find(this.level.getServer(), stamp.trophy()).map(TrophyDefinition::tier)
                 .orElse(TrophyTier.BRONZE);
     }
 

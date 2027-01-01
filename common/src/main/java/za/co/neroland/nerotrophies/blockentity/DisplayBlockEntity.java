@@ -45,6 +45,7 @@ import za.co.neroland.nerolandcore.palette.PaletteRegistry;
 import za.co.neroland.nerolandcore.trophy.TrophyApi;
 import za.co.neroland.nerolandcore.trophy.TrophyDefinition;
 
+import za.co.neroland.nerotrophies.season.SeasonAwards;
 import za.co.neroland.nerotrophies.block.DisplayProps;
 import za.co.neroland.nerotrophies.component.TrophyStamp;
 import za.co.neroland.nerotrophies.data.TrophyState;
@@ -287,7 +288,7 @@ public abstract class DisplayBlockEntity extends BlockEntity {
                 continue;
             }
             TrophyStatus status = TokenResolver.resolve(state, stamp.trophy(), stamp.token()).status();
-            Optional<TrophyDefinition> def = TrophyApi.definition(server, stamp.trophy());
+            Optional<TrophyDefinition> def = SeasonAwards.find(server, stamp.trophy());
             fresh.add(new SlotView(slot, def.map(TrophyDefinition::tier), def.map(TrophyDefinition::icon),
                     status == TrophyStatus.REPLICA));
         }

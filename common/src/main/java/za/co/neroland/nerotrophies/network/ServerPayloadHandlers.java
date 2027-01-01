@@ -49,6 +49,12 @@ public final class ServerPayloadHandlers {
         }
     }
 
+    static void season(SeasonActionPayload payload, ServerPlayer sender) {
+        if (LIMITER.tryAcquire(sender.getUUID())) {
+            za.co.neroland.nerotrophies.season.SeasonEngine.act(sender, payload);
+        }
+    }
+
     static void bookRefresh(BookRefreshPayload payload, ServerPlayer sender) {
         UUID id = sender.getUUID();
         if (LIMITER.tryAcquire(id) && LIMITER.tryRefresh(id)) {
