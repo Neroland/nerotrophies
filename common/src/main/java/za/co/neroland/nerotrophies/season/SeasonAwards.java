@@ -103,8 +103,16 @@ public final class SeasonAwards {
 
     /** The full title ("Gold Medal, Trophy Season 3"), or empty for an ordinary trophy. */
     public static Optional<MutableComponent> title(Identifier id) {
-        return parse(id).map(a -> a.isCup()
-                ? Component.translatable(titleKey(a), a.season(), Component.translatable(CrewLook.nameKey(a.crew())))
-                : Component.translatable(titleKey(a), a.season()));
+        return parse(id).map(a -> text(titleKey(a), a));
+    }
+
+    /** How it was won, or empty for an ordinary trophy. */
+    public static Optional<MutableComponent> description(Identifier id) {
+        return parse(id).map(a -> text(titleKey(a) + ".desc", a));
+    }
+
+    private static MutableComponent text(String key, Award a) {
+        return a.isCup() ? Component.translatable(key, a.season(), Component.translatable(CrewLook.nameKey(a.crew())))
+                : Component.translatable(key, a.season());
     }
 }

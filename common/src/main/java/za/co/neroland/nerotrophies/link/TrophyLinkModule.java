@@ -34,13 +34,15 @@ import za.co.neroland.nerotrophies.platform.Services;
 public final class TrophyLinkModule {
 
     public static final String MODULE_ID = NeroTrophiesCommon.MOD_ID;
-    /** Additive changes keep 1; bump on any change to an existing field's shape. */
-    public static final int SCHEMA_VERSION = 1;
+    /** 2 adds the section {@code season}; bump on a new section or any change to an existing field's shape. */
+    public static final int SCHEMA_VERSION = 2;
 
     public static final String SECTION_TROPHIES = "trophies";
     public static final String SECTION_COLLECTIONS = "collections";
     public static final String SECTION_SUMMARY = "summary";
-    public static final List<String> SECTIONS = List.of(SECTION_TROPHIES, SECTION_COLLECTIONS, SECTION_SUMMARY);
+    public static final String SECTION_SEASON = "season";
+    public static final List<String> SECTIONS = List.of(SECTION_TROPHIES, SECTION_COLLECTIONS, SECTION_SUMMARY,
+            SECTION_SEASON);
     public static final List<String> ACTIONS = List.of();
 
     private static final TrophyLinkEvents EVENTS = new TrophyLinkEvents();
