@@ -1,0 +1,16 @@
+{
+  "icon": "minecraft:turtle_helmet",
+  "stat_type": "minecraft:custom",
+  "stats": [
+    "minecraft:swim_one_cm",
+    "minecraft:walk_under_water_one_cm",
+    "minecraft:walk_on_water_one_cm"
+  ],
+  "per": 100,
+  "steps": [
+    300,
+    1500,
+    5000
+  ],
+  "daily": 1000
+}

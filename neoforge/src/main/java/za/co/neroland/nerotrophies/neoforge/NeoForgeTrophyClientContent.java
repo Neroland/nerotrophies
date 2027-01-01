@@ -18,6 +18,7 @@ import za.co.neroland.nerotrophies.client.render.CabinetRenderer;
 import za.co.neroland.nerotrophies.client.render.DisplayTints;
 import za.co.neroland.nerotrophies.client.render.PedestalRenderer;
 import za.co.neroland.nerotrophies.client.render.PlaqueRenderer;
+import za.co.neroland.nerotrophies.client.render.SeasonPanelRenderer;
 import za.co.neroland.nerotrophies.client.render.TrophyRenderClient;
 import za.co.neroland.nerotrophies.client.render.TrophyRenderer;
 import za.co.neroland.nerotrophies.client.screen.TrophyCabinetScreen;
@@ -48,6 +49,7 @@ public final class NeoForgeTrophyClientContent {
                 renderer(helper, ModBlockEntities.TROPHY_CABINET.get(), ctx -> new CabinetRenderer());
                 renderer(helper, ModBlockEntities.WALL_CABINET.get(), ctx -> new CabinetRenderer());
                 renderer(helper, ModBlockEntities.TROPHY_PLAQUE.get(), ctx -> new PlaqueRenderer());
+                renderer(helper, ModBlockEntities.SEASON_PANEL.get(), ctx -> new SeasonPanelRenderer());
             });
             event.register(net.minecraft.client.core.registries.ClientRegistries.MENU_SCREEN, helper -> {
                 screen(helper, ModMenuTypes.TROPHY_CABINET.get(), TrophyCabinetScreen::new);
@@ -64,6 +66,7 @@ public final class NeoForgeTrophyClientContent {
             event.registerBlockEntityRenderer(ModBlockEntities.TROPHY_CABINET.get(), ctx -> new CabinetRenderer());
             event.registerBlockEntityRenderer(ModBlockEntities.WALL_CABINET.get(), ctx -> new CabinetRenderer());
             event.registerBlockEntityRenderer(ModBlockEntities.TROPHY_PLAQUE.get(), ctx -> new PlaqueRenderer());
+            event.registerBlockEntityRenderer(ModBlockEntities.SEASON_PANEL.get(), ctx -> new SeasonPanelRenderer());
         });
         *///?}
         //? if >=26.4 {

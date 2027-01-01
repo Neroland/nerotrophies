@@ -1,0 +1,14 @@
+{
+  "icon": "minecraft:oak_boat",
+  "stat_type": "minecraft:custom",
+  "stats": [
+    "minecraft:boat_one_cm"
+  ],
+  "per": 100,
+  "steps": [
+    1000,
+    6000,
+    20000
+  ],
+  "daily": 4000
+}

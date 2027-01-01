@@ -1,0 +1,14 @@
+{
+  "icon": "minecraft:ladder",
+  "stat_type": "minecraft:custom",
+  "stats": [
+    "minecraft:climb_one_cm"
+  ],
+  "per": 100,
+  "steps": [
+    100,
+    400,
+    1200
+  ],
+  "daily": 240
+}

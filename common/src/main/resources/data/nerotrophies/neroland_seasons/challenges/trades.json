@@ -1,0 +1,13 @@
+{
+  "icon": "minecraft:emerald",
+  "stat_type": "minecraft:custom",
+  "stats": [
+    "minecraft:traded_with_villager"
+  ],
+  "steps": [
+    5,
+    25,
+    80
+  ],
+  "daily": 16
+}

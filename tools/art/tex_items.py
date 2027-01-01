@@ -3,6 +3,7 @@ front elevation at half scale so the tier reads in a slot with no highlight bord
 from palette import (G_DARK, GRAPHITE, GRAPHITE_4, TRIM, STEEL, STEEL_DK, G_LIGHT, GLASS, TEXT, TEXT_2,
                      TEXT_FAINT, TROPHY_ACCENT, TROPHY_ACCENT_BRIGHT, TROPHY_ACCENT_DIM, VELVET, VELVET_LT,
                      PRISM_A, PRISM_B, PRISM_MID, RAMPS, REPLICA_RAMP, REPLICA, REPLICA_DK, REPLICA_LT, TIERS)
+from palette import CREW_COLOURS, crew_ramp
 from px import Canvas
 
 HEX4 = [".XX.", "XXXX", "XXXX", ".XX."]
@@ -151,6 +152,92 @@ def trophy_spotlight():
     return c
 
 
+def season_board():
+    c = Canvas(16, 16)
+    c.r(1, 1, 14, 14, GRAPHITE_4)
+    c.r(1, 1, 14, 1, TRIM)
+    c.r(1, 1, 1, 14, TRIM)
+    c.r(2, 2, 12, 12, GLASS)
+    for (x, y) in ((1, 1), (14, 1), (1, 14), (14, 14)):          # corner fittings
+        c.p(x, y, TROPHY_ACCENT)
+    c.r(6, 1, 4, 1, TROPHY_ACCENT)                               # crest
+    c.r(7, 1, 2, 1, TROPHY_ACCENT_BRIGHT)
+    c.r(4, 4, 8, 1, TROPHY_ACCENT_BRIGHT)                        # title and the three best
+    for y, w, colour in ((6, 7, TEXT_2), (8, 6, TEXT_2), (10, 5, TEXT_2)):
+        c.p(3, y, TROPHY_ACCENT)
+        c.r(5, y, w, 1, colour)
+    c.r(4, 12, 8, 1, TROPHY_ACCENT_DIM)
+    c.outline(G_DARK)
+    return c
+
+
+def record_wall():
+    g = RAMPS["gold"]
+    c = Canvas(16, 16)
+    c.r(1, 1, 14, 14, GRAPHITE_4)
+    c.r(1, 1, 14, 1, TRIM)
+    c.r(1, 1, 1, 14, TRIM)
+    c.r(2, 2, 12, 12, GLASS)
+    c.art(5, 3, ["XXXXXX", "XLXXXX", ".LXXX.", "..XX..", ".XXXX."], {"X": g.BASE, "L": g.HI})
+    c.r(4, 8, 8, 1, TROPHY_ACCENT)                               # ledge
+    c.r(4, 10, 8, 1, TEXT_2)
+    c.r(5, 12, 6, 1, g.LT)
+    c.outline(G_DARK)
+    return c
+
+
+DISC10 = [3, 1, 1, 0, 0, 0, 0, 1, 1, 3]
+EMBLEMS = {"bronze": ["......", "..XX..", ".XXXX.", ".XXXX.", "..XX..", "......"],
+           "silver": ["......", ".XXXX.", "......", "......", ".XXXX.", "......"],
+           "gold": ["..XX..", "..XX..", "XXXXXX", ".XXXX.", ".XXXX.", "XX..XX"]}
+
+
+def medal(tier):
+    """The whole medal; gen_trophy_models raises the disc and its emblem out of this sprite."""
+    r = RAMPS[tier]
+    c = Canvas(16, 16)
+    c.r(3, 0, 10, 1, G_LIGHT)                                    # pin
+    for y, inset in ((1, 0), (2, 0), (3, 0), (4, 1), (5, 2), (6, 2)):
+        for x in range(4 + inset, 12 - inset):                   # ribbon
+            k = min(x - 4, 11 - x)
+            c.p(x, y, (TROPHY_ACCENT_DIM, TROPHY_ACCENT, TROPHY_ACCENT, TROPHY_ACCENT_BRIGHT)[k])
+    for j, inset in enumerate(DISC10):
+        y = 6 + j
+        for x in range(3 + inset, 13 - inset):
+            edge = (x == 3 + inset or x == 12 - inset or j in (0, 9)
+                    or (j in (1, 8) and not 6 <= x <= 9))
+            lit = (x - 3) + j < 9
+            c.p(x, y, (r.LT if lit else r.DK) if edge else r.BASE)
+    for j, row in enumerate(EMBLEMS[tier]):
+        for i, ch in enumerate(row):
+            if ch == "X":
+                c.p(5 + i, 8 + j, r.HI)
+    return c
+
+
+def crew_cup(colour):
+    """Sheet for the 3D cup: see cup_model in gen_trophy_models."""
+    r, s = crew_ramp(colour), RAMPS["silver"]
+    c = Canvas(16, 16, r.BASE)
+    c.r(0, 0, 8, 1, r.HI)                                        # bowl side 8x6
+    c.r(0, 1, 8, 1, r.LT)
+    c.r(0, 1, 2, 4, r.LT)
+    c.r(0, 5, 8, 1, r.DK)
+    c.r(7, 1, 1, 5, r.DK)
+    c.r(8, 0, 8, 2, r.DK)                                        # bowl foot
+    c.r(8, 0, 8, 1, r.BASE)
+    c.r(8, 2, 8, 8, r.DEEP)                                      # inside
+    c.r(0, 8, 8, 1, s.HI)                                        # rim
+    c.r(0, 9, 8, 1, s.LT)
+    c.r(0, 10, 8, 2, s.LT)                                       # metal: lit, plain, shaded
+    c.r(0, 12, 8, 2, s.BASE)
+    c.r(0, 14, 8, 2, s.DK)
+    c.r(8, 10, 8, 6, s.BASE)
+    c.r(8, 10, 8, 1, s.HI)
+    c.r(8, 15, 8, 1, s.DK)
+    return c
+
+
 def build():
     out = {}
     for t in TIERS:
@@ -160,4 +247,10 @@ def build():
     out["trophy_book"] = trophy_book()
     out["trophy_plaque"] = trophy_plaque()
     out["trophy_spotlight"] = trophy_spotlight()
+    out["season_board"] = season_board()
+    out["record_wall"] = record_wall()
+    for t in ("bronze", "silver", "gold"):
+        out["%s_medal" % t] = medal(t)
+    for name, colour in CREW_COLOURS.items():
+        out["crew_cup_%s" % name] = crew_cup(colour)
     return out

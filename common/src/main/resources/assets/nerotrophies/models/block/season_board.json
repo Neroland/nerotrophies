@@ -1,0 +1,685 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "nerotrophies:block/season_board",
+    "panel": "nerotrophies:block/season_board",
+    "fittings": "nerotrophies:block/season_fittings"
+  },
+  "elements": [
+    {
+      "name": "glass",
+      "from": [
+        0,
+        0,
+        14.5
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#panel",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#fittings",
+          "uv": [
+            4.0,
+            10.0,
+            8.0,
+            14.0
+          ],
+          "cullface": "south"
+        }
+      }
+    },
+    {
+      "name": "frame up",
+      "from": [
+        0,
+        15,
+        14
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#fittings",
+          "uv": [
+            0.0,
+            4.0,
+            16.0,
+            5.0
+          ]
+        },
+        "up": {
+          "texture": "#fittings",
+          "uv": [
+            0.0,
+            4.5,
+            16.0,
+            5.0
+          ]
+        },
+        "down": {
+          "texture": "#fittings",
+          "uv": [
+            0.0,
+            4.5,
+            16.0,
+            5.0
+          ]
+        },
+        "east": {
+          "texture": "#fittings",
+          "uv": [
+            0.0,
+            4.5,
+            1.0,
+            5.0
+          ]
+        },
+        "west": {
+          "texture": "#fittings",
+          "uv": [
+            0.0,
+            4.5,
+            1.0,
+            5.0
+          ]
+        },
+        "south": {
+          "texture": "#fittings",
+          "uv": [
+            0.0,
+            4.5,
+            16.0,
+            5.0
+          ],
+          "cullface": "south"
+        }
+      }
+    },
+    {
+      "name": "frame down",
+      "from": [
+        0,
+        0,
+        14
+      ],
+      "to": [
+        16,
+        1,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#fittings",
+          "uv": [
+            0.0,
+            6.0,
+            16.0,
+            7.0
+          ]
+        },
+        "up": {
+          "texture": "#fittings",
+          "uv": [
+            0.0,
+            4.5,
+            16.0,
+            5.0
+          ]
+        },
+        "down": {
+          "texture": "#fittings",
+          "uv": [
+            0.0,
+            4.5,
+            16.0,
+            5.0
+          ]
+        },
+        "east": {
+          "texture": "#fittings",
+          "uv": [
+            0.0,
+            4.5,
+            1.0,
+            5.0
+          ]
+        },
+        "west": {
+          "texture": "#fittings",
+          "uv": [
+            0.0,
+            4.5,
+            1.0,
+            5.0
+          ]
+        },
+        "south": {
+          "texture": "#fittings",
+          "uv": [
+            0.0,
+            4.5,
+            16.0,
+            5.0
+          ],
+          "cullface": "south"
+        }
+      }
+    },
+    {
+      "name": "frame left",
+      "from": [
+        15,
+        0,
+        14
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#fittings",
+          "uv": [
+            0.0,
+            10.0,
+            1.0,
+            16.0
+          ]
+        },
+        "east": {
+          "texture": "#fittings",
+          "uv": [
+            0.0,
+            4.5,
+            16.0,
+            5.0
+          ]
+        },
+        "west": {
+          "texture": "#fittings",
+          "uv": [
+            0.0,
+            4.5,
+            16.0,
+            5.0
+          ]
+        },
+        "up": {
+          "texture": "#fittings",
+          "uv": [
+            0.0,
+            4.5,
+            1.0,
+            5.0
+          ]
+        },
+        "down": {
+          "texture": "#fittings",
+          "uv": [
+            0.0,
+            4.5,
+            1.0,
+            5.0
+          ]
+        },
+        "south": {
+          "texture": "#fittings",
+          "uv": [
+            0.0,
+            4.5,
+            16.0,
+            5.0
+          ],
+          "cullface": "south"
+        }
+      }
+    },
+    {
+      "name": "frame right",
+      "from": [
+        0,
+        0,
+        14
+      ],
+      "to": [
+        1,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#fittings",
+          "uv": [
+            2.0,
+            10.0,
+            3.0,
+            16.0
+          ]
+        },
+        "east": {
+          "texture": "#fittings",
+          "uv": [
+            0.0,
+            4.5,
+            16.0,
+            5.0
+          ]
+        },
+        "west": {
+          "texture": "#fittings",
+          "uv": [
+            0.0,
+            4.5,
+            16.0,
+            5.0
+          ]
+        },
+        "up": {
+          "texture": "#fittings",
+          "uv": [
+            0.0,
+            4.5,
+            1.0,
+            5.0
+          ]
+        },
+        "down": {
+          "texture": "#fittings",
+          "uv": [
+            0.0,
+            4.5,
+            1.0,
+            5.0
+          ]
+        },
+        "south": {
+          "texture": "#fittings",
+          "uv": [
+            0.0,
+            4.5,
+            16.0,
+            5.0
+          ],
+          "cullface": "south"
+        }
+      }
+    },
+    {
+      "name": "corner fitting",
+      "from": [
+        13.5,
+        13.5,
+        13.86
+      ],
+      "to": [
+        16.02,
+        16.02,
+        14.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#fittings",
+          "uv": [
+            0.0,
+            0.0,
+            2.5,
+            2.5
+          ]
+        },
+        "east": {
+          "texture": "#fittings",
+          "uv": [
+            0.0,
+            0.0,
+            2.5,
+            0.5
+          ]
+        },
+        "west": {
+          "texture": "#fittings",
+          "uv": [
+            0.0,
+            0.0,
+            2.5,
+            0.5
+          ]
+        },
+        "up": {
+          "texture": "#fittings",
+          "uv": [
+            0.0,
+            0.0,
+            2.5,
+            0.5
+          ]
+        },
+        "down": {
+          "texture": "#fittings",
+          "uv": [
+            0.0,
+            0.0,
+            2.5,
+            0.5
+          ]
+        }
+      }
+    },
+    {
+      "name": "corner fitting",
+      "from": [
+        -0.02,
+        13.5,
+        13.86
+      ],
+      "to": [
+        2.5,
+        16.02,
+        14.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#fittings",
+          "uv": [
+            2.5,
+            0.0,
+            0.0,
+            2.5
+          ]
+        },
+        "east": {
+          "texture": "#fittings",
+          "uv": [
+            0.0,
+            0.0,
+            2.5,
+            0.5
+          ]
+        },
+        "west": {
+          "texture": "#fittings",
+          "uv": [
+            0.0,
+            0.0,
+            2.5,
+            0.5
+          ]
+        },
+        "up": {
+          "texture": "#fittings",
+          "uv": [
+            0.0,
+            0.0,
+            2.5,
+            0.5
+          ]
+        },
+        "down": {
+          "texture": "#fittings",
+          "uv": [
+            0.0,
+            0.0,
+            2.5,
+            0.5
+          ]
+        }
+      }
+    },
+    {
+      "name": "corner fitting",
+      "from": [
+        13.5,
+        -0.02,
+        13.86
+      ],
+      "to": [
+        16.02,
+        2.5,
+        14.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#fittings",
+          "uv": [
+            0.0,
+            2.5,
+            2.5,
+            0.0
+          ]
+        },
+        "east": {
+          "texture": "#fittings",
+          "uv": [
+            0.0,
+            0.0,
+            2.5,
+            0.5
+          ]
+        },
+        "west": {
+          "texture": "#fittings",
+          "uv": [
+            0.0,
+            0.0,
+            2.5,
+            0.5
+          ]
+        },
+        "up": {
+          "texture": "#fittings",
+          "uv": [
+            0.0,
+            0.0,
+            2.5,
+            0.5
+          ]
+        },
+        "down": {
+          "texture": "#fittings",
+          "uv": [
+            0.0,
+            0.0,
+            2.5,
+            0.5
+          ]
+        }
+      }
+    },
+    {
+      "name": "corner fitting",
+      "from": [
+        -0.02,
+        -0.02,
+        13.86
+      ],
+      "to": [
+        2.5,
+        2.5,
+        14.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#fittings",
+          "uv": [
+            2.5,
+            2.5,
+            0.0,
+            0.0
+          ]
+        },
+        "east": {
+          "texture": "#fittings",
+          "uv": [
+            0.0,
+            0.0,
+            2.5,
+            0.5
+          ]
+        },
+        "west": {
+          "texture": "#fittings",
+          "uv": [
+            0.0,
+            0.0,
+            2.5,
+            0.5
+          ]
+        },
+        "up": {
+          "texture": "#fittings",
+          "uv": [
+            0.0,
+            0.0,
+            2.5,
+            0.5
+          ]
+        },
+        "down": {
+          "texture": "#fittings",
+          "uv": [
+            0.0,
+            0.0,
+            2.5,
+            0.5
+          ]
+        }
+      }
+    },
+    {
+      "name": "crest",
+      "from": [
+        4.5,
+        14,
+        13.6
+      ],
+      "to": [
+        11.5,
+        16.02,
+        14.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#fittings",
+          "uv": [
+            4.0,
+            0.0,
+            11.0,
+            2.0
+          ]
+        },
+        "up": {
+          "texture": "#fittings",
+          "uv": [
+            4.0,
+            0.0,
+            11.0,
+            0.5
+          ]
+        },
+        "down": {
+          "texture": "#fittings",
+          "uv": [
+            4.0,
+            1.5,
+            11.0,
+            2.0
+          ]
+        },
+        "east": {
+          "texture": "#fittings",
+          "uv": [
+            4.0,
+            0.0,
+            4.5,
+            2.0
+          ]
+        },
+        "west": {
+          "texture": "#fittings",
+          "uv": [
+            4.0,
+            0.0,
+            4.5,
+            2.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "crest gem",
+      "from": [
+        7,
+        14,
+        13.5
+      ],
+      "to": [
+        9,
+        16,
+        13.6
+      ],
+      "shade": false,
+      "light_emission": 15,
+      "faces": {
+        "north": {
+          "texture": "#fittings",
+          "uv": [
+            6.5,
+            0.0,
+            8.5,
+            2.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "lit line",
+      "from": [
+        2.5,
+        1,
+        14.4
+      ],
+      "to": [
+        13.5,
+        1.4,
+        14.5
+      ],
+      "shade": false,
+      "light_emission": 15,
+      "faces": {
+        "north": {
+          "texture": "#fittings",
+          "uv": [
+            0.0,
+            8.0,
+            8.0,
+            8.5
+          ]
+        },
+        "up": {
+          "texture": "#fittings",
+          "uv": [
+            0.0,
+            8.0,
+            8.0,
+            8.5
+          ]
+        }
+      }
+    }
+  ]
+}

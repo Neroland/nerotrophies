@@ -1,0 +1,33 @@
+{
+  "icon": "minecraft:golden_carrot",
+  "stat_type": "minecraft:used",
+  "stats": [
+    "minecraft:cooked_beef",
+    "minecraft:cooked_porkchop",
+    "minecraft:cooked_chicken",
+    "minecraft:cooked_mutton",
+    "minecraft:cooked_rabbit",
+    "minecraft:cooked_cod",
+    "minecraft:cooked_salmon",
+    "minecraft:bread",
+    "minecraft:baked_potato",
+    "minecraft:golden_carrot",
+    "minecraft:apple",
+    "minecraft:golden_apple",
+    "minecraft:pumpkin_pie",
+    "minecraft:cookie",
+    "minecraft:mushroom_stew",
+    "minecraft:rabbit_stew",
+    "minecraft:beetroot_soup",
+    "minecraft:suspicious_stew",
+    "minecraft:honey_bottle",
+    "minecraft:melon_slice",
+    "minecraft:dried_kelp"
+  ],
+  "steps": [
+    10,
+    50,
+    150
+  ],
+  "daily": 30
+}

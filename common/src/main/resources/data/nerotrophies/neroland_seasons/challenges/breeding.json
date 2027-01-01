@@ -1,0 +1,13 @@
+{
+  "icon": "minecraft:egg",
+  "stat_type": "minecraft:custom",
+  "stats": [
+    "minecraft:animals_bred"
+  ],
+  "steps": [
+    10,
+    40,
+    120
+  ],
+  "daily": 24
+}

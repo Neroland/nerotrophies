@@ -1,0 +1,14 @@
+{
+  "icon": "minecraft:minecart",
+  "stat_type": "minecraft:custom",
+  "stats": [
+    "minecraft:minecart_one_cm"
+  ],
+  "per": 100,
+  "steps": [
+    500,
+    3000,
+    10000
+  ],
+  "daily": 2000
+}

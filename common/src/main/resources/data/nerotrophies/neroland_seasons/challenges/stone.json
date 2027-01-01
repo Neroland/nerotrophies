@@ -1,0 +1,24 @@
+{
+  "icon": "minecraft:cobblestone",
+  "stat_type": "minecraft:mined",
+  "stats": [
+    "minecraft:stone",
+    "minecraft:deepslate",
+    "minecraft:granite",
+    "minecraft:diorite",
+    "minecraft:andesite",
+    "minecraft:tuff",
+    "minecraft:calcite",
+    "minecraft:dripstone_block",
+    "minecraft:netherrack",
+    "minecraft:basalt",
+    "minecraft:blackstone",
+    "minecraft:end_stone"
+  ],
+  "steps": [
+    300,
+    1500,
+    5000
+  ],
+  "daily": 1000
+}

@@ -27,6 +27,9 @@ def load_model(name):
     if parent.startswith("nerotrophies:block/"):
         textures, elements = load_model(parent.split("block/", 1)[1])
         textures = dict(textures)
+    elif parent.startswith("nerotrophies:item/"):
+        textures, elements = load_model("../item/" + parent.split("item/", 1)[1])
+        textures = dict(textures)
     textures.update(data.get("textures", {}))
     if "elements" in data:
         elements = data["elements"]

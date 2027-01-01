@@ -1,0 +1,15 @@
+{
+  "icon": "minecraft:potion",
+  "stat_type": "minecraft:used",
+  "stats": [
+    "minecraft:potion",
+    "minecraft:splash_potion",
+    "minecraft:lingering_potion"
+  ],
+  "steps": [
+    3,
+    15,
+    45
+  ],
+  "daily": 9
+}

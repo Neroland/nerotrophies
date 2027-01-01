@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "NGN",
+    "IBI",
+    "NWN"
+  ],
+  "key": {
+    "N": "minecraft:iron_nugget",
+    "I": "minecraft:iron_ingot",
+    "G": "minecraft:glowstone",
+    "B": "minecraft:book",
+    "W": "minecraft:purple_wool"
+  },
+  "result": {
+    "id": "nerotrophies:record_wall",
+    "count": 4
+  }
+}

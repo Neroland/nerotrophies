@@ -31,6 +31,7 @@ public final class TrophyRenderClient {
         TrophyItemHooks.collectionTitle = TrophyLook::collectionTitleKey;
         TrophyItemHooks.openBook = TrophyRenderClient::openBook;
         TrophyItemProperties.register();
+        za.co.neroland.nerotrophies.client.SeasonClient.init();
     }
 
     /** End of every client tick: the Book key. */

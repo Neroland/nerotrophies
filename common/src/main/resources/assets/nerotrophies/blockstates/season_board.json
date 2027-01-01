@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "nerotrophies:block/season_board"
+    },
+    "facing=east": {
+      "model": "nerotrophies:block/season_board",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "nerotrophies:block/season_board",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "nerotrophies:block/season_board",
+      "y": 270
+    }
+  }
+}

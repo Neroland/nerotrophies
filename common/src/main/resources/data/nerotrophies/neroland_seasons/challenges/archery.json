@@ -1,0 +1,14 @@
+{
+  "icon": "minecraft:bow",
+  "stat_type": "minecraft:used",
+  "stats": [
+    "minecraft:bow",
+    "minecraft:crossbow"
+  ],
+  "steps": [
+    30,
+    150,
+    400
+  ],
+  "daily": 80
+}

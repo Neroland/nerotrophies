@@ -42,6 +42,7 @@ ASSETS = RES + "/assets/" + MOD_ID
 JAVA_ROOTS = ("common/src/main/java", "fabric/src/main/java", "forge/src/main/java", "neoforge/src/main/java")
 REGISTRY = "common/src/main/java/za/co/neroland/nerotrophies/registry"
 TRIMS = "common/src/main/java/za/co/neroland/nerotrophies/block/Trims.java"
+CREW_LOOK = "common/src/main/java/za/co/neroland/nerotrophies/season/CrewLook.java"
 LOADERS = ("fabric", "forge", "neoforge")
 
 # The asset checklist: (path, expected) where expected is (width, height) for a PNG,
@@ -81,6 +82,9 @@ CHECKLIST = [
     ("A/textures/block/trophy_spotlight.png", (16, 16)),
     ("A/textures/block/trophy_spotlight_lens_glow.png", (16, 16)),
     ("A/textures/block/trophy_spotlight_cone.png", (16, 16)),
+    ("A/textures/block/season_board.png", (32, 32)),
+    ("A/textures/block/season_fittings.png", (32, 32)),
+    ("A/textures/block/record_wall.png", (32, 32)),
     ("A/textures/block/trim_plate.png", (16, 16)),
     ("A/textures/block/trim_plate_accent.png", (16, 16)),
     ("A/textures/block/trim_orbital.png", (16, 16)),
@@ -112,6 +116,19 @@ CHECKLIST = [
     ("A/textures/item/trophy_book.png", (16, 16)),
     ("A/textures/item/trophy_plaque.png", (16, 16)),
     ("A/textures/item/trophy_spotlight.png", (16, 16)),
+    ("A/textures/item/season_board.png", (16, 16)),
+    ("A/textures/item/record_wall.png", (16, 16)),
+    ("A/textures/item/bronze_medal.png", (16, 16)),
+    ("A/textures/item/silver_medal.png", (16, 16)),
+    ("A/textures/item/gold_medal.png", (16, 16)),
+    ("A/textures/item/crew_cup_red.png", (16, 16)),
+    ("A/textures/item/crew_cup_orange.png", (16, 16)),
+    ("A/textures/item/crew_cup_yellow.png", (16, 16)),
+    ("A/textures/item/crew_cup_green.png", (16, 16)),
+    ("A/textures/item/crew_cup_teal.png", (16, 16)),
+    ("A/textures/item/crew_cup_blue.png", (16, 16)),
+    ("A/textures/item/crew_cup_purple.png", (16, 16)),
+    ("A/textures/item/crew_cup_pink.png", (16, 16)),
     ("A/textures/gui/trophy_book.png", (256, 256)),
     ("A/textures/gui/mod_emblems.png", (128, 48)),
     ("A/textures/gui/trophy_toast.png", (128, 64)),
@@ -175,6 +192,16 @@ CHECKLIST = [
     ("A/models/block/trophy_plaque.json", None),
     ("A/models/block/trophy_spotlight_ceiling.json", None),
     ("A/models/block/trophy_spotlight_wall.json", None),
+    ("A/models/block/season_board.json", None),
+    ("A/models/block/record_wall.json", None),
+    ("A/models/block/frame/record_wall_up.json", None),
+    ("A/models/block/frame/record_wall_down.json", None),
+    ("A/models/block/frame/record_wall_left.json", None),
+    ("A/models/block/frame/record_wall_right.json", None),
+    ("A/models/block/frame/record_wall_corner_tl.json", None),
+    ("A/models/block/frame/record_wall_corner_tr.json", None),
+    ("A/models/block/frame/record_wall_corner_bl.json", None),
+    ("A/models/block/frame/record_wall_corner_br.json", None),
     ("A/models/item/trophy_bronze.json", None),
     ("A/models/item/trophy_silver.json", None),
     ("A/models/item/trophy_gold.json", None),
@@ -187,6 +214,20 @@ CHECKLIST = [
     ("A/models/item/trophy_book.json", None),
     ("A/models/item/trophy_plaque.json", None),
     ("A/models/item/trophy_spotlight.json", None),
+    ("A/models/item/season_board.json", None),
+    ("A/models/item/record_wall.json", None),
+    ("A/models/item/crew_cup.json", None),
+    ("A/models/item/bronze_medal.json", None),
+    ("A/models/item/silver_medal.json", None),
+    ("A/models/item/gold_medal.json", None),
+    ("A/models/item/crew_cup_red.json", None),
+    ("A/models/item/crew_cup_orange.json", None),
+    ("A/models/item/crew_cup_yellow.json", None),
+    ("A/models/item/crew_cup_green.json", None),
+    ("A/models/item/crew_cup_teal.json", None),
+    ("A/models/item/crew_cup_blue.json", None),
+    ("A/models/item/crew_cup_purple.json", None),
+    ("A/models/item/crew_cup_pink.json", None),
     ("A/models/item/display_pedestal.json", None),
     ("A/models/item/trophy_cabinet.json", None),
     ("A/models/item/wall_cabinet.json", None),
@@ -366,11 +407,28 @@ class Checker:
                 out.append(value)
         return out
 
+    def miniatures(self, consts):
+        """The season miniatures, which ModItems registers in a loop: the medals, and one cup for each crew colour."""
+        where = REGISTRY + "/ModItems.java"
+        src = self.java.get(where, "")
+        listed = re.search(r'new ArrayList<>\(List\.of\(([^)]*)\)\)', src)
+        if "miniatures()" not in src or not listed:
+            return []
+        out = [self.resolve_id(tok, consts, where) for tok in listed.group(1).split(",")]
+        prefix = re.search(r'ids\.add\(\s*(TrophyIds\.\w+)\s*\+\s*"_"', src)
+        if prefix:
+            colours = re.findall(r'new\s+Colour\(\s*"(\w+)"', self.java.get(CREW_LOOK, ""))
+            if not colours:
+                self.rep.error(CREW_LOOK, "no crew colours found for the Crew Cups")
+            out += ["%s_%s" % (self.resolve_id(prefix.group(1), consts, where), c) for c in colours]
+        return [i for i in out if i]
+
     def read_registries(self):
         consts = self.constants()
         idtok = r'(TrophyIds\.\w+|"[^"]+")'
         self.blocks = self.ids(REGISTRY + "/ModBlocks.java", r'(?:BLOCKS\.register|\bdisplay)\(\s*' + idtok, consts)
         self.items = self.ids(REGISTRY + "/ModItems.java", r'(?:ITEMS\.register|\bblock)\(\s*' + idtok, consts)
+        self.items += [i for i in self.miniatures(consts) if i not in self.items]
         self.menus = self.ids(REGISTRY + "/ModMenuTypes.java", r'MENUS\.register\(\s*' + idtok, consts)
         self.sounds = []
         self.particles = []

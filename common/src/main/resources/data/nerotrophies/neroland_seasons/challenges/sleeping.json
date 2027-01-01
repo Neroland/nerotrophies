@@ -1,0 +1,13 @@
+{
+  "icon": "minecraft:red_bed",
+  "stat_type": "minecraft:custom",
+  "stats": [
+    "minecraft:sleep_in_bed"
+  ],
+  "steps": [
+    3,
+    8,
+    15
+  ],
+  "daily": 3
+}

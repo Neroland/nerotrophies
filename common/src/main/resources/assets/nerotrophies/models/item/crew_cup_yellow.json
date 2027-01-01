@@ -1,0 +1,6 @@
+{
+  "parent": "nerotrophies:item/crew_cup",
+  "textures": {
+    "sheet": "nerotrophies:item/crew_cup_yellow"
+  }
+}

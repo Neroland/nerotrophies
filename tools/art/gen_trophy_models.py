@@ -17,7 +17,8 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import layout as L  # noqa: E402
-from palette import DEFAULT_FINISH, STEEL_DK, TIERS, TRIM_STYLES  # noqa: E402
+from palette import CREW_COLOURS, DEFAULT_FINISH, STEEL_DK, TIERS, TRIM_STYLES  # noqa: E402
+import tex_items  # noqa: E402
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 ASSETS = os.path.join(ROOT, "common", "src", "main", "resources", "assets", "nerotrophies")
@@ -449,6 +450,178 @@ def plaque_model():
     ], "cutout")
 
 
+# ------------------------------------------------------------------ Trophy Seasons
+FITTINGS = tex("season_fittings")
+
+
+def panel_corner(left, top):
+    """A fitting over one corner of a wall panel; the sheet shows the viewer's top left one."""
+    x1 = 13.5 if left else 0                       # the viewer's left is east, x 16
+    y1 = 13.5 if top else 0
+    uv = uv32((0, 0, 5, 5), flip_u=not left, flip_v=not top)
+    edge = uv32((0, 0, 5, 1))
+    # 0.02 over the edge keeps it clear of the bars it caps; z 13.86 stays behind the text (z 13.84)
+    return el([x1 if left else -0.02, y1 if top else -0.02, 13.86],
+              [16.02 if left else 2.5, 16.02 if top else 2.5, 14.5], {
+        "north": f("#fittings", uv), "east": f("#fittings", edge), "west": f("#fittings", edge),
+        "up": f("#fittings", edge), "down": f("#fittings", edge)}, name="corner fitting")
+
+
+def panel_bar(side):
+    bar = {"up": (0, 8, 32, 2), "down": (0, 12, 32, 2), "left": (0, 20, 2, 12), "right": (4, 20, 2, 12)}[side]
+    box = {"up": ([0, 15, 14], [16, 16, 16]), "down": ([0, 0, 14], [16, 1, 16]),
+           "left": ([15, 0, 14], [16, 16, 16]), "right": ([0, 0, 14], [1, 16, 16])}[side]
+    long = uv32((0, 9, 32, 1))
+    faces = {"north": f("#fittings", uv32(bar))}
+    for face in (("up", "down") if side in ("up", "down") else ("east", "west")):
+        faces[face] = f("#fittings", long)
+    if side in ("up", "down"):
+        faces["east"] = faces["west"] = f("#fittings", uv32((0, 9, 2, 1)))
+    else:
+        faces["up"] = faces["down"] = f("#fittings", uv32((0, 9, 2, 1)))
+    faces["south"] = f("#fittings", long, cull="south")
+    return el(box[0], box[1], faces, name="frame " + side)
+
+
+def panel(texture):
+    return {"particle": tex(texture), "panel": tex(texture), "fittings": FITTINGS}
+
+
+def season_board_model():
+    line = uv32((0, 16, 16, 1))
+    return model(panel("season_board"), [
+        el([0, 0, 14.5], [16, 16, 16], {
+            "north": f("#panel", [0, 0, 16, 16]), "south": f("#fittings", uv32((8, 20, 8, 8)), cull="south")}, name="glass"),
+        panel_bar("up"), panel_bar("down"), panel_bar("left"), panel_bar("right"),
+        panel_corner(True, True), panel_corner(False, True), panel_corner(True, False), panel_corner(False, False),
+        el([4.5, 14, 13.6], [11.5, 16.02, 14.5], {
+            "north": f("#fittings", uv32((8, 0, 14, 4))), "up": f("#fittings", uv32((8, 0, 14, 1))),
+            "down": f("#fittings", uv32((8, 3, 14, 1))), "east": f("#fittings", uv32((8, 0, 1, 4))),
+            "west": f("#fittings", uv32((8, 0, 1, 4)))}, name="crest"),
+        el([7, 14, 13.5], [9, 16, 13.6], {"north": f("#fittings", uv32((13, 0, 4, 4)))}, glow=True, name="crest gem"),
+        el([2.5, 1, 14.4], [13.5, 1.4, 14.5], {"north": f("#fittings", line), "up": f("#fittings", line)}, glow=True, name="lit line"),
+    ])
+
+
+def record_wall_body():
+    ledge = uv32((0, 16, 16, 1))
+    return [
+        el([0, 0, 14.5], [16, 16, 16], {
+            "north": f("#panel", [0, 0, 16, 16]), "south": f("#fittings", uv32((8, 20, 8, 8)), cull="south")}, name="glass"),
+        el([4, 7.8, 14], [12, 8.3, 14.5], {
+            "north": f("#fittings", ledge), "up": f("#fittings", ledge), "down": f("#fittings", uv32((0, 17, 16, 1))),
+            "east": f("#fittings", uv32((0, 17, 1, 1))), "west": f("#fittings", uv32((0, 17, 1, 1)))},
+           glow=True, name="ledge"),
+    ]
+
+
+WALL_CORNERS = (("up", "left", "tl"), ("up", "right", "tr"), ("down", "left", "bl"), ("down", "right", "br"))
+
+
+def record_wall_models(out):
+    textures = panel("record_wall")
+    out["models/block/record_wall.json"] = model(textures, record_wall_body())
+    for side in ("up", "down", "left", "right"):
+        out["models/block/frame/record_wall_%s.json" % side] = model(textures, [panel_bar(side)])
+    for vertical, side, tag in WALL_CORNERS:
+        out["models/block/frame/record_wall_corner_%s.json" % tag] = model(
+            textures, [panel_corner(side == "left", vertical == "up")])
+
+
+# The miniatures a season trophy shows. They stand on y 0, face north and are drawn in the fixed context.
+MINI_DISPLAY = {
+    "ground": {"translation": [0, 2, 0], "scale": [0.5, 0.5, 0.5]},
+    "fixed": {"scale": [1, 1, 1]},
+    "head": {"translation": [0, 13, 7]},
+    "thirdperson_righthand": {"translation": [0, 3, 1], "scale": [0.55, 0.55, 0.55]},
+    "firstperson_righthand": {"rotation": [0, -90, 25], "translation": [1.13, 3.2, 1.13], "scale": [0.68, 0.68, 0.68]},
+}
+
+
+def runs(mask):
+    """Cover a set of (x, y) texels with rectangles: widest run first, grown downwards."""
+    left, out = set(mask), []
+    while left:
+        x, y = min(left, key=lambda p: (p[1], p[0]))
+        w = 1
+        while (x + w, y) in left:
+            w += 1
+        h = 1
+        while all((x + i, y + h) in left for i in range(w)):
+            h += 1
+        left -= {(x + i, y + j) for i in range(w) for j in range(h)}
+        out.append((x, y, w, h))
+    return out
+
+
+def raised(mask, depth, name):
+    """A layer of a 16x16 sprite as a solid, depth thick around z 8; edges take the edge texel's colour."""
+    out = []
+    for x, y, w, h in runs(mask):
+        faces = {"north": f("#layer0", [x, y, x + w, y + h]), "south": f("#layer0", [x + w, y, x, y + h]),
+                 "east": f("#layer0", [x, y, x + 1, y + h]), "west": f("#layer0", [x + w - 1, y, x + w, y + h]),
+                 "up": f("#layer0", [x, y, x + w, y + 1]), "down": f("#layer0", [x, y + h - 1, x + w, y + h])}
+        out.append(el([16 - x - w, 16 - y - h, 8 - depth / 2], [16 - x, 16 - y, 8 + depth / 2], faces, name=name))
+    return out
+
+
+def medal_model(tier):
+    sprite = tex_items.medal(tier)
+    drawn = {(x, y) for x in range(16) for y in range(16) if sprite.get(x, y)[3]}
+    disc = {(x, 6 + j) for j, inset in enumerate(tex_items.DISC10) for x in range(3 + inset, 13 - inset)}
+    rim = {(x, y) for x, y in disc if not all((x + i, y + j) in disc for i, j in ((1, 0), (-1, 0), (0, 1), (0, -1)))}
+    emblem = {(5 + i, 8 + j) for j, row in enumerate(tex_items.EMBLEMS[tier]) for i, ch in enumerate(row) if ch == "X"}
+    return {
+        "parent": "minecraft:block/block", "gui_light": "front",
+        "textures": {"particle": "#layer0", "layer0": "%s:item/%s_medal" % (NS, tier)},
+        "elements": raised(drawn - disc, 1, "ribbon") + raised(disc - rim, 2, "disc") + raised(rim, 3, "rim")
+        + raised(emblem, 3, "emblem"),
+        "display": {"gui": {"rotation": [0, 180, 0], "scale": [1, 1, 1]}, **MINI_DISPLAY}}
+
+
+def cup_model():
+    """A two-handled cup, rounded by crossing two boxes at every level."""
+    s = "#sheet"
+
+    def level(y1, y2, out_, in_, side, top=None, bottom=None, name=None):
+        made = []
+        for dx, dz in ((out_, in_), (in_, out_)):
+            faces = {d: f(s, side) for d in ("north", "south", "east", "west")}
+            if top:
+                faces["up"] = f(s, top)
+            if bottom:
+                faces["down"] = f(s, bottom)
+            made.append(el([8 - dx, y1, 8 - dz], [8 + dx, y2, 8 + dz], faces, name=name))
+        return made
+
+    lit, plain_, dark = [0, 10, 8, 12], [0, 12, 8, 14], [0, 14, 8, 16]
+    handle = []
+    for frm, to in (([1, 11.5, 7], [4, 12.75, 9]), ([1, 8.25, 7], [2.25, 11.5, 9]), ([2.25, 8.25, 7], [4.5, 9.5, 9])):
+        handle.append(el(frm, to, {"north": f(s, lit), "south": f(s, lit), "west": f(s, plain_), "east": f(s, plain_),
+                                   "up": f(s, lit), "down": f(s, dark)}, name="handle"))
+    rim = []
+    for frm, to in (([4, 13, 3.25], [12, 14, 4.25]), ([4, 13, 11.75], [12, 14, 12.75]),
+                    ([3.25, 13, 4], [4.25, 14, 12]), ([11.75, 13, 4], [12.75, 14, 12])):
+        rim.append(el(frm, to, {d: f(s, [0, 8, 8, 9]) for d in ("north", "south", "east", "west", "up")}
+                      | {"down": f(s, dark)}, name="rim"))
+    badge = []
+    for frm, to in (([7, 8.5, 3.6], [9, 12, 12.4]), ([6.25, 9.25, 3.6], [9.75, 11.25, 12.4])):
+        badge.append(el(frm, to, {d: f(s, lit) for d in ("north", "south", "up")}
+                        | {d: f(s, plain_) for d in ("east", "west", "down")}, name="badge"))
+    return {
+        "parent": "minecraft:block/block", "gui_light": "side",
+        "textures": {"particle": "#sheet"},
+        "elements": level(0, 1.5, 4.5, 3.5, [8, 13, 16, 16], [8, 10, 16, 11], dark, "base")
+        + level(1.5, 2.75, 3.25, 2.5, [8, 10, 16, 13], lit, name="base step")
+        + [el([7, 2.75, 7], [9, 5.5, 9], {d: f(s, plain_) for d in ("north", "south", "east", "west")}, name="stem"),
+           el([6.25, 3.5, 6.25], [9.75, 4.25, 9.75], {d: f(s, lit) for d in ("north", "south", "east", "west", "up")}
+              | {"down": f(s, dark)}, name="knot")]
+        + level(5.5, 7, 3, 2, [8, 0, 16, 2], bottom=[8, 0, 16, 1], name="bowl foot")
+        + level(7, 13, 4.25, 3.25, [0, 0, 8, 6], [8, 2, 16, 10], [0, 5, 8, 6], "bowl")
+        + rim + handle + mirror_x(handle) + badge,
+        "display": {"gui": {"rotation": [22, 25, 0], "translation": [0, 1.25, 0], "scale": [0.95, 0.95, 0.95]}, **MINI_DISPLAY}}
+
+
 def spotlight_model(wall):
     h, lens, cone = "#housing", "#lens", "#cone"
     side = f(h, [0, 0, 6, 4])
@@ -506,6 +679,7 @@ def generated(name):
     return {"parent": "minecraft:item/generated", "textures": {"layer0": "%s:item/%s" % (NS, name)}}
 
 
+MEDALS = ("bronze", "silver", "gold")
 TROPHY_CASES = [t for t in TIERS] + [t + "_replica" for t in TIERS]
 
 
@@ -516,6 +690,14 @@ def item_models(out):
     out["models/item/display_pedestal.json"] = {"parent": NS + ":block/display_pedestal"}
     out["models/item/trophy_cabinet.json"] = {"parent": NS + ":block/trophy_cabinet_inventory"}
     out["models/item/wall_cabinet.json"] = {"parent": NS + ":block/wall_cabinet_inventory"}
+    for name in ("season_board", "record_wall"):
+        out["models/item/%s.json" % name] = generated(name)
+    for tier in MEDALS:
+        out["models/item/%s_medal.json" % tier] = medal_model(tier)
+    out["models/item/crew_cup.json"] = cup_model()
+    for colour in CREW_COLOURS:
+        out["models/item/crew_cup_%s.json" % colour] = {
+            "parent": NS + ":item/crew_cup", "textures": {"sheet": "%s:item/crew_cup_%s" % (NS, colour)}}
     # 1.21.1 only (item id -> models/item/<id>.json): the tier dispatch as predicate overrides.
     # 1.21.4 and later read items/trophy.json instead and ignore this file.
     trophy = generated("trophy_unknown")
@@ -542,6 +724,8 @@ def item_definitions(out):
     out["items/trophy_book.json"] = plain(NS + ":item/trophy_book")
     out["items/trophy_plaque.json"] = plain(NS + ":item/trophy_plaque")
     out["items/trophy_spotlight.json"] = plain(NS + ":item/trophy_spotlight")
+    for name in ["season_board", "record_wall"] + [t + "_medal" for t in MEDALS] + ["crew_cup_" + c for c in CREW_COLOURS]:
+        out["items/%s.json" % name] = plain("%s:item/%s" % (NS, name))
     out["items/display_pedestal.json"] = plain(NS + ":item/display_pedestal", [DEFAULT_FINISH, STEEL_DK])
     out["items/trophy_cabinet.json"] = plain(NS + ":item/trophy_cabinet", [DEFAULT_FINISH])
     out["items/wall_cabinet.json"] = plain(NS + ":item/wall_cabinet", [DEFAULT_FINISH])
@@ -563,7 +747,7 @@ def blockstates(out):
                 key = "facing=%s,replica=%s,tier=%s" % (facing, str(replica).lower(), tier)
                 variants[key] = variant("trophy_%s%s" % (tier, "_replica" if replica else ""), y)
     out["blockstates/trophy.json"] = {"variants": variants}
-    for block in ("display_pedestal", "trophy_plaque"):
+    for block in ("display_pedestal", "trophy_plaque", "season_board"):
         out["blockstates/%s.json" % block] = {
             "variants": {"facing=%s" % facing: variant(block, y) for facing, y in FACING_Y}}
     spot = {"facing=down": variant("trophy_spotlight_ceiling", 0)}
@@ -586,6 +770,19 @@ def blockstates(out):
                         parts.append({"when": {"facing": facing, "trim": style, side: "false"},
                                       "apply": variant("frame/%s_%s_%s" % (cab, part, style), y)})
         out["blockstates/%s.json" % block] = {"multipart": parts}
+
+
+def record_wall_state(out):
+    """The frame is drawn only where no other Record Wall joins: false = nothing there."""
+    parts = []
+    for facing, y in FACING_Y:
+        parts.append({"when": {"facing": facing}, "apply": variant("record_wall", y)})
+        for side in ("up", "down", "left", "right"):
+            parts.append({"when": {"facing": facing, side: "false"}, "apply": variant("frame/record_wall_" + side, y)})
+        for vertical, side, tag in WALL_CORNERS:
+            parts.append({"when": {"facing": facing, vertical: "false", side: "false"},
+                          "apply": variant("frame/record_wall_corner_" + tag, y)})
+    out["blockstates/record_wall.json"] = {"multipart": parts}
 
 
 def collect():
@@ -611,6 +808,9 @@ def collect():
     out["models/block/trophy_plaque.json"] = plaque_model()
     out["models/block/trophy_spotlight_ceiling.json"] = spotlight_model(False)
     out["models/block/trophy_spotlight_wall.json"] = spotlight_model(True)
+    out["models/block/season_board.json"] = season_board_model()
+    record_wall_models(out)
+    record_wall_state(out)
     item_models(out)
     item_definitions(out)
     blockstates(out)

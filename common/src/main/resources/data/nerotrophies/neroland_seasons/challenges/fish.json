@@ -1,0 +1,13 @@
+{
+  "icon": "minecraft:fishing_rod",
+  "stat_type": "minecraft:custom",
+  "stats": [
+    "minecraft:fish_caught"
+  ],
+  "steps": [
+    5,
+    20,
+    60
+  ],
+  "daily": 12
+}

@@ -1,0 +1,19 @@
+{
+  "icon": "minecraft:crossbow",
+  "stat_type": "minecraft:killed",
+  "stats": [
+    "minecraft:pillager",
+    "minecraft:vindicator",
+    "minecraft:evoker",
+    "minecraft:ravager",
+    "minecraft:vex",
+    "minecraft:witch",
+    "minecraft:illusioner"
+  ],
+  "steps": [
+    5,
+    20,
+    60
+  ],
+  "daily": 12
+}

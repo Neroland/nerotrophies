@@ -1,0 +1,14 @@
+{
+  "icon": "minecraft:string",
+  "stat_type": "minecraft:killed",
+  "stats": [
+    "minecraft:spider",
+    "minecraft:cave_spider"
+  ],
+  "steps": [
+    10,
+    35,
+    100
+  ],
+  "daily": 20
+}

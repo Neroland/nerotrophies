@@ -1,0 +1,14 @@
+{
+  "icon": "minecraft:shield",
+  "stat_type": "minecraft:custom",
+  "stats": [
+    "minecraft:damage_blocked_by_shield"
+  ],
+  "per": 10,
+  "steps": [
+    20,
+    100,
+    300
+  ],
+  "daily": 60
+}

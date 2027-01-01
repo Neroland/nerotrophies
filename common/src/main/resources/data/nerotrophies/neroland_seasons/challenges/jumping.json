@@ -1,0 +1,13 @@
+{
+  "icon": "minecraft:rabbit_foot",
+  "stat_type": "minecraft:custom",
+  "stats": [
+    "minecraft:jump"
+  ],
+  "steps": [
+    200,
+    1000,
+    3000
+  ],
+  "daily": 600
+}

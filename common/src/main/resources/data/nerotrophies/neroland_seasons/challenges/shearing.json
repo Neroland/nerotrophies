@@ -1,0 +1,13 @@
+{
+  "icon": "minecraft:shears",
+  "stat_type": "minecraft:used",
+  "stats": [
+    "minecraft:shears"
+  ],
+  "steps": [
+    5,
+    30,
+    100
+  ],
+  "daily": 20
+}
