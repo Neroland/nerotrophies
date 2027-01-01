@@ -8,7 +8,7 @@ All notable changes to NeroTrophies are documented here. The format follows
 
 ### Added
 
-- The **Hall of Fame** for NeroColonies 1.15.0 and later: a stepped pyramid with a trophy cup on top, in three levels. Its
+- The **Hall of Fame** for NeroColonies 2.0.0 and later: a stepped pyramid with a trophy cup on top, in three levels. Its
   Curator honours the trophies that the colony's owner has earned, which raises the colony's morale.
 
 ### Changed

@@ -7,7 +7,7 @@ Run from the repository root:
     python3 tools/gen_colony_blueprints.py --check   # check the shipped JSON only (fails on drift)
 
 NeroColonies builds blueprints another mod ships under ``data/<modid>/nerocolonies/blueprints/``. NeroTrophies ships one
-chain there, levels I to III, with a duty file (NeroColonies 1.15.0 and later: a Curator honours the trophies that the
+chain there, levels I to III, with a duty file (NeroColonies 2.0.0 and later: a Curator honours the trophies that the
 colony's owner has earned, which raises morale). All of it is data.
 
 - Level I: 11 x 13, a small stepped pyramid with a trophy cup on top: four pedestals, three cabinets, a Record Wall.
@@ -470,7 +470,7 @@ def listed(key, rows):
 
 
 def duty_text():
-    """The job the building gives (NeroColonies 1.15.0 and later)."""
+    """The job the building gives (NeroColonies 2.0.0 and later)."""
     parts = [listed("buildings", ["%s:%s" % (OWN, bid_of(level)) for level in LEVELS]),
              '  "kind": %s' % json.dumps(DUTY["kind"])]
     for key, value in DUTY.items():

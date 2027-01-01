@@ -1,7 +1,7 @@
 # Colony Hall of Fame
 
 The **Hall of Fame** is a building for [NeroColonies](https://www.curseforge.com/minecraft/mc-mods/nerocolonies). Its
-Curator honours the trophies you have earned, and that makes your colony happier. It needs NeroColonies 1.15.0 or
+Curator honours the trophies you have earned, and that makes your colony happier. It needs NeroColonies 2.0.0 or
 later. Without NeroColonies nothing changes: the building is only data, and NeroTrophies gets no new block or item
 from it.
 
