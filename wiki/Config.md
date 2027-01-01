@@ -18,6 +18,10 @@ clients.
 | `coinsSilver` | `25` | 0 to 10 000 | Coins for a silver trophy. |
 | `coinsGold` | `75` | 0 to 10 000 | Coins for a gold trophy. |
 | `coinsNero` | `200` | 0 to 10 000 | Coins for a nero trophy. |
+| `seasonDays` | `28` | 7 to 90 | Real days a [Trophy Season](Trophy-Seasons) lasts. Its challenges open in four groups over that time. |
+| `seasonRepeat` | `true` | | Start the next season by itself a week after the last one ended. The first one is always started by an operator. |
+| `seasonExclude` | empty | mod ids or challenge ids, comma-separated | What a new season never draws. |
+| `seasonMedalCoins` | `0` | 0 to 10 000 | Coins for a bronze season medal when `rewardsEnabled` is on; twice as many for silver, three times for gold. 0 for none. |
 
 A trophy file's own `reward` overrides the tier amount (see [Adding Trophies](Adding-Trophies)).
 

@@ -7,10 +7,25 @@ for milestones from every Nero mod, awards **trophies** defined in JSON, and giv
 pedestals and cabinets so a base becomes a record of what its owner has done across the ecosystem. The trophy
 registry and API live in Neroland Core; this mod is the provider, the store and the blocks.
 
-**Status: 0.10.0** (`mod_version`; Core pin 1.39.2). 0.10.0 gives the block textures the family's shading. 0.9.0 adds `demo/NeroTrophiesDemoModule`, the exhibit for Core's
-Nero Mods Demo world (`>=26.3` only; its trophies use blank or replica stamps, so no name is stored or shown; check it
-with `:fabric:26.4.1:captureDemo`). The mod began (0.0.1-alpha.1) as an empty scaffold: one entry class
-per loader, common init, the creative tab, config and opt-out telemetry.
+**Status: 0.11.0** (`mod_version`; Core pin 1.42.0). 0.11.0 adds Trophy Seasons (see "Trophy Seasons"). 0.10.0 gives the block
+textures the family's shading. 0.9.0 adds `demo/NeroTrophiesDemoModule`, the exhibit for Core's Nero Mods Demo world
+(`>=26.3` only; its trophies use blank or replica stamps and its boards made-up standings, so no name is stored or shown;
+check it with `:fabric:26.4.1:captureDemo`).
+
+## Trophy Seasons
+
+- **Always say "Trophy Season"** to players the first time, so nobody thinks of weather seasons.
+- **Rules are pure** (`season/SeasonRules`, `Season`, `ChallengeDefinition`, unit-tested); `SeasonEngine` is the only thing that
+  moves a season on, `SeasonService` the only one that changes it for a player (boards, commands), `SeasonViews` what screens,
+  walls and the link module show.
+- **Nothing is counted before a player joins**, and leaving or erasure drops the counts. Season progress, crew and medals are
+  part of the one player store; never add a second. Points, standings and records carry no UUID off the server, and a name is
+  on a Record Wall only with that player's hall switch on.
+- **Challenges are data**: `data/<ns>/neroland_seasons/*.json`, written for `wiki/Adding-Challenges.md`, over vanilla statistics or
+  Core's deeds. A challenge whose mod is missing is left out. Deed ids of the siblings are a public contract.
+- **Medals, cups and trims** are trophies without a catalogue entry (`SeasonAwards`). They never gate anything.
+- Command arguments come from Core's `CommandArguments`, never Brigadier's own types: Minecraft 26.4 refuses those when the
+  command tree is built, and no unit test notices.
 
 ## Repository layout
 
@@ -23,21 +38,22 @@ per loader, common init, the creative tab, config and opt-out telemetry.
 | `art/` | Logo outputs |
 | `wiki/` | Player-facing wiki pages, published to the public GitHub wiki |
 
-Common packages so far:
+Some of the common packages:
 
 | Package | What lives there |
 |---------|------------------|
 | (root) | `NeroTrophiesCommon`: `MOD_ID`, `LOGGER`, the numbered `init()` |
 | `platform` | `PlatformInfo` (loader facts) and `Services` (resolved once during init) |
-| `config` | `NeroTrophiesConfig` (Core `ConfigSchema`, file `config/nerotrophies.properties`; only `telemetryEnabled` so far) |
-| `telemetry` | `NeroTrophiesTelemetry` (opt-out Sentry, placeholder DSN), `SentryLogAppender`, `ForeignMixinFailure` |
+| `config` | `NeroTrophiesConfig` (Core `ConfigSchema`, file `config/nerotrophies.properties`) |
+| `telemetry` | `NeroTrophiesTelemetry` (opt-out Sentry, EU DSN), `SentryLogAppender`, `ForeignMixinFailure` |
+| `season` | Trophy Seasons: rules, engine, service, views, awards and commands |
 | `registry` | `ModCreativeTab` (id `nerotrophies`, title `itemGroup.nerotrophies`, through Core's `RegistrationProvider`) |
 
 ## Build
 
 Stonecutter produces 60 cells, the same matrix as Neroland Core: Fabric on every `mc_versions` line (1.20 through
-1.20.6, 1.21.1, 1.21.3, 1.21.4, 1.21.5, 1.21.8, 1.21.10, 1.21.11, 26.1, 26.1.1, 26.1.2, 26.2, 26.3, 26.4), Forge on all
-but 1.20.5 (no Forge release exists for it), and NeoForge from 1.20.2. Source is written for 26.x (26.3 is the target); older lines use `//?` blocks,
+1.20.6, 1.21.1, 1.21.3, 1.21.4, 1.21.5, 1.21.8, 1.21.10, 1.21.11, 26.1, 26.1.1, 26.1.2, 26.2, 26.3, 26.4, 26.4.1), Forge on all
+but 1.20.5 (no Forge release exists for it), and NeoForge from 1.20.2. Source is written for 26.x (26.4.1 is the main target); older lines use `//?` blocks,
 `legacyRenames` in `stonecutter.gradle.kts` or `common/src/main/resources-<mc>` overlays. Java 25 for 26.x, Java 21
 bytecode for 1.20.5-1.21.x, Java 17 for 1.20-1.20.4.
 
@@ -53,12 +69,12 @@ Never run a plain `build`: the root `:fabric`, `:forge` and `:neoforge` projects
 the cells explicitly, 26.x first, then 1.21.11 down to 1.21.1:
 
 ```text
-./gradlew :neoforge:26.3:build :fabric:26.3:build :forge:26.3:build \
+./gradlew :neoforge:26.4.1:build :fabric:26.4.1:build :forge:26.4.1:build \
           :neoforge:26.2:build :fabric:26.2:build :forge:26.2:build ...
-./gradlew :fabric:26.4:ecjCheck
+./gradlew :fabric:26.4.1:ecjCheck
 ```
 
-All 60 cells must build and `:fabric:26.4:ecjCheck` must pass at every gate. `ecjCheck` runs the Eclipse
+All 60 cells must build and `:fabric:26.4.1:ecjCheck` must pass at every gate. `ecjCheck` runs the Eclipse
 analyzer with `tools/ecj.prefs` (the same settings VS Code uses) and fails only on errors. Any unit tests in
 `common/src/test/java` run as part of every NeoForge cell build.
 
@@ -68,7 +84,7 @@ Neroland Core is resolved from `mavenLocal()` or GitHub Packages; see [USING-COR
 
 - **POPIA/GDPR.** The mod stores exactly one kind of player data: player UUID to earned trophy ids, award
   timestamps, a claim token per trophy, the player's last-known gamertag (for display on their trophies) and
-  their two toggles (announce, show name). All of it lives in one saved-data store. Logs, telemetry, alerts and
+  their toggles (announce, show name, hall of records), and, once they join a Trophy Season, its progress, crew and medals. All of it lives in one saved-data store. Logs, telemetry, alerts and
   pushes carry no personal data: no UUIDs, names, coordinates or free text. Erasure, export, retention and
   `PRIVACY.md` land in the same change as the store. A second player-keyed store needs an owner decision.
 - **Every trophy shows the gamertag of the player who earned it, and shows no name once that player's data is
@@ -106,8 +122,8 @@ Neroland Core is resolved from `mavenLocal()` or GitHub Packages; see [USING-COR
 - **Item highlight tags** (`neroland:highlight/*`) on every item.
 - **Config through Core's `ConfigSchema`** (`config/nerotrophies.properties`).
 - **Opt-out Sentry telemetry** with no personal data. The DSN is a compile-time constant in
-  `NeroTrophiesTelemetry`; it is still the placeholder, so the build sends nothing. Keep the placeholder guard so
-  a fork stays silent.
+  `NeroTrophiesTelemetry`; it is the NeroTrophies project (EU ingest). Keep the placeholder guard so a fork that
+  blanks the DSN stays silent. A new mixin's target goes in `ForeignMixinFailure.OWN_TARGETS`.
 - **`publish.yml` rules.** Direct-curl CurseForge upload with `max-parallel: 1` and the 4-attempt 5xx retry
   loop. The CurseForge project id is the `CURSEFORGE_PROJECT_ID` secret (not created yet). No automatic
   dependency-update workflow.

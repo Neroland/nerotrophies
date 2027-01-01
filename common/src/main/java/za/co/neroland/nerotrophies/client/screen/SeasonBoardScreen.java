@@ -409,7 +409,7 @@ public class SeasonBoardScreen extends Screen {
         if (on) {
             g.fill(bx + 2, fy + 4, bx + 8, fy + 10, TrophyColours.ACCENT_BRIGHT);
         }
-        String label = Gui.fit(this.font, tr("hall.switch"), 120);
+        String label = Gui.fit(this.font, tr("hall.switch"), 190);
         Gui.text(g, this.font, label, bx + 14, fy + 3, TrophyColours.TEXT_2);
         int labelW = 14 + this.font.width(label);
         this.hot.add(new Hot(bx, fy, labelW, 14, () -> send(on ? Action.HALL_OFF : Action.HALL_ON)));

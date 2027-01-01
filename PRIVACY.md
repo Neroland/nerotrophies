@@ -13,15 +13,40 @@ is created only when a player earns their first trophy or changes one of their t
 - the ids of the trophies they have earned, and when each was awarded;
 - a random **claim token** per trophy (so a lost trophy can be claimed again and an old copy recognised as a
   replica), whether it has been claimed and when it was last claimed;
-- the cabinet trims and collections they have completed;
+- the cabinet trims and collections they have completed or won;
 - which trophies have already paid a coin reward (so a reward is never paid twice);
 - their **last-known gamertag** and when it was last refreshed (kept only for a player who has at least one trophy,
   refreshed when they log in), so their trophies can show who earned them;
 - two personal toggles: whether their gold and nero trophies are announced in chat (`announce`), and whether their
-  trophies show their name (`showname`).
+  trophies show their name (`showname`);
+- their choice whether the Hall of Records may show their name (`hall`, off until they turn it on);
+- while they take part in a **Trophy Season**: how far they are in each of its challenges, and the crew they are in
+  (see below).
 
-Nothing else: no positions, no dimensions, no chat, no progress counters (statistic progress is read live from
-vanilla statistics and never stored), and nothing about one player inside another player's record.
+Nothing else: no positions, no dimensions, no chat, and nothing about one player inside another player's record.
+The progress of ordinary trophies is read live from vanilla statistics and never stored.
+
+## Trophy Seasons
+
+A Trophy Season counts what players do, so it is the one place where NeroTrophies keeps counters. It is opt-in:
+
+- **Nothing is counted until you join** at a Season Board. Players who do not join leave no trace in a season.
+- For each of the season's challenges (at most twelve) your record then holds a total, how much of it was on the last day
+  it changed (for the daily limits), which day that was, and the value of the vanilla statistic when it was last
+  looked at. There is no list of what you did, when or where.
+- If you are in a crew, your record holds the crew's number, when you joined it and your points at that moment. Crew
+  names and colours are picked from fixed lists, so they hold no text a player typed.
+- **Leaving the season deletes your counts at once. When a season ends, all counts and all crews are deleted.** What
+  remains is the medal or Crew Cup in your trophy record. It says the season, and for a cup the crew's name and colour.
+
+**Who sees it.** Your crew sees your name and your points for the crew. Other players see you in the standings as
+"Anonymous", unless you allow your name there.
+
+**The Hall of Records is off for you until you turn it on** (on the Season Board, or `/nerotrophies hall on`). Only
+then can a record with your UUID be entered, and only results from then on. Everyone who sees a Record Wall can then see your
+current gamertag beside it. `/nerotrophies hall off` deletes all your records from the hall at once. A record stays until somebody
+beats it, you turn the switch off, you are erased, or an operator removes it. The record of the best crew holds the
+crew's name and colour and no player.
 
 **Trophy items and blocks never carry a name or a UUID.** A trophy carries only its trophy id and its claim token.
 The server looks the token up in the store to decide whose name to show, and sends that name only to players who
@@ -48,7 +73,7 @@ is kept. `/nerotrophies showname on` brings it back. **`/nerotrophies announce o
 ## Seeing your data (export)
 
 Run **`/nerotrophies export`** in game. Your whole record is sent to your own chat as JSON you can click to copy
-(split into parts if it is very large). It holds every field listed under "What NeroTrophies stores" (including your claim tokens, as hex) and nothing about anyone else, and it is not written to
+(split into parts if it is very large). It holds every field listed under "What NeroTrophies stores", your season counts and your records in the hall (including your claim tokens, as hex) and nothing about anyone else, and it is not written to
 a file or the server log. Server administrators (permission level 3) can run `/nerotrophies export <player>` to
 answer a request on a player's behalf; the export is sent to the administrator who asked.
 
@@ -63,7 +88,8 @@ with no record gets nothing from NeroTrophies in it.
 NeroTrophies registers with Neroland Core's data-erasure hook. One request removes you from NeroTrophies along
 with every other Nero mod: `/neroland data eraseme`, or an operator's `/neroland data erase`. Erasure:
 
-- deletes your whole record, including your gamertag and every claim token;
+- deletes your whole record, including your gamertag, every claim token and your season counts;
+- takes you out of your crew and deletes your records from the Hall of Records;
 - refreshes the store's backup straight away, so restoring a backup or restarting the server cannot bring it back;
 - tells every connected player to forget your name in the same server tick;
 - removes any quarantined copy of a damaged store file that could still hold your record, even when the live
@@ -90,7 +116,7 @@ What erasure does not change:
 
 Records are kept while you play. If the server sets Neroland Core's `dataRetentionDays`, Core's retention sweep
 erases the records of players who have not logged in for that many days, exactly as an erasure request would.
-NeroTrophies keeps no activity data of its own.
+Season counts never outlive their season (at most 90 days). NeroTrophies keeps no other activity data.
 
 ## Logs, alerts and notifications
 
@@ -100,8 +126,7 @@ the server log either. Companion-app notifications, alerts and crash reports car
 
 ## Crash reports (telemetry)
 
-NeroTrophies can send anonymous crash reports about its own errors to Sentry (EU servers). In this build no
-reporting project is configured, so **nothing is sent**. When reporting is switched on in a later build:
+NeroTrophies sends anonymous crash reports about its own errors to Sentry (EU servers), from version 0.11.0 on:
 
 - It is on by default and you can turn it off: set `telemetryEnabled=false` in `config/nerotrophies.properties`
   (takes effect on restart). This setting is yours; a server cannot change it.

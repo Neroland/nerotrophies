@@ -17,6 +17,7 @@ import net.minecraft.server.permissions.PermissionCheck;
 import net.minecraft.server.permissions.Permissions;
 //?}
 
+import za.co.neroland.nerolandcore.command.CommandArguments;
 import za.co.neroland.nerotrophies.command.TrophyCommands;
 import za.co.neroland.nerotrophies.data.TrophyState;
 import za.co.neroland.nerotrophies.engine.TrophyEngine;
@@ -45,11 +46,11 @@ public final class SeasonCommands {
                 .then(Commands.literal("end").executes(c -> end(c, true)))
                 .then(Commands.literal("stop").executes(c -> end(c, false)))
                 .then(Commands.literal("status").executes(SeasonCommands::status))
-                .then(Commands.literal("removerecord").then(Commands.argument("record", StringArgumentType.greedyString())
-                        .suggests((c, b) -> {
+                .then(Commands.literal("removerecord").then(Commands.argument("record", CommandArguments.greedyString())
+                        .suggests(CommandArguments.suggest((c, b) -> {
                             names(c.getSource().getServer()).forEach(b::suggest);
                             return b.buildFuture();
-                        })
+                        }))
                         .executes(c -> removeRecord(c, StringArgumentType.getString(c, "record"))))));
     }
 

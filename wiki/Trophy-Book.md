@@ -10,6 +10,7 @@ The book only ever shows **your own** record. The server never sends you anyone 
 
 - **Tabs**: one per mod that has at least one trophy loaded on this server, plus "All trophies". A tab's tooltip shows
   how many of its trophies you have earned.
+- **Trophy Seasons**: a tab of its own for your season medals and Crew Cups, once you have one.
 - **Overall progress**: how many of all loaded trophies you have earned.
 - **Tier filters**: bronze, silver, gold and nero. Click one to show only that tier; the tooltip shows your count for
   it. While a tier filter is on, hidden trophies are not listed (their tier is a secret too).

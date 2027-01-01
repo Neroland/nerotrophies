@@ -1,6 +1,6 @@
 # Display Blocks
 
-NeroTrophies adds one trophy block and five display blocks. The Display Pedestal, both cabinets and the Trophy Plaque
+NeroTrophies adds one trophy block, five display blocks, and two wall blocks for [Trophy Seasons](Trophy-Seasons). The Display Pedestal, both cabinets and the Trophy Plaque
 hold **any item**, one per slot: a trophy, or anything else you want to show off. Breaking any of them gives back the
 block and everything inside it, exactly as it went in (enchantments, names, damage, contents and all).
 
@@ -12,6 +12,8 @@ block and everything inside it, exactly as it went in (enchantments, names, dama
 | Wall Cabinet | Crafted (makes 2) | A wall-hung case with two slots for any items; binds to a collection |
 | Trophy Plaque | Crafted (makes 2) | A wall plaque showing one trophy's medallion, title and earner, or any item and its name |
 | Trophy Spotlight | Crafted (makes 2) | A ceiling lamp or wall arm that lights your display (light level 14) |
+| Season Board | Crafted | Shows the running Trophy Season; use it to join, see your points and run a crew |
+| Record Wall | Crafted (makes 4) | Shows the server's Hall of Records; neighbours join into one wall |
 
 ## Recipes
 
@@ -22,6 +24,8 @@ block and everything inside it, exactly as it went in (enchantments, names, dama
 | Wall Cabinet | Three iron ingots over glass pane, purple wool, glass pane |
 | Trophy Plaque | Iron nuggets in the corners, iron ingots on the edges, purple wool in the centre |
 | Trophy Spotlight | An iron nugget over iron ingot, glowstone, iron ingot |
+| Season Board | Iron nuggets in the corners, iron ingots on three sides, glowstone below, a clock in the centre |
+| Record Wall | Iron nuggets in the corners, glowstone above, iron ingots left and right, purple wool below, a book in the centre |
 | Trophy Book | Shapeless: book, gold ingot, purple dye |
 
 The recipes unlock in your recipe book as you play.
@@ -74,7 +78,8 @@ cabinet is bound to, and its trim.
   there.
 - **Joining cabinets.** Up to four cabinets of the same kind, side by side, facing the same way and bound to the same
   collection count together as one display. A big collection fits in a row of cabinets.
-- **Trims.** Completing a collection unlocks its cabinet trim. Pick a trim in the cabinet screen with the previous and
+- **Trims.** Completing a collection unlocks its cabinet trim, and so does a silver or gold medal in a
+  [Trophy Season](Trophy-Seasons). Pick a trim in the cabinet screen with the previous and
   next buttons; you can choose Standard or any trim you have earned. The whole row of joined cabinets takes the same
   trim.
 - A cabinet reads what is inside it and stores no identity of its own: a collection id and a trim name.
