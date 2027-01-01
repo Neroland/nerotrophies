@@ -2,6 +2,7 @@ package za.co.neroland.nerotrophies.season;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.function.Function;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
@@ -24,12 +25,12 @@ public record ChallengeDefinition(Identifier id, String title, Identifier icon, 
     public static final int MAX_STATS = 64;
     private static final int MAX_KEY = 192;
 
-    private static final Codec<Identifier> ID = Identifier.CODEC.validate(i ->
+    private static final Codec<Identifier> ID = checked(Identifier.CODEC, i ->
             i.toString().length() <= 128 ? DataResult.success(i) : DataResult.error(() -> "id too long"));
-    private static final Codec<String> KEY = Codec.STRING.validate(s ->
+    private static final Codec<String> KEY = checked(Codec.STRING, s ->
             s.length() <= MAX_KEY && s.matches("[a-z0-9_.-]+") ? DataResult.success(s)
                     : DataResult.error(() -> "not a lang key"));
-    private static final Codec<List<Integer>> STEPS = Codec.intRange(1, 1_000_000_000).listOf().validate(l ->
+    private static final Codec<List<Integer>> STEPS = checked(Codec.intRange(1, 1_000_000_000).listOf(), l ->
             l.size() == SeasonRules.STEPS && l.get(0) < l.get(1) && l.get(1) < l.get(2) ? DataResult.success(l)
                     : DataResult.error(() -> "steps must be three rising numbers"));
 
@@ -38,7 +39,7 @@ public record ChallengeDefinition(Identifier id, String title, Identifier icon, 
             Optional<Identifier> statType, List<Identifier> stats, int per, List<Integer> steps, int daily) {
     }
 
-    public static final Codec<Data> DATA_CODEC = RecordCodecBuilder.<Data>create(i -> i.group(
+    public static final Codec<Data> DATA_CODEC = checked(RecordCodecBuilder.<Data>create(i -> i.group(
             KEY.optionalFieldOf("title").forGetter(Data::title),
             ID.fieldOf("icon").forGetter(Data::icon),
             Codec.STRING.listOf().optionalFieldOf("requires_mods", List.of()).forGetter(Data::requiresMods),
@@ -48,13 +49,18 @@ public record ChallengeDefinition(Identifier id, String title, Identifier icon, 
             Codec.intRange(1, 1_000_000).optionalFieldOf("per", 1).forGetter(Data::per),
             STEPS.fieldOf("steps").forGetter(Data::steps),
             Codec.intRange(0, 1_000_000_000).optionalFieldOf("daily", 0).forGetter(Data::daily))
-            .apply(i, Data::new)).validate(ChallengeDefinition::check);
+            .apply(i, Data::new)), ChallengeDefinition::check);
 
     /** As saved with a running season, so that a changed data pack cannot change what players are working on. */
     public static final Codec<ChallengeDefinition> CODEC = RecordCodecBuilder.create(i -> i.group(
             ID.fieldOf("id").forGetter(ChallengeDefinition::id),
             DATA_CODEC.fieldOf("challenge").forGetter(ChallengeDefinition::data))
             .apply(i, ChallengeDefinition::of));
+
+    /** {@code Codec.validate}, which Minecraft versions before 1.20.5 do not have. */
+    private static <T> Codec<T> checked(Codec<T> codec, Function<T, DataResult<T>> rule) {
+        return codec.flatXmap(rule, rule);
+    }
 
     public ChallengeDefinition {
         requiresMods = List.copyOf(requiresMods);
