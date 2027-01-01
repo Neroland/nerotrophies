@@ -35,7 +35,7 @@ Times are epoch milliseconds.
 | `challenges` | In order of opening: `open`, `opensAt`, `title`, `titleKey`, `icon`, `steps`, `daily`, and your `done` |
 | `points`, `medal` | Your points, and the medal they are worth so far |
 | `medals` | The points `bronze`, `silver` and `gold` need this season |
-| `crew` | Your crew's `name`, `colour`, `score` and how many `members` it has. Never who they are, and never its code |
+| `crew` | Your crew's `title` (its name), `colour`, `score` and how many `members` it has. Never who they are, and never its code |
 
 `records` lists the Hall of Records: what each record is, its value and its season, and whether it is `yours`. It never
 says who holds the others.

@@ -105,7 +105,7 @@ final class SeasonLinkSnapshot {
         Crew crew = p.crew() == 0 ? null : state.seasons().crew(p.crew()).orElse(null);
         if (crew != null) {
             JsonObject o = new JsonObject();
-            o.addProperty("name", text.resolve(CrewLook.nameKey(crew.name()), crew.name()));
+            o.addProperty("title", text.resolve(CrewLook.nameKey(crew.name()), crew.name()));
             o.addProperty("colour", crew.colour());
             o.addProperty("members", SeasonService.members(state, crew.id()).size());
             o.addProperty("score", SeasonService.crewScore(state, crew.id()));
