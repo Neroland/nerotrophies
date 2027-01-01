@@ -109,4 +109,26 @@ class PayloadRoundTripTest {
             }
         }
     }
+
+    @Test
+    void seasonPayloadsSurviveTheWire() {
+        net.minecraft.resources.Identifier icon = net.minecraft.resources.Identifier.fromNamespaceAndPath("minecraft", "bread");
+        SeasonPayload season = new SeasonPayload(3, 1_000L, 9_000L, 0L, 2_000L, 7,
+                java.util.List.of(new SeasonPayload.Standing(1, "", 12, false), new SeasonPayload.Standing(2, "Sam", 9, true)),
+                java.util.List.of(new SeasonPayload.Hall("record.x", icon, 1_234L, 2, true, "Sam", "", ""),
+                        new SeasonPayload.Hall("record.y", icon, 30L, 2, false, "", "comets", "red")));
+        assertEquals(season, PayloadCodecs.roundTrip(SeasonPayload.CODEC, season));
+        SeasonBoardPayload board = new SeasonBoardPayload(true, "joined", true, false, true, 5,
+                java.util.List.of(new SeasonBoardPayload.Row("season.x", icon, 5L, java.util.List.of(1, 2, 3), 2L, 1)),
+                "comets", "red", "ABCDE", true, 4, java.util.List.of(new SeasonPayload.Standing(1, "Sam", 4, true)),
+                java.util.List.of(new SeasonBoardPayload.CrewLine("comets", "red", 2, 4, true)),
+                java.util.List.of(new SeasonPayload.Standing(1, "", 5, false)));
+        assertEquals(board, PayloadCodecs.roundTrip(SeasonBoardPayload.CODEC, board));
+        SeasonNoticePayload notice = new SeasonNoticePayload("step", "season.x", icon, 2);
+        assertEquals(notice, PayloadCodecs.roundTrip(SeasonNoticePayload.CODEC, notice));
+        for (SeasonActionPayload.Action a : SeasonActionPayload.Action.values()) {
+            SeasonActionPayload p = new SeasonActionPayload(a, "one", "two", 3);
+            assertEquals(p, PayloadCodecs.roundTrip(SeasonActionPayload.CODEC, p));
+        }
+    }
 }

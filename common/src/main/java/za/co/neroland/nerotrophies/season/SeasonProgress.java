@@ -3,6 +3,8 @@ package za.co.neroland.nerotrophies.season;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.google.gson.JsonArray;
+import com.google.gson.JsonObject;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 
@@ -95,5 +97,41 @@ public final class SeasonProgress {
     /** Points earned for the crew the player is in. */
     public int crewPoints(Season s) {
         return crew == 0 ? 0 : Math.max(0, points(s) - crewBase);
+    }
+
+    /** Everything held here, for the player's own export. Names nobody: the crew by its name and colour only. */
+    public JsonObject export(SeasonBook book) {
+        JsonObject out = new JsonObject();
+        out.addProperty("number", season);
+        Season s = book.season().filter(x -> x.number() == season).orElse(null);
+        if (s != null) {
+            out.addProperty("points", points(s));
+        }
+        JsonArray rows = new JsonArray();
+        for (int i = 0; i < counts.size(); i++) {
+            Count c = counts.get(i);
+            JsonObject row = new JsonObject();
+            if (s != null && i < s.challenges().size()) {
+                row.addProperty("challenge", s.challenges().get(i).id().toString());
+                row.addProperty("done", done(s, i));
+            }
+            row.addProperty("counted", c.units);
+            row.addProperty("counted_on_last_day", c.today);
+            row.addProperty("last_day", c.day);
+            if (c.seen != Count.UNSEEN) {
+                row.addProperty("statistic_when_last_looked", c.seen);
+            }
+            rows.add(row);
+        }
+        out.add("challenges", rows);
+        book.crew(crew).ifPresent(c -> {
+            JsonObject row = new JsonObject();
+            row.addProperty("name", c.name());
+            row.addProperty("colour", c.colour());
+            row.addProperty("joined_at", crewSince);
+            row.addProperty("points_before_joining", crewBase);
+            out.add("crew", row);
+        });
+        return out;
     }
 }

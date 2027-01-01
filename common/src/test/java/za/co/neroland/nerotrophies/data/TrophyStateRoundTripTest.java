@@ -44,7 +44,7 @@ class TrophyStateRoundTripTest {
     void jsonRoundTripKeepsEverything() {
         TrophyState original = seeded();
         JsonElement json = TrophyState.CODEC.encodeStart(JsonOps.INSTANCE, original).getOrThrow();
-        assertEquals(1, json.getAsJsonObject().get("schema").getAsInt());
+        assertEquals(TrophyState.SCHEMA, json.getAsJsonObject().get("schema").getAsInt());
         TrophyState back = TrophyState.CODEC.parse(JsonOps.INSTANCE, json).getOrThrow();
         assertEquals(json, TrophyState.CODEC.encodeStart(JsonOps.INSTANCE, back).getOrThrow());
 
