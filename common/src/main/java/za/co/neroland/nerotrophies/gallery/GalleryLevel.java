@@ -30,6 +30,7 @@ import za.co.neroland.nerolandcore.trophy.TrophyTier;
 
 import za.co.neroland.nerotrophies.season.SeasonAwards;
 import za.co.neroland.nerotrophies.block.DisplayProps;
+import za.co.neroland.nerotrophies.block.RecordWallBlock;
 import za.co.neroland.nerotrophies.block.Trims;
 import za.co.neroland.nerotrophies.blockentity.CabinetBlockEntity;
 import za.co.neroland.nerotrophies.blockentity.DisplayBlockEntity;
@@ -166,6 +167,14 @@ public final class GalleryLevel implements GalleryWorld {
             return ModBlocks.TROPHY_PLAQUE.get().defaultBlockState()
                     .setValue(DisplayProps.FACING, frame.world(plaque.face()));
         }
+        if (piece instanceof GalleryPiece.SeasonBoard board) {
+            return ModBlocks.SEASON_BOARD.get().defaultBlockState()
+                    .setValue(DisplayProps.FACING, frame.world(board.face()));
+        }
+        if (piece instanceof GalleryPiece.RecordTile tile) {
+            return ModBlocks.RECORD_WALL.get().defaultBlockState()
+                    .setValue(DisplayProps.FACING, frame.world(tile.face())).setValue(DisplayProps.SAMPLE, true);
+        }
         throw new IllegalArgumentException("Unsupported gallery piece");
     }
 
@@ -182,6 +191,10 @@ public final class GalleryLevel implements GalleryWorld {
 
     @Override
     public void fill(BlockPos pos, GalleryPiece piece, GalleryFrame frame) {
+        if (piece instanceof GalleryPiece.RecordTile) {
+            this.level.setBlock(pos, RecordWallBlock.joined(this.level, pos, this.level.getBlockState(pos)), FLAGS);
+            return;
+        }
         BlockEntity be = this.level.getBlockEntity(pos);
         if (piece instanceof Sign sign) {
             if (be instanceof SignBlockEntity entity) {

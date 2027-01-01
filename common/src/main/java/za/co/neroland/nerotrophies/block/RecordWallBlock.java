@@ -36,13 +36,15 @@ public class RecordWallBlock extends WallPanelBlock {
     @Override
     protected BlockState defaults(BlockState state) {
         return super.defaults(state).setValue(DisplayProps.LEFT, false).setValue(DisplayProps.RIGHT, false)
-                .setValue(DisplayProps.UP, false).setValue(DisplayProps.DOWN, false);
+                .setValue(DisplayProps.UP, false).setValue(DisplayProps.DOWN, false)
+                .setValue(DisplayProps.SAMPLE, false);
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         super.createBlockStateDefinition(builder);
-        builder.add(DisplayProps.LEFT, DisplayProps.RIGHT, DisplayProps.UP, DisplayProps.DOWN);
+        builder.add(DisplayProps.LEFT, DisplayProps.RIGHT, DisplayProps.UP, DisplayProps.DOWN,
+                DisplayProps.SAMPLE);
     }
 
     @Override

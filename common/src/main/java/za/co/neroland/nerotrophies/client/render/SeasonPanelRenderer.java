@@ -8,11 +8,13 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 
+import za.co.neroland.nerotrophies.block.DisplayProps;
 import za.co.neroland.nerotrophies.block.RecordWallBlock;
 import za.co.neroland.nerotrophies.blockentity.SeasonPanelBlockEntity;
 import za.co.neroland.nerotrophies.client.net.ClientSeason;
 import za.co.neroland.nerotrophies.network.SeasonPayload;
 import za.co.neroland.nerotrophies.registry.ModBlocks;
+import za.co.neroland.nerotrophies.season.SeasonSample;
 
 /**
  * The Season Board (number, time left, the first three) and the Record Wall (one record a tile, counted from the top
@@ -28,6 +30,9 @@ public class SeasonPanelRenderer extends DisplayRenderer<SeasonPanelBlockEntity,
     /** One centred line: text, height in pixels, width in blocks, colour. */
     private record Line(String text, float y, float width, int colour) {
     }
+
+    /** What the gallery's wall shows. */
+    private static final List<SeasonPayload.Hall> SAMPLE = SeasonSample.everybody().hall();
 
     public static final class S extends DisplayRenderer.State {
         final Miniature icon = new Miniature();
@@ -61,7 +66,7 @@ public class SeasonPanelRenderer extends DisplayRenderer<SeasonPanelBlockEntity,
             state.lines = List.of();
             return;
         }
-        List<SeasonPayload.Hall> hall = ClientSeason.current().hall();
+        List<SeasonPayload.Hall> hall = block.getValue(DisplayProps.SAMPLE) ? SAMPLE : ClientSeason.current().hall();
         int place = RecordWallBlock.place(level, be.getBlockPos(), block);
         if (place < hall.size()) {
             SeasonPayload.Hall record = hall.get(place);

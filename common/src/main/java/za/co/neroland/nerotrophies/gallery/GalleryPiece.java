@@ -139,6 +139,18 @@ public sealed interface GalleryPiece {
         }
     }
 
+    /** A Season Board on a wall. It is a real one: it shows the world's own Trophy Season. */
+    record SeasonBoard(Face face) implements GalleryPiece {
+    }
+
+    /** One tile of a Record Wall. It shows made-up records, and joins its neighbours once all blocks stand. */
+    record RecordTile(Face face) implements GalleryPiece {
+        @Override
+        public boolean hasContents() {
+            return true;
+        }
+    }
+
     /** Gallery copies use reserved tokens only: never a token that could belong to a player. */
     static void requireGallery(TrophyStamp stamp) {
         if (!TrophyStamp.isReserved(stamp.token())) {

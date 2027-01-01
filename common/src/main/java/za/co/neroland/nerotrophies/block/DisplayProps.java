@@ -40,6 +40,8 @@ public final class DisplayProps {
     /** Record Wall: joined to a wall tile of the same facing above or below. */
     public static final BooleanProperty UP = BooleanProperty.create("up");
     public static final BooleanProperty DOWN = BooleanProperty.create("down");
+    /** A Record Wall tile of the gallery: it shows made-up records, never anybody's own. */
+    public static final BooleanProperty SAMPLE = BooleanProperty.create("sample");
     public static final EnumProperty<TrimStyle> TRIM = EnumProperty.create("trim", TrimStyle.class);
 
     private DisplayProps() {

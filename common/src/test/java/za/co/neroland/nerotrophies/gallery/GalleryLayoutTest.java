@@ -27,6 +27,7 @@ import za.co.neroland.nerotrophies.gallery.GalleryPiece.Mat;
 import za.co.neroland.nerotrophies.gallery.GalleryPiece.Pedestal;
 import za.co.neroland.nerotrophies.gallery.GalleryPiece.Sign;
 import za.co.neroland.nerotrophies.gallery.GalleryPiece.Solid;
+import za.co.neroland.nerotrophies.season.SeasonAwards;
 
 /** The hall shows every loaded trophy, collection, finish, trim and display block, and fits. */
 class GalleryLayoutTest {
@@ -55,7 +56,8 @@ class GalleryLayoutTest {
             titles.add(def.title());
         }
         for (GalleryPiece piece : plan.cells()) {
-            if (piece instanceof Pedestal p && p.stamp().isPresent()) {
+            if (piece instanceof Pedestal p && p.stamp().isPresent()
+                    && !SeasonAwards.isAward(p.stamp().get().trophy())) {
                 onPedestals.merge(p.stamp().get().trophy(), 1, Integer::sum);
                 assertEquals(TrophyStamp.GALLERY_TOKEN, p.stamp().get().token());
             }
@@ -146,6 +148,21 @@ class GalleryLayoutTest {
         assertTrue(java.util.Arrays.stream(plan.cells()).anyMatch(p -> p instanceof Cabinet c && c.wall()));
         assertTrue(java.util.Arrays.stream(plan.cells()).anyMatch(p -> p instanceof Pedestal d && d.showpiece()));
         assertTrue(java.util.Arrays.stream(plan.cells()).anyMatch(p -> p instanceof GalleryPiece.Spotlight));
+    }
+
+    @Test
+    void theTrophySeasonBlocksMedalsAndCupsAreShown() {
+        GalleryPlan plan = GalleryFixtures.plan(GalleryFixtures.shippedCatalogue());
+        List<GalleryPiece> pieces = List.of(plan.cells());
+        assertEquals(6, pieces.stream().filter(p -> p instanceof GalleryPiece.RecordTile).count());
+        assertEquals(1, pieces.stream().filter(p -> p instanceof GalleryPiece.SeasonBoard).count());
+        List<SeasonAwards.Award> awards = pieces.stream().flatMap(p -> p.stamps().stream())
+                .flatMap(s -> SeasonAwards.parse(s.trophy()).stream()).toList();
+        assertEquals(6, awards.size());
+        assertEquals(3, awards.stream().filter(SeasonAwards.Award::isCup).count());
+        assertEquals(3, pieces.stream().filter(p -> p instanceof Cabinet c && c.wall()).count(),
+                "nothing lies over the wall cabinets");
+        assertEquals(1, pieces.stream().filter(p -> p instanceof Pedestal d && d.showpiece()).count());
     }
 
     @Test

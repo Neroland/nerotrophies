@@ -31,19 +31,22 @@ import za.co.neroland.nerotrophies.blockentity.DisplayContents;
 import za.co.neroland.nerotrophies.component.TrophyStamp;
 import za.co.neroland.nerotrophies.registry.ModBlocks;
 import za.co.neroland.nerotrophies.registry.ModItems;
+import za.co.neroland.nerotrophies.season.Medal;
+import za.co.neroland.nerotrophies.season.SeasonAwards;
 
 // NeroTrophies' plot in Neroland Core's demo world: four small displays on both sides of a path. Every trophy here is
 // a display copy with a reserved token (the nameless one, or the unstamped replica), so its plate shows the plain
 // ornament: no name is stored, looked up or shown, nothing is awarded and no player's record is read or written.
 public final class NeroTrophiesDemoModule implements DemoModule {
 
-    private static final DemoFootprint FOOTPRINT = DemoFootprint.of(32, 25);
+    private static final DemoFootprint FOOTPRINT = DemoFootprint.of(47, 25);
     private static final int GUIDE_LINES = 5;
     // The path runs along the middle; both rows face it.
     private static final int NORTH_WALL = 5;
     private static final int SOUTH_WALL = 19;
     private static final int WEST_STOP = 3;
     private static final int EAST_STOP = 18;
+    private static final int SEASON_STOP = 33;
     private static final int STOP_WIDTH = 11;
     private static final int SIGN_Y = 6;
 
@@ -101,6 +104,8 @@ public final class NeroTrophiesDemoModule implements DemoModule {
         cabinets(ctx);
         wall(ctx);
         colours(ctx);
+        season(ctx);
+        awards(ctx);
     }
 
     // One trophy of each tier, turning on a pedestal under a spotlight.
@@ -196,6 +201,40 @@ public final class NeroTrophiesDemoModule implements DemoModule {
             spotlight(ctx, ctx.at(EAST_STOP + x, 4, SOUTH_WALL - 1), Direction.NORTH);
         }
         sign(ctx, "colours", EAST_STOP + STOP_WIDTH / 2, SOUTH_WALL - 1);
+    }
+
+    // The Season Board and a joined Record Wall. In this world both show made-up numbers, never a visitor's.
+    private static void season(DemoBuildContext ctx) {
+        room(ctx, SEASON_STOP, NORTH_WALL, Direction.SOUTH);
+        ctx.set(ctx.at(SEASON_STOP + 2, 2, NORTH_WALL + 1), ModBlocks.SEASON_BOARD.get().defaultBlockState()
+                .setValue(DisplayProps.FACING, Direction.SOUTH));
+        for (int x = 0; x < 4; x++) {
+            for (int y = 0; y < 2; y++) {
+                // Seen from the path, left is west here.
+                ctx.set(ctx.at(SEASON_STOP + 5 + x, 2 + y, NORTH_WALL + 1), ModBlocks.RECORD_WALL.get()
+                        .defaultBlockState().setValue(DisplayProps.FACING, Direction.SOUTH)
+                        .setValue(DisplayProps.SAMPLE, true)
+                        .setValue(DisplayProps.LEFT, x > 0).setValue(DisplayProps.RIGHT, x < 3)
+                        .setValue(DisplayProps.UP, y == 0).setValue(DisplayProps.DOWN, y == 1));
+            }
+        }
+        spotlight(ctx, ctx.at(SEASON_STOP + 2, 4, NORTH_WALL + 1), Direction.SOUTH);
+        sign(ctx, "season", SEASON_STOP + STOP_WIDTH / 2, NORTH_WALL + 1);
+    }
+
+    // The three season medals and a Crew Cup, all nameless copies.
+    private static void awards(DemoBuildContext ctx) {
+        room(ctx, SEASON_STOP, SOUTH_WALL, Direction.NORTH);
+        List<Identifier> awards = List.of(SeasonAwards.cupId(3, "teal", "comets"),
+                SeasonAwards.medalId(3, Medal.GOLD), SeasonAwards.medalId(3, Medal.SILVER),
+                SeasonAwards.medalId(3, Medal.BRONZE));
+        for (int i = 0; i < awards.size(); i++) {
+            int x = SEASON_STOP + 1 + 3 * i;
+            pedestal(ctx, ctx.at(x, 1, SOUTH_WALL - 2), Direction.NORTH, Optional.empty(),
+                    DisplayContents.stack(new TrophyStamp(awards.get(i), TrophyStamp.GALLERY_BLANK_TOKEN)));
+            spotlight(ctx, ctx.at(x, 4, SOUTH_WALL - 1), Direction.NORTH);
+        }
+        sign(ctx, "awards", SEASON_STOP + STOP_WIDTH / 2, SOUTH_WALL - 1);
     }
 
     // A stop's floor and its back wall; the floor runs from the wall towards the path.
