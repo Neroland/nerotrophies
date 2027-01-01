@@ -249,7 +249,11 @@ public final class SeasonEngine {
     /** Whether the player may start a season from a board: a server operator, or whose world it is. */
     public static boolean mayManage(ServerPlayer player) {
         MinecraftServer server = player.level().getServer();
+        //? if >=1.21.9 {
         return server.isSingleplayerOwner(player.nameAndId()) || server.getPlayerList().isOp(player.nameAndId());
+        //?} else {
+        /*return server.isSingleplayerOwner(player.getGameProfile()) || server.getPlayerList().isOp(player.getGameProfile());
+        *///?}
     }
 
     private static boolean standsAtBoard(ServerPlayer player) {
