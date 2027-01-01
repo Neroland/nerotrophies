@@ -1,0 +1,16 @@
+{
+  "icon": "minecraft:cake",
+  "stat_type": "minecraft:crafted",
+  "stats": [
+    "minecraft:bread",
+    "minecraft:pumpkin_pie",
+    "minecraft:cake",
+    "minecraft:cookie"
+  ],
+  "steps": [
+    10,
+    50,
+    150
+  ],
+  "daily": 30
+}

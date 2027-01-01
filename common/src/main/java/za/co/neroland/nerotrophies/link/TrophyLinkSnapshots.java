@@ -23,6 +23,8 @@ import za.co.neroland.nerolandcore.trophy.TrophyDefinition;
 import za.co.neroland.nerolandcore.trophy.TrophyDefinitions;
 import za.co.neroland.nerolandcore.trophy.TrophyTier;
 
+import za.co.neroland.nerotrophies.season.CrewLook;
+import za.co.neroland.nerotrophies.season.SeasonAwards;
 import za.co.neroland.nerotrophies.data.TrophyRecord;
 import za.co.neroland.nerotrophies.data.TrophyState;
 import za.co.neroland.nerotrophies.engine.TriggerEvaluator;
@@ -108,6 +110,7 @@ public final class TrophyLinkSnapshots implements LinkSnapshotProvider {
             case TrophyLinkModule.SECTION_TROPHIES -> trophies(record, defs, v.text(), v.progress(playerId), now);
             case TrophyLinkModule.SECTION_COLLECTIONS -> collections(record, defs, v.text(), now);
             case TrophyLinkModule.SECTION_SUMMARY -> summary(record, defs, now);
+            case TrophyLinkModule.SECTION_SEASON -> SeasonLinkSnapshot.season(v.state(), playerId, v.text(), now);
             default -> error("UNKNOWN_SECTION");
         };
     }
@@ -118,6 +121,7 @@ public final class TrophyLinkSnapshots implements LinkSnapshotProvider {
     public static JsonObject trophies(@Nullable TrophyRecord record, TrophyDefinitions.Snapshot defs, LinkText text,
             RecordBuilder.ProgressSource progress, long now) {
         List<TrophyDefinition> sorted = new ArrayList<>(defs.trophies().values());
+        sorted.addAll(SeasonAwards.earnedBy(record));
         sorted.sort(ORDER);
         JsonArray shown = new JsonArray();
         List<TrophyDefinition> masked = new ArrayList<>();
@@ -163,7 +167,7 @@ public final class TrophyLinkSnapshots implements LinkSnapshotProvider {
         o.addProperty("titleKey", d.title());
         o.addProperty("title", title(d, text));
         o.addProperty("descKey", d.description());
-        o.addProperty("description", text.resolve(d.description(), ""));
+        o.addProperty("description", season(d, text.resolve(d.description(), ""), text));
         o.addProperty("hidden", d.hidden());
         o.addProperty("earned", earned.isPresent());
         earned.ifPresent(e -> o.addProperty("at", e.at()));
@@ -185,7 +189,13 @@ public final class TrophyLinkSnapshots implements LinkSnapshotProvider {
     }
 
     static String title(TrophyDefinition d, LinkText text) {
-        return text.resolve(d.title(), LinkText.humanise(d.id()));
+        return season(d, text.resolve(d.title(), LinkText.humanise(d.id())), text);
+    }
+
+    /** Fills in the season number and crew of a medal's or cup's text. */
+    private static String season(TrophyDefinition d, String title, LinkText text) {
+        return SeasonAwards.parse(d.id()).map(a -> title.replace("%1$s", Integer.toString(a.season())).replace("%2$s",
+                a.isCup() ? text.resolve(CrewLook.nameKey(a.crew()), LinkText.humanise(d.id())) : "")).orElse(title);
     }
 
     static String title(TrophyCollection c, LinkText text) {

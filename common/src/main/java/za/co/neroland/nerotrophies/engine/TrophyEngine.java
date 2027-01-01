@@ -125,7 +125,7 @@ public final class TrophyEngine implements TrophyProvider {
             return;
         }
         TrophyDefinitions.Snapshot defs = TrophyApi.definitions(server);
-        TrophyDefinition definition = defs.trophies().get(event.trophy());
+        TrophyDefinition definition = za.co.neroland.nerotrophies.season.SeasonAwards.find(defs, event.trophy()).orElse(null);
         if (definition == null) {
             return;
         }
@@ -204,6 +204,16 @@ public final class TrophyEngine implements TrophyProvider {
             EngineHooks.names().invalidate(server, tokens);
         }
         EngineHooks.client().sendRecord(player);
+    }
+
+    /** {@code /nerotrophies hall on|off} and the Season Board: off takes the player's records out of the hall at once. */
+    public void setHall(MinecraftServer server, ServerPlayer player, boolean value) {
+        TrophyState state = TrophyState.get(server);
+        state.setHall(player.getUUID(), value);
+        if (value) {
+            state.refreshName(player.getUUID(), nameOf(player), System.currentTimeMillis());
+        }
+        za.co.neroland.nerotrophies.season.SeasonEngine.changed();
     }
 
     /** The player's gamertag (the account name, not a display name or nickname). */

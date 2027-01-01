@@ -87,13 +87,25 @@ GHOST_UNKNOWN = 0x97A6BC
 # trim family: style -> list of (trim id, accent or None)
 TRIMS = {
     "plate": [("standard", None)],
-    "orbital": [("orbital_plasma", 0x60D4E8), ("orbital_amber", 0xFFB347)],
-    "laurel": [("laurel_gold", 0xFFD54A), ("laurel_crimson", 0xD6424A), ("laurel_copper", 0xE48C42)],
-    "wild": [("wild_green", 0x78D678), ("wild_sand", 0xC89858), ("wild_teal", 0x56CCC4)],
-    "neon": [("neon_pink", 0xFF3FA4), ("neon_rose", 0xE8788E)],
+    "orbital": [("orbital_plasma", 0x60D4E8), ("orbital_amber", 0xFFB347), ("season_aurora", 0x7CF5C8)],
+    "laurel": [("laurel_gold", 0xFFD54A), ("laurel_crimson", 0xD6424A), ("laurel_copper", 0xE48C42),
+               ("season_ember", 0xFF7A3C)],
+    "wild": [("wild_green", 0x78D678), ("wild_sand", 0xC89858), ("wild_teal", 0x56CCC4),
+             ("season_tide", 0x4AA8FF)],
+    "neon": [("neon_pink", 0xFF3FA4), ("neon_rose", 0xE8788E), ("season_royal", 0xB388FF)],
     "prism": [("prism", None)],
 }
 TRIM_STYLES = tuple(TRIMS)
+
+# The Trophy Season crews, the same colours as CrewLook.COLOURS.
+CREW_COLOURS = {"red": 0xD6424A, "orange": 0xE8833A, "yellow": 0xF2C744, "green": 0x5FB85A, "teal": 0x3FB8AF,
+                "blue": 0x4A7FE0, "purple": 0x9460D8, "pink": 0xE86FA8}
+
+
+def crew_ramp(colour):
+    """Shades of a crew colour for its cup."""
+    return Ramp(scale(colour, 0.34), scale(colour, 0.66), colour, lerp(colour, 0xFFFFFF, 0.3),
+                lerp(colour, 0xFFFFFF, 0.62))
 
 
 def prism_frames():

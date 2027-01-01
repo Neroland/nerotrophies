@@ -26,9 +26,13 @@ import za.co.neroland.nerolandcore.data.SavedDataRecovery;
 
 import za.co.neroland.nerotrophies.NeroTrophiesCommon;
 import za.co.neroland.nerotrophies.component.TrophyStamp;
+import za.co.neroland.nerotrophies.season.SeasonBook;
+import za.co.neroland.nerotrophies.season.SeasonProgress;
+import za.co.neroland.nerotrophies.season.SeasonService;
 
 /**
- * NeroTrophies' one store: player UUID to {@link TrophyRecord}, plus the retired-token set (no UUIDs).
+ * NeroTrophies' one store: player UUID to {@link TrophyRecord}, plus the retired-token set (no UUIDs) and
+ * the {@link SeasonBook} (the running season and the hall of records, which may name a player who wants that).
  * Schema {@value #SCHEMA}; unknown keys are ignored on load so later schemas stay additive.
  *
  * <p>The token index (token to owner and trophy) is <b>derived</b>: rebuilt on load and kept in step by every mutator
@@ -37,11 +41,11 @@ import za.co.neroland.nerotrophies.component.TrophyStamp;
  */
 public final class TrophyState extends SavedData {
 
-    public static final int SCHEMA = 1;
+    public static final int SCHEMA = 2;
     public static final Identifier ID = Identifier.fromNamespaceAndPath(NeroTrophiesCommon.MOD_ID, "trophy_state");
 
-    /** Earned entries per record: every possible definition plus every trim. */
-    public static final int MAX_EARNED = 4096 + 512;
+    /** Earned entries per record: every possible definition, every trim, and season medals and cups. */
+    public static final int MAX_EARNED = 4096 + 512 + 512;
     public static final int MAX_COLLECTIONS = 512;
     public static final int MAX_RETIRED = 65_536;
 
@@ -57,6 +61,7 @@ public final class TrophyState extends SavedData {
     private final Map<UUID, TrophyRecord> records = new LinkedHashMap<>();
     private final Long2ObjectLinkedOpenHashMap<Identifier> retired = new Long2ObjectLinkedOpenHashMap<>();
     private final Long2ObjectOpenHashMap<TokenOwner> tokenIndex = new Long2ObjectOpenHashMap<>();
+    private SeasonBook seasons = new SeasonBook();
     private int duplicatesRetiredOnLoad;
 
     public TrophyState() {
@@ -104,13 +109,13 @@ public final class TrophyState extends SavedData {
     }
 
     /**
-     * Refreshes the stored gamertag of an <em>existing</em> record that holds at least one earned entry. Returns true
+     * Refreshes the stored gamertag of an <em>existing</em> record that has something to show it on. Returns true
      * if it changed.
      */
     public boolean refreshName(UUID player, String rawName, long now) {
         TrophyRecord r = records.get(player);
-        if (r == null || r.earned.isEmpty()) {
-            return false; // a name is kept only for a player who has trophies to show it on (minimisation)
+        if (r == null || !r.needsName()) {
+            return false; // a name is kept only where there is something to show it on (minimisation)
         }
         String clean = TrophyRecord.sanitiseName(rawName);
         if (clean == null || clean.equals(r.name().orElse(null))) {
@@ -129,6 +134,49 @@ public final class TrophyState extends SavedData {
     public void setShowName(UUID player, boolean value) {
         recordOrCreate(player).setShowName(value);
         setDirty();
+    }
+
+    // ---- seasons ----------------------------------------------------------------------------------------------
+
+    /** The running season, its crews and the hall of records. Change it through {@code SeasonService}. */
+    public SeasonBook seasons() {
+        return seasons;
+    }
+
+    /** The hall switch. Turning it off takes the player's records out of the hall at once. */
+    public void setHall(UUID player, boolean value) {
+        recordOrCreate(player).setHall(value);
+        if (!value) {
+            seasons.forget(player);
+        }
+        setDirty();
+    }
+
+    /** Sets or, with null, deletes what the player has done in the running season. */
+    public void setSeason(UUID player, SeasonProgress progress) {
+        recordOrCreate(player).setSeason(progress);
+        tidy(player);
+        setDirty();
+    }
+
+    /** Deletes everybody's season counts. */
+    public void clearSeasons() {
+        for (UUID id : List.copyOf(records.keySet())) {
+            records.get(id).setSeason(null);
+            tidy(id);
+        }
+        setDirty();
+    }
+
+    /** Drops a name that has nothing left to stand on, and a record that holds nothing. */
+    private void tidy(UUID player) {
+        TrophyRecord r = records.get(player);
+        if (!r.needsName()) {
+            r.setName(null, 0L);
+        }
+        if (r.isEmpty()) {
+            records.remove(player);
+        }
     }
 
     // ---- awards -----------------------------------------------------------------------------------------------
@@ -288,6 +336,9 @@ public final class TrophyState extends SavedData {
      */
     public long[] erase(UUID player) {
         long[] tokens = tokensOf(player);
+        if (seasons.forget(player)) {
+            setDirty();
+        }
         TrophyRecord removed = records.remove(player);
         if (removed == null) {
             return tokens;
@@ -297,6 +348,7 @@ public final class TrophyState extends SavedData {
         }
         // Belt and braces: drop any index entry still naming the player (should be none).
         tokenIndex.values().removeIf(o -> o.player().equals(player));
+        SeasonService.dropEmptyCrews(this);
         setDirty();
         return tokens;
     }
@@ -309,15 +361,17 @@ public final class TrophyState extends SavedData {
                 Identifier.CODEC.fieldOf("trophy").forGetter(RetiredDto::trophy)).apply(i, RetiredDto::new));
     }
 
-    private record Dto(int schema, List<TrophyRecord> players, List<RetiredDto> retired) {
+    private record Dto(int schema, List<TrophyRecord> players, List<RetiredDto> retired,
+            Optional<SeasonBook> seasons) {
     }
 
     public static final Codec<TrophyState> CODEC = RecordCodecBuilder.<Dto>create(i -> i.group(
             // Always written (an optional field with a default would be omitted when it equals the default).
             Codec.INT.optionalFieldOf("schema").forGetter(d -> Optional.of(d.schema())),
             TrophyRecord.CODEC.listOf().optionalFieldOf("players", List.of()).forGetter(Dto::players),
-            RetiredDto.CODEC.listOf().optionalFieldOf("retired", List.of()).forGetter(Dto::retired))
-            .apply(i, (schema, players, retired) -> new Dto(schema.orElse(SCHEMA), players, retired)))
+            RetiredDto.CODEC.listOf().optionalFieldOf("retired", List.of()).forGetter(Dto::retired),
+            SeasonBook.CODEC.optionalFieldOf("seasons").forGetter(Dto::seasons))
+            .apply(i, (schema, players, retired, seasons) -> new Dto(schema.orElse(SCHEMA), players, retired, seasons)))
             .xmap(TrophyState::fromDto, TrophyState::toDto);
 
     /** The schema version a decoded store was written with (for tests and migrations). */
@@ -330,6 +384,7 @@ public final class TrophyState extends SavedData {
     private static TrophyState fromDto(Dto d) {
         TrophyState s = new TrophyState();
         s.loadedSchema = d.schema();
+        s.seasons = d.seasons().orElseGet(SeasonBook::new);
         for (TrophyRecord r : d.players()) {
             s.records.putIfAbsent(r.id(), r);
         }
@@ -385,6 +440,6 @@ public final class TrophyState extends SavedData {
     private Dto toDto() {
         List<RetiredDto> out = new ArrayList<>(retired.size());
         retired.long2ObjectEntrySet().forEach(e -> out.add(new RetiredDto(e.getLongKey(), e.getValue())));
-        return new Dto(SCHEMA, new ArrayList<>(records.values()), out);
+        return new Dto(SCHEMA, new ArrayList<>(records.values()), out, Optional.of(seasons));
     }
 }

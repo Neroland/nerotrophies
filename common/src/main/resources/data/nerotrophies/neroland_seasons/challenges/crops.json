@@ -1,0 +1,20 @@
+{
+  "icon": "minecraft:wheat",
+  "stat_type": "minecraft:mined",
+  "stats": [
+    "minecraft:wheat",
+    "minecraft:carrots",
+    "minecraft:potatoes",
+    "minecraft:beetroots",
+    "minecraft:nether_wart",
+    "minecraft:cocoa",
+    "minecraft:melon",
+    "minecraft:pumpkin"
+  ],
+  "steps": [
+    50,
+    250,
+    800
+  ],
+  "daily": 160
+}

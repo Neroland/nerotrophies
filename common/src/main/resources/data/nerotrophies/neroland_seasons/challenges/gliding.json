@@ -1,0 +1,14 @@
+{
+  "icon": "minecraft:elytra",
+  "stat_type": "minecraft:custom",
+  "stats": [
+    "minecraft:aviate_one_cm"
+  ],
+  "per": 100,
+  "steps": [
+    2000,
+    15000,
+    50000
+  ],
+  "daily": 10000
+}

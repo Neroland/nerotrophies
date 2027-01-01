@@ -1,0 +1,13 @@
+{
+  "icon": "minecraft:iron_sword",
+  "stat_type": "minecraft:custom",
+  "stats": [
+    "minecraft:mob_kills"
+  ],
+  "steps": [
+    25,
+    100,
+    300
+  ],
+  "daily": 60
+}

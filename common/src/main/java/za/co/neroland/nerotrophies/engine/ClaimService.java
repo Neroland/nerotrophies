@@ -13,6 +13,7 @@ import net.minecraft.world.item.ItemStack;
 
 import za.co.neroland.nerolandcore.trophy.TrophyApi;
 
+import za.co.neroland.nerotrophies.season.SeasonAwards;
 import za.co.neroland.nerotrophies.component.TrophyStamp;
 import za.co.neroland.nerotrophies.config.NeroTrophiesConfig;
 import za.co.neroland.nerotrophies.data.TrophyRecord;
@@ -91,7 +92,7 @@ public final class ClaimService {
             return Outcome.of(Result.UNKNOWN_TROPHY);
         }
         TrophyState state = TrophyState.get(server);
-        boolean loaded = TrophyApi.definition(server, trophy).isPresent();
+        boolean loaded = SeasonAwards.find(server, trophy).isPresent();
         Outcome outcome = claim(state, player.getUUID(), trophy, loaded, System.currentTimeMillis(),
                 NeroTrophiesConfig.reclaimCooldownMillis(), TrophyTokens.secureRandom());
         if (outcome.gaveItem()) {

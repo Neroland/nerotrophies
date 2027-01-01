@@ -4,10 +4,39 @@ All notable changes to NeroTrophies are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses
 [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [0.11.0] - 2027-01-01
+
+### Added
+
+- Trophy Seasons: every 28 days a new season brings up to twelve challenges, three new ones each week. Each has three
+  steps and every step is worth a point. Join on a Season Board; nothing is counted before you do.
+- Bronze, silver and gold season medals with your name and the season's number, and four season trims for cabinets.
+- Crews of two to six players. The best three scores of a crew count, and the best crew of a season wins the Crew Cup.
+- The Season Board: the days left and the leading players on the wall, and a screen with your challenges, your crew and the
+  standings.
+- The Record Wall: join up to several blocks into one big screen with the server's best season, crews and challenge records.
+  Your name is only ever shown there if you switch it on.
+- 45 challenges for Minecraft and the other Nero mods. A season picks from the mods that are installed. Packs can add their
+  own with JSON.
+- `/nerotrophies season`: see the season, and for operators start, stop or correct one and remove a record.
+- A `season` section for the NeroLink app.
+- Season settings: length, number of challenges, crews, and switching seasons off altogether.
+- The gallery and the demo world show the boards, medals, cups and trims.
+- The **Hall of Fame** for NeroColonies 2.0.0 and later: a stepped pyramid with a trophy cup on top, in three levels. Its
+  Curator honours the trophies that the colony's owner has earned, which raises the colony's morale.
+
+### Changed
+
+- Requires Neroland Core 1.42.0.
+- While you take part in a season your record also holds your season progress, crew and medals. `/nerotrophies export` shows
+  it, `/neroland data eraseme` erases it, and the counts go when the season ends. See PRIVACY.md.
+- Updated NeoForge and Forge to their latest versions.
 
 ### Fixed
 
+- Crash reports reach Neroland now. They were announced but never switched on. They are anonymous, and
+  `telemetryEnabled=false` turns them off.
+- Crashes that another mod causes are no longer reported as NeroTrophies'.
 - For contributors: `tools/launch.py`, which the Run, Debug and Server tasks use, also starts on Python 3.8.
 
 ## [0.10.0] - 2026-12-28

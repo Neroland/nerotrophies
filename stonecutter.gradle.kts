@@ -34,7 +34,7 @@ neroland {
     rename("1.20.5", """(context\.getItemInHand\(\)|\b(?!components\b)\w+)\.get\((ModDataComponents\.[A-Z_]+)\.get\(\)\)""", "\$2.read(\$1)")
     rename("1.20.5", """\b(\w+)\.set\((ModDataComponents\.[A-Z_]+)\.get\(\),\s*""", "\$2.write(\$1, ")
     rename("1.20.5", """\b(\w+)\.remove\((ModDataComponents\.[A-Z_]+)\.get\(\)\)""", "\$2.clear(\$1)")
-    rename("1.20.5", """\bprotected (BlockState rotate|BlockState mirror|RenderShape getRenderShape|void onRemove|VoxelShape getShape|boolean hasAnalogOutputSignal|int getAnalogOutputSignal)\(""", "public \$1(")
+    rename("1.20.5", """\bprotected (BlockState rotate|BlockState mirror|RenderShape getRenderShape|void onRemove|void onPlace|VoxelShape getShape|boolean hasAnalogOutputSignal|int getAnalogOutputSignal)\(""", "public \$1(")
     rename("1.20.5", """net\.minecraft\.network\.protocol\.common\.custom\.CustomPacketPayload(?= payload)""", "za.co.neroland.nerolandcore.network.legacy.LegacyPayload")
     rename("1.20.2", """\bAdvancementHolder\b""", "Advancement")
     rename("1.20.2", """\bholder\.id\(\)""", "holder.getId()")

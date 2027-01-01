@@ -1,0 +1,13 @@
+{
+  "icon": "minecraft:gunpowder",
+  "stat_type": "minecraft:killed",
+  "stats": [
+    "minecraft:creeper"
+  ],
+  "steps": [
+    5,
+    20,
+    60
+  ],
+  "daily": 12
+}

@@ -1,0 +1,16 @@
+{
+  "icon": "minecraft:leather_boots",
+  "stat_type": "minecraft:custom",
+  "stats": [
+    "minecraft:walk_one_cm",
+    "minecraft:sprint_one_cm",
+    "minecraft:crouch_one_cm"
+  ],
+  "per": 100,
+  "steps": [
+    3000,
+    15000,
+    50000
+  ],
+  "daily": 10000
+}

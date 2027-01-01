@@ -3,7 +3,7 @@
 Every sheet is 16x16 and laid out as the elevation or plan of the part it covers, so a model face at
 block position (x, y) samples texel (x, 16 - y): the art and the UVs line up by construction.
 """
-from palette import (G_DARK, GRAPHITE, GRAPHITE_4, TRIM, STEEL, STEEL_DK, G_LIGHT, GLASS, PLASMA, VELVET,
+from palette import (PANEL, TROPHY_ACCENT, TROPHY_ACCENT_BRIGHT, TROPHY_ACCENT_DIM, G_DARK, GRAPHITE, GRAPHITE_4, TRIM, STEEL, STEEL_DK, G_LIGHT, GLASS, PLASMA, VELVET,
                      VELVET_LT, RAMPS, PRISM_MID, prism_frames, rgba)
 from px import Canvas
 
@@ -410,6 +410,80 @@ def trim_prism_strip():
     return strip
 
 
+# ---------------------------------------------------------------- Trophy Seasons (32x32, the whole face)
+CUP = ["..XXXXXXXXXX..",
+       "XXXXXXXXXXXXXX",
+       "X.XXXXXXXXXX.X",
+       "X.XXXXXXXXXX.X",
+       "XX.XXXXXXXX.XX",
+       ".XXXXXXXXXXXX.",
+       "...XXXXXXXX...",
+       "....XXXXXX....",
+       "......XX......",
+       "......XX......",
+       ".....XXXX.....",
+       "...XXXXXXXX...",
+       "...XXXXXXXX..."]
+
+
+def _bar_rows(c, x, y, w):
+    """A frame bar, two texels deep: a lit outer edge and a dark inner one."""
+    c.r(x, y, w, 1, TRIM)
+    c.r(x, y + 1, w, 1, GRAPHITE_4)
+
+
+def season_board():
+    c = Canvas(32, 32, GLASS)
+    c.r(2, 2, 28, 1, G_DARK)                              # the shadow the frame throws on the glass
+    c.r(2, 2, 1, 28, G_DARK)
+    c.art(9, 11, CUP, {"X": PANEL})                       # a watermark the text can sit on
+    c.r(0, 0, 32, 2, GRAPHITE_4)                          # frame
+    c.r(0, 30, 32, 2, GRAPHITE)
+    c.r(0, 0, 2, 32, GRAPHITE_4)
+    c.r(30, 0, 2, 32, GRAPHITE)
+    c.r(0, 0, 32, 1, TRIM)
+    c.r(0, 0, 1, 32, TRIM)
+    c.r(0, 31, 32, 1, G_DARK)
+    c.r(31, 0, 1, 32, G_DARK)
+    return c
+
+
+def season_fittings():
+    """Corner fitting (0,0 5x5), crest (8,0 14x4), record wall bars, corner fitting and ledge."""
+    c = Canvas(32, 32, GRAPHITE)
+    corner = ["SSSSS", "SAAAD", "SAD..", "SAD..", "SDD.."]
+    c.art(0, 0, corner, {"S": STEEL, "A": TROPHY_ACCENT, "D": STEEL_DK, ".": GRAPHITE})
+    c.r(8, 0, 14, 4, STEEL_DK)                            # crest: a steel bar with the violet gem
+    c.r(8, 0, 14, 1, STEEL)
+    c.r(9, 1, 2, 2, TROPHY_ACCENT_DIM)
+    c.r(19, 1, 2, 2, TROPHY_ACCENT_DIM)
+    c.r(12, 0, 6, 4, TROPHY_ACCENT_DIM)
+    c.r(13, 0, 4, 4, TROPHY_ACCENT)
+    c.r(13, 0, 2, 2, TROPHY_ACCENT_BRIGHT)
+    c.r(0, 8, 32, 1, TRIM)                                # top bar
+    c.r(0, 9, 32, 1, GRAPHITE_4)
+    c.r(0, 12, 32, 1, GRAPHITE)                           # bottom bar
+    c.r(0, 13, 32, 1, G_DARK)
+    c.r(0, 16, 16, 1, TROPHY_ACCENT_DIM)                  # ledge
+    c.r(4, 16, 8, 1, TROPHY_ACCENT)
+    c.r(0, 17, 16, 1, STEEL_DK)
+    c.r(0, 20, 2, 12, TRIM)                               # left bar, right bar (stretched along the side)
+    c.r(1, 20, 1, 12, GRAPHITE_4)
+    c.r(4, 20, 1, 12, GRAPHITE)
+    c.r(5, 20, 1, 12, G_DARK)
+    return c
+
+
+def record_wall():
+    """Edge texels are one flat colour, so any two walls join without a seam."""
+    c = Canvas(32, 32, GLASS)
+    for (x, y, w, h) in ((12, 3, 8, 1), (10, 4, 12, 1), (9, 5, 14, 9), (10, 14, 12, 1), (12, 15, 8, 1)):
+        c.r(x, y, w, h, PANEL)                            # the niche behind the icon
+    for (x, y) in ((12, 3), (19, 3), (9, 6), (22, 6), (9, 12), (22, 12), (12, 15), (19, 15)):
+        c.p(x, y, VELVET_LT)
+    return c
+
+
 def build():
     out = {
         "display_pedestal_top": pedestal_top(),
@@ -433,6 +507,9 @@ def build():
         "trophy_spotlight_lens_glow": spotlight_lens_glow(),
         "trophy_spotlight_cone": spotlight_cone(),
         "trophy_ghost": ghost(),
+        "season_board": season_board(),
+        "season_fittings": season_fittings(),
+        "record_wall": record_wall(),
     }
     for style, fn in (("plate", trim_plate), ("orbital", trim_orbital), ("laurel", trim_laurel),
                       ("wild", trim_wild), ("neon", trim_neon)):

@@ -1,0 +1,41 @@
+{
+  "icon": "minecraft:bricks",
+  "stat_type": "minecraft:used",
+  "stats": [
+    "minecraft:stone_bricks",
+    "minecraft:bricks",
+    "minecraft:deepslate_bricks",
+    "minecraft:deepslate_tiles",
+    "minecraft:polished_blackstone_bricks",
+    "minecraft:nether_bricks",
+    "minecraft:quartz_block",
+    "minecraft:mud_bricks",
+    "minecraft:polished_andesite",
+    "minecraft:polished_diorite",
+    "minecraft:polished_granite",
+    "minecraft:smooth_stone",
+    "minecraft:sandstone",
+    "minecraft:cut_sandstone",
+    "minecraft:white_concrete",
+    "minecraft:gray_concrete",
+    "minecraft:black_concrete",
+    "minecraft:glass",
+    "minecraft:oak_planks",
+    "minecraft:spruce_planks",
+    "minecraft:birch_planks",
+    "minecraft:jungle_planks",
+    "minecraft:acacia_planks",
+    "minecraft:dark_oak_planks",
+    "minecraft:mangrove_planks",
+    "minecraft:cherry_planks",
+    "minecraft:bamboo_planks",
+    "minecraft:crimson_planks",
+    "minecraft:warped_planks"
+  ],
+  "steps": [
+    100,
+    600,
+    2000
+  ],
+  "daily": 400
+}

@@ -1,0 +1,16 @@
+{
+  "icon": "minecraft:golden_hoe",
+  "requires_mods": [
+    "neroagriculture"
+  ],
+  "stat_type": "minecraft:custom",
+  "stats": [
+    "neroagriculture:crops_harvested"
+  ],
+  "steps": [
+    50,
+    250,
+    800
+  ],
+  "daily": 160
+}

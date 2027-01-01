@@ -19,6 +19,8 @@ becomes a record of what you have done across the whole family.
 - **Things to show off:** the trophy block, Display Pedestal, Trophy Cabinet, Wall Cabinet, Trophy Plaque and Trophy
   Spotlight, with collection binding, cabinet trims and colour finishes (NeroDecor's Chroma tools work too).
 - **The Trophy Book:** your record by mod and tier, collections, claim and re-claim, and your privacy switches.
+- **Trophy Seasons:** 28 days of challenges with medals, crews with a cup, a Season Board and a Record Wall for the
+  server's best.
 - **NeroLink:** a `nerotrophies` link module scoped to the asking player, for the companion app's Trophies screen.
 - **For packs and mods:** add trophies with JSON, or award one from any mod through Neroland Core's `TrophyApi`.
 
@@ -30,7 +32,7 @@ Full documentation is in the [wiki](https://github.com/Neroland/nerotrophies/wik
   1.21.11)
 - Fabric (with Fabric API), NeoForge or Forge
 - Minecraft 1.20 through 1.20.6 on Fabric, 1.20 through 1.20.4 and 1.20.6 on Forge, and 1.20.2 through 1.20.6 on NeoForge, then 1.21.1, 1.21.3, 1.21.4, 1.21.5, 1.21.8, 1.21.10, 1.21.11, 26.1, 26.1.1, 26.1.2, 26.2, 26.3, 26.4 and 26.4.1 on all three loaders. Minecraft 1.20.5 on NeoForge requires loader 20.5.21-beta. NeoForge 1.20.1 uses the Forge 1.20.1 jar.
-- [Neroland Core](https://github.com/Neroland/neroland-core) 1.39.2 or newer (below 2.0)
+- [Neroland Core](https://github.com/Neroland/neroland-core) 1.42.0 or newer (below 2.0)
 
 NeroTrophies depends on Neroland Core and nothing else. Trophies never gate gameplay: they are a record and a
 cosmetic.
@@ -38,7 +40,7 @@ cosmetic.
 ## Privacy
 
 NeroTrophies keeps one record per player who has earned a trophy: trophy ids, award times, claim tokens, completed
-collections, the last-known gamertag and two switches (`announce`, `showname`). Trophy items and blocks never hold a
+collections, the last-known gamertag and two switches (`announce`, `showname`), plus season progress, crew and medals once they join a season. Trophy items and blocks never hold a
 name or a UUID. `/nerotrophies showname off` hides your name on all your trophies at once, `/nerotrophies export`
 shows your data, and Neroland Core's `/neroland data eraseme` erases it, after which every trophy you earned shows no
 name. See [PRIVACY.md](PRIVACY.md).

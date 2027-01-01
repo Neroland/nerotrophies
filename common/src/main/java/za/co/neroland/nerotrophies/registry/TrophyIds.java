@@ -1,5 +1,7 @@
 package za.co.neroland.nerotrophies.registry;
 
+import java.util.List;
+
 import net.minecraft.resources.Identifier;
 
 import za.co.neroland.nerotrophies.NeroTrophiesCommon;
@@ -10,14 +12,22 @@ import za.co.neroland.nerotrophies.NeroTrophiesCommon;
  */
 public final class TrophyIds {
 
-    // Blocks (block id budget: six, owner-confirmed 2026-11-17) and their items.
+    // Blocks and their items.
     public static final String TROPHY = "trophy";
     public static final String DISPLAY_PEDESTAL = "display_pedestal";
     public static final String TROPHY_CABINET = "trophy_cabinet";
     public static final String WALL_CABINET = "wall_cabinet";
     public static final String TROPHY_PLAQUE = "trophy_plaque";
     public static final String TROPHY_SPOTLIGHT = "trophy_spotlight";
+    public static final String SEASON_BOARD = "season_board";
+    public static final String RECORD_WALL = "record_wall";
+    /** The block entity type both share. */
+    public static final String SEASON_PANEL = "season_panel";
     // Items without a block.
+    public static final String BRONZE_MEDAL = "bronze_medal";
+    public static final String SILVER_MEDAL = "silver_medal";
+    public static final String GOLD_MEDAL = "gold_medal";
+    public static final String CREW_CUP = "crew_cup";
     public static final String TROPHY_BOOK = "trophy_book";
 
     // Data components.
@@ -35,6 +45,10 @@ public final class TrophyIds {
     public static final String PAYLOAD_RECORD = "record";
     public static final String PAYLOAD_RECORD_DELTA = "record_delta";
     public static final String PAYLOAD_AWARD_TOAST = "award_toast";
+    public static final String PAYLOAD_SEASON = "season";
+    public static final String PAYLOAD_SEASON_BOARD = "season_board";
+    public static final String PAYLOAD_SEASON_NOTICE = "season_notice";
+    public static final String PAYLOAD_SEASON_ACTION = "season_action";
     public static final String PAYLOAD_CLAIM = "claim";
     public static final String PAYLOAD_SET_TOGGLE = "set_toggle";
     public static final String PAYLOAD_BOOK_REFRESH = "book_refresh";
@@ -44,6 +58,9 @@ public final class TrophyIds {
     public static final String TRIM_PREFIX = "trim/";
     /** The trim every cabinet has without earning anything. */
     public static final String STANDARD_TRIM = "standard";
+
+    /** The trims a silver or gold season medal brings, in the order the seasons give them. */
+    public static final List<String> SEASON_TRIMS = List.of("season_aurora", "season_ember", "season_tide", "season_royal");
 
     private TrophyIds() {
     }

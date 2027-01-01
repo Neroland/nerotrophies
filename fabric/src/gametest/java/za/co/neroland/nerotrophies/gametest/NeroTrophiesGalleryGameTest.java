@@ -120,7 +120,10 @@ public class NeroTrophiesGalleryGameTest {
                 check(h, display.tokens().length == 0, "a display copy is never offered to name sync");
                 check(h, TokenResolver.resolve(state, stamps.get(0).trophy(), stamps.get(0).token()).status()
                         == TrophyStatus.GALLERY, "a display copy resolves as a gallery copy");
-                checked++;
+                // The season medals and Crew Cups stand there too, but are no catalogue trophies.
+                if (TrophyApi.definition(server, stamps.get(0).trophy()).isPresent()) {
+                    checked++;
+                }
             }
         }
         check(h, checked == catalogue.trophyCount(), "every loaded trophy is on a pedestal");

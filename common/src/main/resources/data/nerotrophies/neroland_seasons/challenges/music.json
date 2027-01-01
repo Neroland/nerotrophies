@@ -1,0 +1,15 @@
+{
+  "icon": "minecraft:jukebox",
+  "stat_type": "minecraft:custom",
+  "stats": [
+    "minecraft:play_noteblock",
+    "minecraft:tune_noteblock",
+    "minecraft:play_record"
+  ],
+  "steps": [
+    20,
+    80,
+    200
+  ],
+  "daily": 40
+}

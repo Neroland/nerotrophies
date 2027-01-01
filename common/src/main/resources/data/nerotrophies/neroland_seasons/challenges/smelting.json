@@ -1,0 +1,22 @@
+{
+  "icon": "minecraft:blast_furnace",
+  "stat_type": "minecraft:crafted",
+  "stats": [
+    "minecraft:stone",
+    "minecraft:smooth_stone",
+    "minecraft:glass",
+    "minecraft:brick",
+    "minecraft:nether_brick",
+    "minecraft:terracotta",
+    "minecraft:smooth_quartz",
+    "minecraft:smooth_sandstone",
+    "minecraft:smooth_basalt",
+    "minecraft:charcoal"
+  ],
+  "steps": [
+    32,
+    160,
+    480
+  ],
+  "daily": 96
+}

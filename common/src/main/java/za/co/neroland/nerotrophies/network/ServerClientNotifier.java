@@ -9,6 +9,7 @@ import za.co.neroland.nerolandcore.trophy.TrophyDefinition;
 import za.co.neroland.nerolandcore.trophy.TrophyDefinitions;
 import za.co.neroland.nerolandcore.trophy.TrophyTier;
 
+import za.co.neroland.nerotrophies.season.SeasonAwards;
 import za.co.neroland.nerotrophies.config.NeroTrophiesConfig;
 import za.co.neroland.nerotrophies.data.TrophyRecord;
 import za.co.neroland.nerotrophies.data.TrophyState;
@@ -50,7 +51,7 @@ public final class ServerClientNotifier implements ClientNotifier {
             return;
         }
         TrophyDefinitions.Snapshot defs = TrophyApi.definitions(server);
-        TrophyDefinition definition = defs.trophies().get(trophy);
+        TrophyDefinition definition = SeasonAwards.find(defs, trophy).orElse(null);
         if (definition == null) {
             return;
         }

@@ -17,13 +17,16 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.UUIDUtil;
 import net.minecraft.resources.Identifier;
 
+import za.co.neroland.nerotrophies.season.SeasonProgress;
+
 /**
  * One player's trophy record: the only player data NeroTrophies keeps. Lives inside
  * {@link TrophyState}; mutate it only through the state so the token index stays right.
  *
  * <p>Holds the earned trophies (and earned trims, {@code nerotrophies:trim/<trim>}, token 0), their award times and
- * claim tokens, the completed collections, the ids whose coin reward was paid, the last-known gamertag and
- * the two toggles. Nothing else: no positions, no progress, no other player.
+ * claim tokens, the completed collections, the ids whose coin reward was paid, the last-known gamertag, the
+ * three toggles and, while the player takes part in a Trophy Season, their counts in it ({@link SeasonProgress}, deleted
+ * when the season ends). Nothing else: no positions, no other player.
  */
 public final class TrophyRecord {
 
@@ -95,6 +98,8 @@ public final class TrophyRecord {
     private long nameAt;
     private boolean announce = true;
     private boolean showName = true;
+    private boolean hall;
+    private SeasonProgress season;
     final Map<Identifier, Earned> earned = new LinkedHashMap<>();
     final Set<Identifier> collections = new LinkedHashSet<>();
     final Set<Identifier> paid = new LinkedHashSet<>();
@@ -122,6 +127,21 @@ public final class TrophyRecord {
 
     public boolean showName() {
         return showName;
+    }
+
+    /** Whether the player wants their name on standings and in the hall of records. Off unless they turn it on. */
+    public boolean hall() {
+        return hall;
+    }
+
+    /** What the player has done in the season they joined. */
+    public Optional<SeasonProgress> season() {
+        return Optional.ofNullable(season);
+    }
+
+    /** Whether there is anything to show the player's name on; without it no name is kept. */
+    boolean needsName() {
+        return !earned.isEmpty() || hall || season != null;
     }
 
     public Optional<Earned> earned(Identifier trophy) {
@@ -152,7 +172,7 @@ public final class TrophyRecord {
 
     /** Whether the record holds anything beyond default toggles (an empty record can be dropped). */
     boolean isEmpty() {
-        return earned.isEmpty() && collections.isEmpty() && paid.isEmpty() && announce && showName;
+        return earned.isEmpty() && collections.isEmpty() && paid.isEmpty() && announce && showName && !hall && season == null;
     }
 
     void setName(String sanitised, long when) {
@@ -166,6 +186,14 @@ public final class TrophyRecord {
 
     void setShowName(boolean value) {
         this.showName = value;
+    }
+
+    void setHall(boolean value) {
+        this.hall = value;
+    }
+
+    void setSeason(SeasonProgress value) {
+        this.season = value;
     }
 
     /**
@@ -191,7 +219,8 @@ public final class TrophyRecord {
     }
 
     private record Dto(UUID id, Optional<String> name, long nameAt, boolean announce, boolean showName,
-            List<Earned> earned, List<Identifier> collections, List<Identifier> paid) {
+            List<Earned> earned, List<Identifier> collections, List<Identifier> paid,
+            boolean hall, Optional<SeasonProgress> season) {
     }
 
     static final Codec<TrophyRecord> CODEC = RecordCodecBuilder.<Dto>create(i -> i.group(
@@ -202,7 +231,9 @@ public final class TrophyRecord {
             Codec.BOOL.optionalFieldOf("show_name", true).forGetter(Dto::showName),
             Earned.CODEC.listOf().optionalFieldOf("earned", List.of()).forGetter(Dto::earned),
             Identifier.CODEC.listOf().optionalFieldOf("collections", List.of()).forGetter(Dto::collections),
-            Identifier.CODEC.listOf().optionalFieldOf("paid", List.of()).forGetter(Dto::paid)).apply(i, Dto::new))
+            Identifier.CODEC.listOf().optionalFieldOf("paid", List.of()).forGetter(Dto::paid),
+            Codec.BOOL.optionalFieldOf("hall", false).forGetter(Dto::hall),
+            SeasonProgress.CODEC.optionalFieldOf("season").forGetter(Dto::season)).apply(i, Dto::new))
             .xmap(TrophyRecord::fromDto, TrophyRecord::toDto);
 
     private static TrophyRecord fromDto(Dto d) {
@@ -210,6 +241,8 @@ public final class TrophyRecord {
         d.name().map(TrophyRecord::sanitiseName).ifPresent(n -> r.setName(n, d.nameAt()));
         r.announce = d.announce();
         r.showName = d.showName();
+        r.hall = d.hall();
+        r.season = d.season().orElse(null);
         for (Earned e : d.earned()) {
             if (r.earned.size() >= TrophyState.MAX_EARNED) {
                 break;
@@ -223,6 +256,6 @@ public final class TrophyRecord {
 
     private Dto toDto() {
         return new Dto(id, Optional.ofNullable(name), nameAt, announce, showName, new ArrayList<>(earned.values()),
-                new ArrayList<>(collections), new ArrayList<>(paid));
+                new ArrayList<>(collections), new ArrayList<>(paid), hall, season());
     }
 }

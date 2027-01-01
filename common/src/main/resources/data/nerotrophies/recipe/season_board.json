@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "NIN",
+    "ICI",
+    "NGN"
+  ],
+  "key": {
+    "N": "minecraft:iron_nugget",
+    "I": "minecraft:iron_ingot",
+    "C": "minecraft:clock",
+    "G": "minecraft:glowstone"
+  },
+  "result": {
+    "id": "nerotrophies:season_board",
+    "count": 1
+  }
+}

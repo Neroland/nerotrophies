@@ -28,6 +28,8 @@ import io.sentry.protocol.SentryException;
 import io.sentry.protocol.SentryStackFrame;
 import io.sentry.protocol.SentryStackTrace;
 
+import za.co.neroland.nerolandcore.telemetry.RegistrationKnockOn;
+
 import za.co.neroland.nerotrophies.NeroTrophiesCommon;
 import za.co.neroland.nerotrophies.config.NeroTrophiesConfig;
 import za.co.neroland.nerotrophies.platform.Services;
@@ -63,16 +65,14 @@ public final class NeroTrophiesTelemetry {
      * it is what keeps a fork or an unconfigured build silent instead of reporting into somebody else's
      * project.
      */
-    private static final String PLACEHOLDER_DSN = "https://f411108d7adfffc4f8c04a2f61b25113@o4511183823241216.ingest.de.sentry.io/4512447893405776";
+    private static final String PLACEHOLDER_DSN = "https://00000000000000000000000000000000@o0.ingest.de.sentry.io/0";
 
     /**
-     * Sentry DSN for the NeroTrophies project (EU ingest) - a public client key (write-only ingest), safe to
-     * ship in the jar. <b>PLACEHOLDER:</b> NeroTrophies has no Sentry project yet, so this is the placeholder and
-     * {@link #init()} sends nothing. When the project exists, replace this literal with its DSN (the same
-     * way every Nero mod injects it: a compile-time constant in this class) and register the release in
-     * {@code publish.yml}'s Sentry step.
+     * Sentry DSN of this build: the NeroTrophies project (EU ingest). A DSN is a public client key (write-only
+     * ingest), safe to ship in the jar.
      */
-    private static final String DSN = PLACEHOLDER_DSN;
+    private static final String DSN =
+            "https://f411108d7adfffc4f8c04a2f61b25113@o4511183823241216.ingest.de.sentry.io/4512447893405776";
 
     /** Stack traces must contain this package for an event to be sent. */
     private static final String PACKAGE_MARKER = "za.co.neroland.nerotrophies";
@@ -114,10 +114,8 @@ public final class NeroTrophiesTelemetry {
 
     /**
      * Called once per loader at bootstrap. Starts reporting iff a real DSN is configured AND the
-     * player has not opted out ({@code telemetryEnabled=true}, the default). Dev (IDE) runs ALSO
-     * report — so the developer can test error reporting end to end — but they are tagged
-     * {@code environment=development} / {@code build=development} so they are trivially filtered
-     * out of production metrics.
+     * player has not opted out ({@code telemetryEnabled=true}, the default). Runs from the IDE and game
+     * tests never report: their crashes are not those of a player.
      */
     public static void init() {
         if (dsnIsPlaceholder()) {
@@ -126,10 +124,14 @@ public final class NeroTrophiesTelemetry {
             NeroTrophiesCommon.LOGGER.debug("[NeroTrophies] Telemetry off - no Sentry DSN configured in this build.");
             return;
         }
-        if (!NeroTrophiesConfig.isTelemetryEnabled()) {
-            return;
+        if (reports(NeroTrophiesConfig.isTelemetryEnabled(), Services.PLATFORM.isDevelopmentEnvironment())) {
+            start();
         }
-        start();
+    }
+
+    /** Whether this game sends reports at all. */
+    static boolean reports(boolean wanted, boolean development) {
+        return wanted && !development;
     }
 
     /**
@@ -154,16 +156,15 @@ public final class NeroTrophiesTelemetry {
             return;
         }
         String modVersion = Services.PLATFORM.getModVersion();
-        boolean dev = Services.PLATFORM.isDevelopmentEnvironment();
-        // Dev/IDE runs report under a dedicated environment so they never mix with real releases.
-        SentryOptions options = baseOptions(modVersion, dev ? "development" : environmentOf(modVersion));
-        options.setBeforeSend((event, hint) -> ForeignMixinFailure.matches(event) ? null : filterAndScrub(event));
+        SentryOptions options = baseOptions(modVersion, environmentOf(modVersion));
+        options.setBeforeSend((event, hint) -> ForeignMixinFailure.matches(event)
+                || RegistrationKnockOn.matches(event.getThrowable()) ? null : filterAndScrub(event));
         IScopes own = isolatedScopes(options, "nerotrophies");
         scopes = own;
         own.configureScope(scope -> {
             scope.setTag("loader", Services.PLATFORM.getPlatformName().toLowerCase(Locale.ROOT));
             scope.setTag("mc_side", Services.PLATFORM.isClient() ? "client" : "dedicated_server");
-            scope.setTag("build", dev ? "development" : "production");
+            scope.setTag("build", "production");
             scope.setTag("mc_version", minecraftVersion());
             // Loaded-mod list (public manifest ids + versions only) for mod-conflict triage.
             try {

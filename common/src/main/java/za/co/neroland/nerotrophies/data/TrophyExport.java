@@ -14,6 +14,8 @@ import net.minecraft.resources.Identifier;
 import za.co.neroland.nerolandcore.trophy.TrophyDefinition;
 import za.co.neroland.nerolandcore.trophy.TrophyDefinitions;
 
+import za.co.neroland.nerotrophies.season.HallRecord;
+import za.co.neroland.nerotrophies.season.SeasonAwards;
 import za.co.neroland.nerotrophies.NeroTrophiesCommon;
 import za.co.neroland.nerotrophies.component.TrophyStamp;
 
@@ -54,11 +56,12 @@ public final class TrophyExport {
         }
         out.addProperty("announce", record.announce());
         out.addProperty("show_name", record.showName());
+        out.addProperty("hall_of_records", record.hall());
         JsonArray earned = new JsonArray();
         for (TrophyRecord.Earned e : record.earnedEntries()) {
             JsonObject row = new JsonObject();
             row.addProperty("id", e.trophy().toString());
-            TrophyDefinition def = defs.trophies().get(e.trophy());
+            TrophyDefinition def = SeasonAwards.find(defs, e.trophy()).orElse(null);
             if (def != null) {
                 row.addProperty("title", def.title());
                 row.addProperty("tier", def.tier().getSerializedName());
@@ -77,6 +80,19 @@ public final class TrophyExport {
         out.add("collections", ids(record.completedCollections()));
         // Every paid id, including trophies revoked since (the record keeps them so a reward never pays twice).
         out.add("coins_paid_for", ids(record.paidTrophies()));
+        record.season().ifPresent(p -> out.add("trophy_season", p.export(state.seasons())));
+        JsonArray held = new JsonArray();
+        for (HallRecord r : state.seasons().hall()) {
+            if (r.holder().filter(player::equals).isPresent()) {
+                JsonObject row = new JsonObject();
+                row.addProperty("record", r.key().toString());
+                row.addProperty("kind", r.kind().name().toLowerCase(Locale.ROOT));
+                row.addProperty("value", r.value());
+                row.addProperty("season", r.season());
+                held.add(row);
+            }
+        }
+        out.add("records_held", held);
         return out;
     }
 

@@ -27,6 +27,8 @@ import org.jetbrains.annotations.Nullable;
 
 import za.co.neroland.nerolandcore.trophy.TrophyTier;
 
+import za.co.neroland.nerotrophies.season.SeasonAwards;
+import za.co.neroland.nerotrophies.client.render.TrophyLook;
 import za.co.neroland.nerotrophies.block.DisplaySounds;
 import za.co.neroland.nerotrophies.block.Trims;
 import za.co.neroland.nerotrophies.client.GaugeTooltips;
@@ -378,7 +380,7 @@ public class TrophyBookScreen extends Screen {
                     g.fill(x + 4, y + 4, x + 20, y + 20, 0x99141C26);
                 }
             }
-            String title = e.title() == null ? e.id().toString() : Component.translatable(e.title()).getString();
+            String title = e.title() == null ? e.id().toString() : TrophyLook.title(e.id()).getString();
             Gui.text(g, this.font, Gui.fit(this.font, title, w - 44), x + 26, y + 4,
                     e.earned() ? TrophyColours.TEXT : TrophyColours.TEXT_2);
             if (tier != null) {
@@ -443,11 +445,12 @@ public class TrophyBookScreen extends Screen {
             this.pips(g, tier, x + w - 16, y + 6, TrophyColours.ink(tier));
         }
         Gui.item(g, TrophyDraw.iconStack(e.icon()), x + 8, y + 9);
-        String title = e.title() == null ? e.id().toString() : Component.translatable(e.title()).getString();
+        String title = e.title() == null ? e.id().toString() : TrophyLook.title(e.id()).getString();
         Gui.text(g, this.font, Gui.fit(this.font, title, w - 60), x + 34, y + 5, TrophyColours.ink(tier));
         if (e.description() != null) {
             List<net.minecraft.util.FormattedCharSequence> lines = this.font.split(
-                    Component.translatable(e.description()), Math.max(40, w - 142));
+                    SeasonAwards.description(e.id()).orElseGet(() -> Component.translatable(e.description())),
+                    Math.max(40, w - 142));
             for (int i = 0; i < Math.min(2, lines.size()); i++) {
                 g.text(this.font, lines.get(i), x + 34, y + 16 + 10 * i, TrophyColours.TEXT_2, false);
             }

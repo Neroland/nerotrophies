@@ -36,7 +36,11 @@ public final class TrophyPayloads {
         TrophyNetwork.clientbound(RecordPayload.TYPE, RecordPayload.CODEC, p -> ClientTrophyNet.handle(p));
         TrophyNetwork.clientbound(RecordDeltaPayload.TYPE, RecordDeltaPayload.CODEC, p -> ClientTrophyNet.handle(p));
         TrophyNetwork.clientbound(AwardToastPayload.TYPE, AwardToastPayload.CODEC, p -> ClientTrophyNet.handle(p));
+        TrophyNetwork.clientbound(SeasonPayload.TYPE, SeasonPayload.CODEC, p -> ClientTrophyNet.handle(p));
+        TrophyNetwork.clientbound(SeasonBoardPayload.TYPE, SeasonBoardPayload.CODEC, p -> ClientTrophyNet.handle(p));
+        TrophyNetwork.clientbound(SeasonNoticePayload.TYPE, SeasonNoticePayload.CODEC, p -> ClientTrophyNet.handle(p));
 
+        TrophyNetwork.serverbound(SeasonActionPayload.TYPE, SeasonActionPayload.CODEC, ServerPayloadHandlers::season);
         TrophyNetwork.serverbound(ClaimPayload.TYPE, ClaimPayload.CODEC, ServerPayloadHandlers::claim);
         TrophyNetwork.serverbound(SetTogglePayload.TYPE, SetTogglePayload.CODEC, ServerPayloadHandlers::setToggle);
         TrophyNetwork.serverbound(BookRefreshPayload.TYPE, BookRefreshPayload.CODEC, ServerPayloadHandlers::bookRefresh);

@@ -77,6 +77,7 @@ public final class EngineServer {
         presence(s);
         guard("triggers", () -> EngineHooks.triggers().tick(s));
         retroTick(s);
+        guard("seasons", () -> za.co.neroland.nerotrophies.season.SeasonEngine.tick(s, ticks));
         guard("names", () -> EngineHooks.names().tick(s));
     }
 
@@ -108,6 +109,7 @@ public final class EngineServer {
         ticks = 0;
         server = new WeakReference<>(null);
         TrophyDefinitions.clear();
+        za.co.neroland.nerotrophies.season.SeasonEngine.stopped();
     }
 
     private static List<TrophyDefinition> triggered(TrophyDefinitions.Snapshot defs) {
@@ -136,6 +138,7 @@ public final class EngineServer {
                 guard("join", () -> TrophyEngine.INSTANCE.playerJoined(s, p));
                 RETRO.enqueue(id, ticks + LOGIN_DELAY_TICKS);
                 guard("namesJoin", () -> EngineHooks.names().playerJoined(p));
+                guard("seasonJoin", () -> za.co.neroland.nerotrophies.season.SeasonEngine.playerJoined(p));
             }
         }
         if (now.size() != ONLINE.size()) {
@@ -151,6 +154,7 @@ public final class EngineServer {
         ONLINE.remove(gone);
         RETRO.cancel(gone);
         guard("triggersLeave", () -> EngineHooks.triggers().playerLeft(s, gone));
+        guard("seasonLeave", () -> za.co.neroland.nerotrophies.season.SeasonEngine.playerLeft(gone));
         guard("namesLeave", () -> EngineHooks.names().playerLeft(s, gone));
     }
 

@@ -1,0 +1,25 @@
+{
+  "icon": "minecraft:torch",
+  "stat_type": "minecraft:used",
+  "stats": [
+    "minecraft:torch",
+    "minecraft:soul_torch",
+    "minecraft:lantern",
+    "minecraft:soul_lantern",
+    "minecraft:redstone_lamp",
+    "minecraft:sea_lantern",
+    "minecraft:glowstone",
+    "minecraft:shroomlight",
+    "minecraft:jack_o_lantern",
+    "minecraft:campfire",
+    "minecraft:soul_campfire",
+    "minecraft:candle",
+    "minecraft:end_rod"
+  ],
+  "steps": [
+    32,
+    150,
+    450
+  ],
+  "daily": 90
+}

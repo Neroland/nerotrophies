@@ -29,6 +29,9 @@ Checks, all offline:
   (huge counts, idle-time stats), PLAYER-scope gates and milestones only, no NeroQuests reward
   hook gates outside the allow-list, and advancement ids that exist on every MC line (an id
   that only exists in a ``resources-<mc>`` overlay is reported as a warning).
+* Trophy Seasons: every file under ``data/<ns>/neroland_seasons/challenges/`` and ``.../times/`` decodes the
+  way ``ChallengeDefinition`` and ``TimeRecordDefinition`` decode it; its name is in the lang file; the icon and
+  every counted statistic exist; the daily limit keeps the gold step from being reached in one sitting.
 
 Sibling checks are conditional: on CI, where only this repository is checked out, they are
 skipped and the run still passes. Exits 1 if any error is found.
@@ -64,6 +67,8 @@ PATH = re.compile(r"[a-z0-9_./-]+")
 TIERS = ("bronze", "silver", "gold", "nero")
 TROPHY_DIR = "neroland_trophies"
 COLLECTION_DIR = "neroland_trophy_collections"
+CHALLENGE_DIR = "neroland_seasons/challenges"
+TIME_DIR = "neroland_seasons/times"
 
 DEFINITION_KEYS = {"schema", "icon", "tier", "trigger", "hidden", "title", "description", "requires_mod",
                    "category", "reward", "order"}
@@ -88,7 +93,19 @@ NERO_EVENT_FIELDS = {
 MAX_MEMBERS_CATALOGUE = 24
 #: Shipped trims (the cabinet trim table); read from block/Trims.java when present.
 DEFAULT_TRIMS = ("standard", "orbital_plasma", "orbital_amber", "laurel_gold", "laurel_crimson",
-                 "laurel_copper", "wild_green", "wild_sand", "wild_teal", "neon_pink", "neon_rose", "prism")
+                 "laurel_copper", "wild_green", "wild_sand", "wild_teal", "neon_pink", "neon_rose", "prism",
+                 "season_aurora", "season_ember", "season_tide", "season_royal")
+#: A season draws 12 challenges: the shipped pool has to be big enough for two seasons without a repeat.
+MIN_CHALLENGES = 28
+#: The fewest days of play the gold step of a shipped challenge has to take.
+MIN_GOLD_DAYS = 3
+CHALLENGE_KEYS = {"title", "icon", "requires_mods", "deed", "stat_type", "stats", "per", "steps", "daily"}
+TIME_KEYS = {"title", "icon", "requires_mods", "deed"}
+MAX_CHALLENGE_STATS = 64
+#: Statistic type -> what its ids are: 0 items, 2 blocks, 3 entity types, 4 custom statistics.
+STAT_KINDS = {"minecraft:custom": 4, "minecraft:mined": 2, "minecraft:killed": 3, "minecraft:killed_by": 3,
+              "minecraft:crafted": 0, "minecraft:used": 0, "minecraft:broken": 0, "minecraft:picked_up": 0,
+              "minecraft:dropped": 0}
 #: NeroQuests reward-hook gates a trophy may name (they are opened per player by a quest reward).
 HOOK_GATE_ALLOW = {"nerocompanion:hook/skin/aurora", "neroarcade:hook/blank_cartridges"}
 #: Trigger types that are polled counts, never a hardest milestone: no nero trophy on them.
@@ -111,6 +128,7 @@ class Report:
         self.errors: list[str] = []
         self.warnings: list[str] = []
         self.notes: list[str] = []
+        self.seasons = (0, 0)
 
     def error(self, where: str, msg: str) -> None:
         self.errors.append(f"{where}: {msg}")
@@ -398,7 +416,7 @@ def version_key(version: str):
 
 
 class Vanilla:
-    """Item and advancement ids per Minecraft jar found offline."""
+    """Item, advancement, block, entity type and custom statistic ids per Minecraft jar found offline."""
 
     def __init__(self, jars: list) -> None:
         self.lines = {}
@@ -406,6 +424,8 @@ class Vanilla:
             try:
                 with zipfile.ZipFile(jar) as z:
                     names = z.namelist()
+                    lang_file = "assets/minecraft/lang/en_us.json"
+                    words = json.loads(z.read(lang_file)) if lang_file in names else {}
             except (OSError, zipfile.BadZipFile):
                 continue
             items = {n[len("assets/minecraft/items/"):-5] for n in names
@@ -416,8 +436,12 @@ class Vanilla:
             advancements = set()
             for prefix in ("data/minecraft/advancement/", "data/minecraft/advancements/"):
                 advancements |= {n[len(prefix):-5] for n in names if n.startswith(prefix) and n.endswith(".json")}
+            blocks = {n[len("assets/minecraft/blockstates/"):-5] for n in names
+                      if n.startswith("assets/minecraft/blockstates/") and n.endswith(".json")}
+            entities = {k[len("entity.minecraft."):] for k in words if k.startswith("entity.minecraft.")}
+            stats = {k[len("stat.minecraft."):] for k in words if k.startswith("stat.minecraft.")}
             if items:
-                self.lines[mc_version_of(jar)] = (items, advancements)
+                self.lines[mc_version_of(jar)] = (items, advancements, blocks, entities, stats)
 
     def present(self) -> bool:
         return bool(self.lines)
@@ -793,6 +817,85 @@ def check_citations(rep, repo: str, trophies: dict, collections: dict) -> int:
     return len(rows)
 
 
+def check_seasons(rep, roots, lang, vanilla, siblings) -> tuple:
+    """The Trophy Season challenges and best-time records this mod ships."""
+    counts = []
+    for directory, infix, known in ((CHALLENGE_DIR, "", CHALLENGE_KEYS), (TIME_DIR, "time.", TIME_KEYS)):
+        n = 0
+        for ident, file, _ in list_data(roots, directory):
+            where = f"{directory.rsplit('/', 1)[1][:-1]} {ident}"
+            data = read_json(rep, file, where)
+            if data is None:
+                continue
+            n += 1
+            for key in sorted(set(data) - known):
+                rep.error(where, f"unknown key '{key}'")
+            ns, path = ident.split(":", 1)
+            title = data.get("title", "season." + ns + "." + infix + path.replace("/", "."))
+            if title not in lang:
+                rep.error(where, f"lang key {title} is missing")
+            check_icon(rep, where, need_id(rep, where, data, "icon"), vanilla, siblings)
+            mods = data.get("requires_mods", [])
+            if not isinstance(mods, list) or not all(isinstance(m, str) and MOD_ID.fullmatch(m) for m in mods):
+                rep.error(where, "'requires_mods' must be a list of mod ids")
+                mods = []
+            if directory == TIME_DIR:
+                need_id(rep, where, data, "deed")
+            else:
+                check_challenge(rep, where, data, mods, vanilla)
+        counts.append(n)
+    return tuple(counts)
+
+
+def check_challenge(rep, where, data, mods, vanilla) -> None:
+    counted = "stat_type" in data or "stats" in data
+    if ("deed" in data) == counted:
+        rep.error(where, "a challenge counts either a deed or statistics")
+    if "deed" in data:
+        need_id(rep, where, data, "deed")
+    steps = data.get("steps")
+    if not (isinstance(steps, list) and len(steps) == 3 and all(is_whole(s, 1, 1_000_000_000) for s in steps)
+            and steps[0] < steps[1] < steps[2]):
+        rep.error(where, "'steps' must be three rising whole numbers")
+        steps = None
+    if not is_whole(data.get("per", 1), 1, 1_000_000):
+        rep.error(where, "'per' must be a whole number from 1 to 1,000,000")
+    daily = data.get("daily", 0)
+    if not is_whole(daily, 0, 1_000_000_000):
+        rep.error(where, "'daily' must be a whole number, 0 for no limit")
+    elif steps and (daily == 0 or steps[2] > daily * 28):
+        rep.error(where, "the daily limit has to allow the gold step within 28 days")
+    elif steps and steps[2] <= daily * (MIN_GOLD_DAYS - 1):
+        rep.error(where, f"the gold step has to take at least {MIN_GOLD_DAYS} days")
+    if not counted:
+        return
+    stat_type = need_id(rep, where, data, "stat_type")
+    stats = data.get("stats")
+    if not isinstance(stats, list) or not 1 <= len(stats) <= MAX_CHALLENGE_STATS:
+        rep.error(where, f"'stats' must be a list of 1 to {MAX_CHALLENGE_STATS} ids")
+        return
+    if len(set(map(str, stats))) != len(stats):
+        rep.error(where, "a statistic is listed twice and would count double")
+    if stat_type not in STAT_KINDS:
+        rep.error(where, f"unknown statistic type {stat_type}")
+        return
+    for raw in stats:
+        ident = parse_id(raw)
+        if ident is None:
+            rep.error(where, f"'{raw}' is not a valid identifier")
+            continue
+        ns, path = ident.split(":", 1)
+        if ident in IDLE_STATS:
+            rep.error(where, f"statistic {ident} rewards idle time")
+        if ns != "minecraft":
+            if ns not in mods:
+                rep.error(where, f"statistic {ident} needs '{ns}' in 'requires_mods'")
+        elif vanilla.present():
+            missing = vanilla.missing_lines(path, STAT_KINDS[stat_type])
+            if missing:
+                rep.error(where, f"statistic {stat_type} {ident} does not exist on MC {', '.join(missing)}")
+
+
 def check_quest_pack(rep, roots, lang):
     """The quest pack's keys and links (NeroQuests validates the codecs itself)."""
     quests, chapters = {}, {}
@@ -840,6 +943,7 @@ def validate(repo: str, siblings_dir: str | None, jars: list) -> tuple:
     sibs = Siblings(siblings_dir, "nerotrophies", repo)
     check_catalogue(rep, trophies, collections, lang, load_trims(repo), vanilla, sibs)
     check_citations(rep, repo, trophies, collections)
+    rep.seasons = check_seasons(rep, roots, lang, vanilla, sibs)
     quest_counts = check_quest_pack(rep, roots, lang)
     return rep, trophies, collections, quest_counts, vanilla
 
@@ -862,6 +966,7 @@ def main(argv=None) -> int:
     hidden = sum(1 for d in trophies.values() if d["hidden"])
     print(f"Trophies: {len(trophies)} ({', '.join(f'{k} {v}' for k, v in tiers.items())}; hidden {hidden})")
     print(f"Collections: {len(collections)}; quest pack: {n_chapters} chapter(s), {n_quests} quest(s)")
+    print(f"Trophy Seasons: {rep.seasons[0]} challenge(s), {rep.seasons[1]} best-time record(s)")
     print(f"Vanilla jars: {', '.join(sorted(vanilla.lines, key=version_key)) or 'none'}")
     for msg in rep.errors:
         print(f"ERROR   {msg}")

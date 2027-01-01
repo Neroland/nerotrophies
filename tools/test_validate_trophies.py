@@ -87,6 +87,36 @@ class ValidatorTest(unittest.TestCase):
         self.assertEqual(rep.errors, [])
         self.assertGreater(len(trophies), 0)
         self.assertGreater(len(collections), 0)
+        self.assertGreaterEqual(rep.seasons[0], v.MIN_CHALLENGES)
+
+    def add_challenge(self, **extra):
+        data = {"icon": "minecraft:stone", "stat_type": "minecraft:custom", "stats": ["minecraft:jump"],
+                "steps": [10, 50, 200], "daily": 40}
+        data.update(extra)
+        write(self.fx.repo, f"{DATA}/{v.CHALLENGE_DIR}/test.json", {k: x for k, x in data.items() if x is not None})
+        self.fx.lang["season.nerotrophies.test"] = "Test"
+
+    def test_season_challenge(self):
+        self.add_challenge()
+        rep = self.fx.run()
+        self.assertEqual(rep.errors, [])
+        self.assertEqual(rep.seasons, (1, 0))
+
+    def test_season_challenge_mistakes(self):
+        for extra, text in (({"steps": [10, 5, 200]}, "three rising"), ({"daily": 200}, "at least 3 days"),
+                            ({"daily": 0}, "within 28 days"), ({"deed": "nerotrophies:x"}, "either a deed"),
+                            ({"stats": ["nerofoo:x"]}, "requires_mods"), ({"stats": ["minecraft:play_time"]}, "idle time"),
+                            ({"stats": ["jump", "jump"]}, "count double"), ({"stat_type": "minecraft:mind"}, "statistic type"),
+                            ({"title": "season.other"}, "lang key season.other"), ({"step": 1}, "unknown key")):
+            with self.subTest(text):
+                self.add_challenge(**extra)
+                self.assertErrorContains(self.fx.run(), text)
+
+    def test_season_time_needs_a_deed(self):
+        write(self.fx.repo, f"{DATA}/{v.TIME_DIR}/lap.json", {"icon": "minecraft:clock"})
+        rep = self.fx.run()
+        self.assertErrorContains(rep, "season.nerotrophies.time.lap")
+        self.assertErrorContains(rep, "deed")
 
     def test_schema_errors(self):
         self.fx.add_trophy("minecraft/bad_tier", trophy(tier="platinum", trigger=adv("story/c")))

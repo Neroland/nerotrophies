@@ -1,5 +1,6 @@
 package za.co.neroland.nerotrophies.link;
 
+import za.co.neroland.nerotrophies.season.SeasonAwards;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Deque;
@@ -89,7 +90,7 @@ public final class TrophyLinkEvents {
         boolean news = event.source() == AwardSource.LIVE || event.source() == AwardSource.API;
         TrophyDefinitions.Snapshot defs = env.definitions();
         if (news) {
-            TrophyDefinition d = defs.trophies().get(event.trophy());
+            TrophyDefinition d = SeasonAwards.find(defs, event.trophy()).orElse(null);
             if (d != null) {
                 send(env, event.player(), trophyPayload(d, env.text(), env.nowMillis()));
             }

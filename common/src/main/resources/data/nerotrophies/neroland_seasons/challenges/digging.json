@@ -1,0 +1,26 @@
+{
+  "icon": "minecraft:iron_shovel",
+  "stat_type": "minecraft:mined",
+  "stats": [
+    "minecraft:dirt",
+    "minecraft:grass_block",
+    "minecraft:coarse_dirt",
+    "minecraft:rooted_dirt",
+    "minecraft:podzol",
+    "minecraft:mycelium",
+    "minecraft:mud",
+    "minecraft:clay",
+    "minecraft:sand",
+    "minecraft:red_sand",
+    "minecraft:gravel",
+    "minecraft:soul_sand",
+    "minecraft:soul_soil",
+    "minecraft:snow_block"
+  ],
+  "steps": [
+    150,
+    700,
+    2200
+  ],
+  "daily": 440
+}

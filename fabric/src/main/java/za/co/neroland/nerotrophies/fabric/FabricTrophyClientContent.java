@@ -21,6 +21,7 @@ import za.co.neroland.nerotrophies.client.render.CabinetRenderer;
 import za.co.neroland.nerotrophies.client.render.DisplayTints;
 import za.co.neroland.nerotrophies.client.render.PedestalRenderer;
 import za.co.neroland.nerotrophies.client.render.PlaqueRenderer;
+import za.co.neroland.nerotrophies.client.render.SeasonPanelRenderer;
 import za.co.neroland.nerotrophies.client.render.TrophyRenderClient;
 import za.co.neroland.nerotrophies.client.render.TrophyRenderer;
 import za.co.neroland.nerotrophies.client.screen.TrophyCabinetScreen;
@@ -49,6 +50,7 @@ public final class FabricTrophyClientContent {
         blockEntityRenderer(ModBlockEntities.TROPHY_CABINET.get(), ctx -> new CabinetRenderer());
         blockEntityRenderer(ModBlockEntities.WALL_CABINET.get(), ctx -> new CabinetRenderer());
         blockEntityRenderer(ModBlockEntities.TROPHY_PLAQUE.get(), ctx -> new PlaqueRenderer());
+        blockEntityRenderer(ModBlockEntities.SEASON_PANEL.get(), ctx -> new SeasonPanelRenderer());
         menuScreen(ModMenuTypes.TROPHY_CABINET.get(), TrophyCabinetScreen::new);
         menuScreen(ModMenuTypes.WALL_CABINET.get(), TrophyCabinetScreen::new);
         net.minecraft.core.Registry.register(
@@ -61,6 +63,7 @@ public final class FabricTrophyClientContent {
         BlockEntityRendererRegistry.register(ModBlockEntities.TROPHY_CABINET.get(), ctx -> new CabinetRenderer());
         BlockEntityRendererRegistry.register(ModBlockEntities.WALL_CABINET.get(), ctx -> new CabinetRenderer());
         BlockEntityRendererRegistry.register(ModBlockEntities.TROPHY_PLAQUE.get(), ctx -> new PlaqueRenderer());
+        BlockEntityRendererRegistry.register(ModBlockEntities.SEASON_PANEL.get(), ctx -> new SeasonPanelRenderer());
         MenuScreens.register(ModMenuTypes.TROPHY_CABINET.get(), TrophyCabinetScreen::new);
         MenuScreens.register(ModMenuTypes.WALL_CABINET.get(), TrophyCabinetScreen::new);
         *///?}

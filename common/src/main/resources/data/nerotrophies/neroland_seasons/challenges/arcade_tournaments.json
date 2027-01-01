@@ -1,0 +1,16 @@
+{
+  "icon": "minecraft:nether_star",
+  "requires_mods": [
+    "neroarcade"
+  ],
+  "stat_type": "minecraft:custom",
+  "stats": [
+    "neroarcade:tournaments_won"
+  ],
+  "steps": [
+    1,
+    3,
+    6
+  ],
+  "daily": 2
+}

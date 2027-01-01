@@ -100,6 +100,7 @@ public final class TrophyEraser implements PlayerDataEraser {
         if (server != null) {
             EngineHooks.names().invalidate(server, tokens);
         }
+        za.co.neroland.nerotrophies.season.SeasonEngine.changed();
         TrophyEvents.fireRecordErased(new TrophyEvents.RecordErased(player));
         if (server != null) {
             ServerPlayer online = server.getPlayerList().getPlayer(player);

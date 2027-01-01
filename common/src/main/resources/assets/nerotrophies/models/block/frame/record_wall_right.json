@@ -1,0 +1,80 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "nerotrophies:block/record_wall",
+    "panel": "nerotrophies:block/record_wall",
+    "fittings": "nerotrophies:block/season_fittings"
+  },
+  "elements": [
+    {
+      "name": "frame right",
+      "from": [
+        0,
+        0,
+        14
+      ],
+      "to": [
+        1,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#fittings",
+          "uv": [
+            2.0,
+            10.0,
+            3.0,
+            16.0
+          ]
+        },
+        "east": {
+          "texture": "#fittings",
+          "uv": [
+            0.0,
+            4.5,
+            16.0,
+            5.0
+          ]
+        },
+        "west": {
+          "texture": "#fittings",
+          "uv": [
+            0.0,
+            4.5,
+            16.0,
+            5.0
+          ]
+        },
+        "up": {
+          "texture": "#fittings",
+          "uv": [
+            0.0,
+            4.5,
+            1.0,
+            5.0
+          ]
+        },
+        "down": {
+          "texture": "#fittings",
+          "uv": [
+            0.0,
+            4.5,
+            1.0,
+            5.0
+          ]
+        },
+        "south": {
+          "texture": "#fittings",
+          "uv": [
+            0.0,
+            4.5,
+            16.0,
+            5.0
+          ],
+          "cullface": "south"
+        }
+      }
+    }
+  ]
+}

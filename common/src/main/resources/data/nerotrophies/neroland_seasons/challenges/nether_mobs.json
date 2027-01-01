@@ -1,0 +1,19 @@
+{
+  "icon": "minecraft:blaze_rod",
+  "stat_type": "minecraft:killed",
+  "stats": [
+    "minecraft:blaze",
+    "minecraft:ghast",
+    "minecraft:magma_cube",
+    "minecraft:wither_skeleton",
+    "minecraft:hoglin",
+    "minecraft:piglin",
+    "minecraft:piglin_brute"
+  ],
+  "steps": [
+    5,
+    25,
+    80
+  ],
+  "daily": 16
+}

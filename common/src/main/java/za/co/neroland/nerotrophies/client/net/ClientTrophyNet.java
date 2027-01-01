@@ -9,6 +9,10 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.resources.Identifier;
 
 import za.co.neroland.nerotrophies.client.name.ClientTrophyNames;
+import za.co.neroland.nerotrophies.network.SeasonActionPayload;
+import za.co.neroland.nerotrophies.network.SeasonBoardPayload;
+import za.co.neroland.nerotrophies.network.SeasonNoticePayload;
+import za.co.neroland.nerotrophies.network.SeasonPayload;
 import za.co.neroland.nerotrophies.network.AwardToastPayload;
 import za.co.neroland.nerotrophies.network.BookRefreshPayload;
 import za.co.neroland.nerotrophies.network.ClaimPayload;
@@ -75,6 +79,11 @@ public final class ClientTrophyNet {
         }
     }
 
+    /** A button on the Season Board's screen. */
+    public static void season(SeasonActionPayload payload) {
+        send(payload);
+    }
+
     /** Listen for award toasts (earner only; client thread). */
     public static void onAwardToast(Consumer<AwardToastPayload> listener) {
         TOASTS.add(listener);
@@ -107,6 +116,21 @@ public final class ClientTrophyNet {
         ClientTrophyRecord.apply(payload);
     }
 
+    public static void handle(SeasonPayload payload) {
+        bind();
+        ClientSeason.set(payload);
+    }
+
+    public static void handle(SeasonBoardPayload payload) {
+        bind();
+        ClientSeason.board(payload);
+    }
+
+    public static void handle(SeasonNoticePayload payload) {
+        bind();
+        ClientSeason.notice(payload);
+    }
+
     public static void handle(AwardToastPayload payload) {
         bind();
         for (Consumer<AwardToastPayload> l : TOASTS) {
@@ -116,6 +140,7 @@ public final class ClientTrophyNet {
 
     /** The client left a server (loader disconnect hooks): forget every name and the record. */
     public static void disconnected() {
+        ClientSeason.clear();
         ClientTrophyNames.clear();
         ClientTrophyRecord.clear();
     }

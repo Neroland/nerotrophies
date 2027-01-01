@@ -171,6 +171,20 @@ class CheckAssetsTest(unittest.TestCase):
         self.assertEqual(k.particles, ["spark"])
         self.assertEqual(k.trims, ["standard", "gold"])
 
+    def test_miniatures_registered_in_a_loop(self):
+        self.fx.java(REG + "/TrophyIds.java", TROPHY_IDS.replace(
+            '"book";', '"book";\n    public static final String MEDAL = "medal";\n    public static final String CUP = "cup";'))
+        self.fx.java(REG + "/ModItems.java", MOD_ITEMS + """
+            List<X> miniatures() {
+                List<String> ids = new ArrayList<>(List.of(TrophyIds.MEDAL));
+                CrewLook.COLOURS.forEach(c -> ids.add(TrophyIds.CUP + "_" + c.id()));
+            }""")
+        self.fx.java(c.CREW_LOOK, 'List.of(new Colour("red", 0xD6424A), new Colour("blue", 0x4A7FE0))')
+        k = c.Checker(self.fx.repo, siblings=False, checklist=[])
+        k.read_registries()
+        self.assertEqual(k.items, ["lamp", "book", "medal", "cup_red", "cup_blue"])
+        self.assertError(self.fx.run(), "cup_blue")
+
     def test_missing_blockstate(self):
         self.fx.remove(A + "/blockstates/lamp.json")
         self.assertError(self.fx.run(), "blockstate missing: " + A + "/blockstates/lamp.json")

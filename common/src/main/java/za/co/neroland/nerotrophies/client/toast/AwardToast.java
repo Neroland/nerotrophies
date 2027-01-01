@@ -210,7 +210,7 @@ public final class AwardToast {
 
     private Component line2() {
         if (this.kind == AwardToastPayload.KIND_TROPHY) {
-            return Component.translatable(TrophyLook.titleKey(this.id));
+            return TrophyLook.title(this.id);
         }
         if (this.kind == AwardToastPayload.KIND_COLLECTION) {
             return Component.translatable(TrophyLook.collectionTitleKey(this.id));

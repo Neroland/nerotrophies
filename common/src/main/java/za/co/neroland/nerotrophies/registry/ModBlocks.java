@@ -19,6 +19,8 @@ import za.co.neroland.nerolandcore.registry.RegistrationProvider.RegistryEntry;
 import za.co.neroland.nerotrophies.NeroTrophiesCommon;
 import za.co.neroland.nerotrophies.block.DisplayPedestalBlock;
 import za.co.neroland.nerotrophies.block.DisplayProps;
+import za.co.neroland.nerotrophies.block.RecordWallBlock;
+import za.co.neroland.nerotrophies.block.SeasonBoardBlock;
 import za.co.neroland.nerotrophies.block.TrophyBlock;
 import za.co.neroland.nerotrophies.block.TrophyCabinetBlock;
 import za.co.neroland.nerotrophies.block.TrophyPlaqueBlock;
@@ -26,8 +28,8 @@ import za.co.neroland.nerotrophies.block.TrophySpotlightBlock;
 import za.co.neroland.nerotrophies.block.WallCabinetBlock;
 
 /**
- * NeroTrophies' six blocks (ids fixed by the owner on 2026-11-17): the trophy, the Display Pedestal, the Trophy and
- * Wall Cabinets, the Trophy Plaque and the Trophy Spotlight. The four tintable ones emit their finish's light
+ * NeroTrophies' blocks: the trophy, the Display Pedestal, the Trophy and
+ * Wall Cabinets, the Trophy Plaque, the Trophy Spotlight, and for Trophy Seasons the Season Board and the Record Wall. The four tintable ones emit their finish's light
  * ({@link DisplayProps#GLOW}); the spotlight emits 14.
  */
 public final class ModBlocks {
@@ -54,6 +56,9 @@ public final class ModBlocks {
             /*key -> new TrophySpotlightBlock(PropertiesCompat.block(key).strength(0.8F).sound(SoundType.METAL)
             *///?}
                     .noOcclusion().lightLevel(state -> 14)));
+
+    public static final RegistryEntry<Block> SEASON_BOARD = display(TrophyIds.SEASON_BOARD, SeasonBoardBlock::new);
+    public static final RegistryEntry<Block> RECORD_WALL = display(TrophyIds.RECORD_WALL, RecordWallBlock::new);
 
     private ModBlocks() {
     }

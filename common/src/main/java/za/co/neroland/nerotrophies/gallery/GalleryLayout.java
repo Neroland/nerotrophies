@@ -24,11 +24,15 @@ import za.co.neroland.nerotrophies.gallery.GalleryPiece.Sign;
 import za.co.neroland.nerotrophies.gallery.GalleryPiece.Solid;
 import za.co.neroland.nerotrophies.gallery.GalleryPiece.Spotlight;
 import za.co.neroland.nerotrophies.registry.TrophyIds;
+import za.co.neroland.nerotrophies.season.CrewLook;
+import za.co.neroland.nerotrophies.season.Medal;
+import za.co.neroland.nerotrophies.season.SeasonAwards;
 
 /**
  * Lays out the trophy hall: a lobby (demo plates, tier row, plate states) behind the entrance,
  * then three aisles sharing walls. Aisles 1 and 2 hold one bay per Book category, each next bay in the shortest of the
- * four bay rows; aisle 3 holds the collections wall, every finish and trim, and the specimens. Pure.
+ * four bay rows; aisle 3 holds the collections wall, every finish and trim, the specimens and the
+ * Trophy Season blocks. Pure.
  */
 public final class GalleryLayout {
 
@@ -393,7 +397,7 @@ public final class GalleryLayout {
                     Optional.empty(), false, pair));
         }
         this.put(g0 + 5, wallW[1], 1, wallSign(Face.LEFT, key("specimen.wall_cabinets")));
-        int last = lf + FINISHES.size();
+        int last = this.season(Math.max(lf + FINISHES.size(), g0 + 7) + 1, wallW);
         this.put(last, centre, 1, new Pedestal(Face.TO_ENTRANCE, Optional.empty(), Optional.empty(), true));
         this.put(last, centre, 3, wallSign(Face.TO_ENTRANCE, key("specimen.any_item.1"),
                 key("specimen.any_item.2")));
@@ -408,6 +412,35 @@ public final class GalleryLayout {
             this.put(last, w, 2, wallSign(Face.TO_ENTRANCE, finishName(finish)));
         }
         return last + 1;
+    }
+
+    /** H. Trophy Seasons: a Record Wall, the Season Board, the three medals and three Crew Cups. Returns its end. */
+    private int season(int l0, int[] wallW) {
+        for (int i = 0; i < 3; i++) {
+            this.put(l0 + i, wallW[0], 2, new GalleryPiece.RecordTile(Face.RIGHT));
+            this.put(l0 + i, wallW[0], 3, new GalleryPiece.RecordTile(Face.RIGHT));
+        }
+        this.put(l0 + 1, wallW[0], 1, wallSign(Face.RIGHT, key("season.records.1"), key("season.records.2")));
+        this.put(l0 + 1, wallW[0], 4, new Spotlight(Face.RIGHT));
+        this.put(l0 + 1, wallW[1], 2, new GalleryPiece.SeasonBoard(Face.LEFT));
+        this.put(l0 + 1, wallW[1], 1, wallSign(Face.LEFT, key("season.board.1"), key("season.board.2")));
+        this.put(l0 + 1, wallW[1], 4, new Spotlight(Face.LEFT));
+        Medal[] medals = Medal.values();
+        for (int i = 0; i < medals.length; i++) {
+            int l = l0 + 4 + 2 * i;
+            this.award(l, wallW[0], Face.RIGHT, SeasonAwards.medalId(1, medals[i]),
+                    key("season.medal." + medals[i].id()));
+            this.award(l, wallW[1], Face.LEFT, SeasonAwards.cupId(1, CrewLook.COLOURS.get(3 * i).id(),
+                    CrewLook.NAMES.get(i)), key("season.cup"), GalleryText.of(CrewLook.nameKey(CrewLook.NAMES.get(i))));
+        }
+        return l0 + 4 + 2 * medals.length;
+    }
+
+    private void award(int l, int w, Face face, Identifier award, GalleryText... lines) {
+        this.put(l, w, 1, new Pedestal(face, Optional.empty(),
+                Optional.of(new TrophyStamp(award, TrophyStamp.GALLERY_TOKEN)), false));
+        this.put(l, w, 3, wallSign(face, lines));
+        this.put(l, w, 4, new Spotlight(face));
     }
 
     private static List<TrophyStamp> members(List<Identifier> members, int cabinet, int count) {

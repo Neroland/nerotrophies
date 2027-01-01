@@ -59,7 +59,8 @@ public final class Announcements {
     /** The trophy title with its description on hover. No coordinates, no dimension. */
     public static MutableComponent title(TrophyDefinition definition) {
         Component hover = Component.translatable(definition.description());
-        return Component.translatable(definition.title()).withStyle(style -> style.withHoverEvent(
+        return za.co.neroland.nerotrophies.season.SeasonAwards.title(definition.id())
+                .orElseGet(() -> Component.translatable(definition.title())).withStyle(style -> style.withHoverEvent(
                 //? if >=1.21.5 {
                 new HoverEvent.ShowText(hover)));
                 //?} else {

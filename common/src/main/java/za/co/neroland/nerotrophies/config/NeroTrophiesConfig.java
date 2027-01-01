@@ -10,6 +10,7 @@ import za.co.neroland.nerolandcore.config.ConfigValue;
 import za.co.neroland.nerolandcore.trophy.TrophyTier;
 
 import za.co.neroland.nerotrophies.NeroTrophiesCommon;
+import za.co.neroland.nerotrophies.season.SeasonRules;
 
 /**
  * NeroTrophies config schema, built on Neroland Core's config framework (file {@code config/nerotrophies.properties},
@@ -66,6 +67,23 @@ public final class NeroTrophiesConfig {
     private static final ConfigValue<Integer> COINS_NERO = SCHEMA.intRange(
             "coinsNero", 200, 0, 10_000, true, "coin reward for a nero trophy (when rewardsEnabled)");
 
+    // ---- Trophy Seasons. All server-authoritative. ----------------------------------------
+
+    private static final ConfigValue<Integer> SEASON_DAYS = SCHEMA.intRange(
+            "seasonDays", SeasonRules.DEFAULT_DAYS, SeasonRules.MIN_DAYS, SeasonRules.MAX_DAYS, true,
+            "real days a Trophy Season lasts. An operator starts the first one at a Season Board or with "
+                    + "/nerotrophies season start");
+    private static final ConfigValue<Boolean> SEASON_REPEAT = SCHEMA.bool(
+            "seasonRepeat", true, true,
+            "start the next Trophy Season by itself one week after the last one ended");
+    private static final ConfigValue<String> SEASON_EXCLUDE = SCHEMA.string(
+            "seasonExclude", "", true,
+            "comma-separated mod ids or challenge ids that a new Trophy Season never draws");
+    private static final ConfigValue<Integer> SEASON_COINS = SCHEMA.intRange(
+            "seasonMedalCoins", 0, 0, 10_000, true,
+            "coins paid for a season medal when rewardsEnabled is on: this many for bronze, twice for silver, "
+                    + "three times for gold; 0 for none");
+
     private NeroTrophiesConfig() {
     }
 
@@ -114,6 +132,28 @@ public final class NeroTrophiesConfig {
 
     public static int pollIntervalTicks() {
         return POLL_INTERVAL.get();
+    }
+
+    public static int seasonDays() {
+        return SEASON_DAYS.get();
+    }
+
+    public static boolean seasonRepeat() {
+        return SEASON_REPEAT.get();
+    }
+
+    /** Whether the server owner leaves this mod id or challenge id out of new seasons. */
+    public static boolean seasonExcludes(String id) {
+        for (String part : SEASON_EXCLUDE.get().split(",")) {
+            if (part.strip().equalsIgnoreCase(id)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public static int seasonMedalCoins() {
+        return SEASON_COINS.get();
     }
 
     public static boolean rewardsEnabled() {

@@ -1,0 +1,16 @@
+{
+  "icon": "minecraft:firework_rocket",
+  "requires_mods": [
+    "neroarcade"
+  ],
+  "stat_type": "minecraft:custom",
+  "stats": [
+    "neroarcade:matches_won"
+  ],
+  "steps": [
+    3,
+    15,
+    40
+  ],
+  "daily": 8
+}

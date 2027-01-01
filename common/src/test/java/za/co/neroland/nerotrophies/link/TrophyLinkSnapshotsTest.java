@@ -26,6 +26,10 @@ import za.co.neroland.nerotrophies.TestDefs;
 import za.co.neroland.nerotrophies.data.TrophyState;
 import za.co.neroland.nerotrophies.engine.TriggerEvaluator;
 import za.co.neroland.nerotrophies.network.RecordBuilder;
+import za.co.neroland.nerotrophies.season.ChallengeDefinition;
+import za.co.neroland.nerotrophies.season.CrewLook;
+import za.co.neroland.nerotrophies.season.Season;
+import za.co.neroland.nerotrophies.season.SeasonService;
 
 /** The link module reads the requester's own record only and never leaks a hidden trophy it has not earned. */
 class TrophyLinkSnapshotsTest {
@@ -176,5 +180,36 @@ class TrophyLinkSnapshotsTest {
                 provider(state()).snapshot(A, "leaderboard", Map.of()).get("error").getAsString());
         assertEquals("UNAVAILABLE",
                 new TrophyLinkSnapshots(() -> null).snapshot(A, "trophies", Map.of()).get("error").getAsString());
+    }
+
+    @Test
+    void theSeasonSectionHoldsOnlyTheRequestersOwnCounts() {
+        long start = 20_000L * 86_400_000L;
+        TrophyState s = state();
+        List<ChallengeDefinition> pool = new java.util.ArrayList<>();
+        for (int i = 0; i < 12; i++) {
+            pool.add(new ChallengeDefinition(TestDefs.id("c" + i), "season.test", TestDefs.id("icon"), List.of(),
+                    Optional.of(TestDefs.id("deed_" + i)), Optional.empty(), List.of(), 1, List.of(1, 3, 10), 4));
+        }
+        JsonObject none = SeasonLinkSnapshot.season(s, A, TEXT, start);
+        assertFalse(none.get("running").getAsBoolean());
+        Season season = SeasonService.start(s, pool, 28, start, new java.util.Random(7L)).orElseThrow();
+        SeasonService.join(s, A);
+        SeasonService.deed(s, A, season.challenges().get(0).deed().orElseThrow(), 4, start);
+        SeasonService.createCrew(s, A, "comets", CrewLook.COLOURS.get(0).id(), start, new java.util.Random(7L));
+
+        JsonObject own = SeasonLinkSnapshot.season(s, A, TEXT, start);
+        assertEquals(12, own.getAsJsonArray("challenges").size());
+        assertEquals(2, own.get("points").getAsInt());
+        assertEquals(1, own.getAsJsonObject("crew").get("members").getAsInt());
+        JsonObject other = SeasonLinkSnapshot.season(s, B, TEXT, start);
+        assertFalse(other.get("joined").getAsBoolean());
+        assertFalse(other.has("points") || other.has("crew"));
+        for (JsonObject o : List.of(own, other)) {
+            String text = o.toString();
+            assertFalse(text.contains("Alice") || text.contains(A.toString()), "no name or id");
+            assertFalse(text.contains("\"code\""), "the crew code stays in the game");
+        }
+        assertFalse(s.hasRecord(B), "asking stores nothing");
     }
 }

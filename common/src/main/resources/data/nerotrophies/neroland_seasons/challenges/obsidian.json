@@ -1,0 +1,14 @@
+{
+  "icon": "minecraft:obsidian",
+  "stat_type": "minecraft:mined",
+  "stats": [
+    "minecraft:obsidian",
+    "minecraft:crying_obsidian"
+  ],
+  "steps": [
+    5,
+    25,
+    80
+  ],
+  "daily": 16
+}

@@ -27,6 +27,6 @@ class FinishRulesTest {
         assertEquals("standard", Trims.byId("gone_from_the_pack").id());
         assertEquals(0, Trims.indexOf("gone_from_the_pack"));
         assertEquals(TrimStyle.PRISM, Trims.byId("prism").style());
-        assertEquals(12, Trims.ALL.size());
+        assertEquals(16, Trims.ALL.size());
     }
 }

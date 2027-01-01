@@ -1,0 +1,15 @@
+{
+  "icon": "minecraft:amethyst_shard",
+  "stat_type": "minecraft:mined",
+  "stats": [
+    "minecraft:glowstone",
+    "minecraft:amethyst_block",
+    "minecraft:amethyst_cluster"
+  ],
+  "steps": [
+    10,
+    50,
+    150
+  ],
+  "daily": 30
+}

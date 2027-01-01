@@ -1,0 +1,13 @@
+{
+  "icon": "minecraft:ender_pearl",
+  "stat_type": "minecraft:killed",
+  "stats": [
+    "minecraft:enderman"
+  ],
+  "steps": [
+    3,
+    12,
+    40
+  ],
+  "daily": 8
+}

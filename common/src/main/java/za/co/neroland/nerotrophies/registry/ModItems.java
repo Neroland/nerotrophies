@@ -1,5 +1,7 @@
 package za.co.neroland.nerotrophies.registry;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.function.Supplier;
 
 import net.minecraft.core.registries.Registries;
@@ -14,6 +16,7 @@ import za.co.neroland.nerolandcore.registry.RegistrationProvider.RegistryEntry;
 import za.co.neroland.nerotrophies.NeroTrophiesCommon;
 import za.co.neroland.nerotrophies.block.TrophyBookItem;
 import za.co.neroland.nerotrophies.block.TrophyItem;
+import za.co.neroland.nerotrophies.season.CrewLook;
 
 /**
  * NeroTrophies' items: one trophy item for every trophy (the {@code nerotrophies:trophy} component says which), the
@@ -37,11 +40,30 @@ public final class ModItems {
     public static final RegistryEntry<Item> TROPHY_BOOK = ITEMS.register(TrophyIds.TROPHY_BOOK,
             key -> new TrophyBookItem(PropertiesCompat.item(key).stacksTo(1)));
 
+    public static final RegistryEntry<Item> SEASON_BOARD = block(TrophyIds.SEASON_BOARD, ModBlocks.SEASON_BOARD);
+    public static final RegistryEntry<Item> RECORD_WALL = block(TrophyIds.RECORD_WALL, ModBlocks.RECORD_WALL);
+
+    /**
+     * What season awards look like inside a trophy: three medals, and one Crew Cup for each crew colour. They are never
+     * handed out or crafted; a player gets the trophy that shows one.
+     */
+    public static final List<RegistryEntry<Item>> SEASON_MINIATURES = miniatures();
+
     private ModItems() {
     }
 
     private static RegistryEntry<Item> block(String id, Supplier<Block> block) {
         return ITEMS.register(id, key -> new BlockItem(block.get(), PropertiesCompat.item(key).useBlockDescriptionPrefix()));
+    }
+
+    private static List<RegistryEntry<Item>> miniatures() {
+        List<String> ids = new ArrayList<>(List.of(TrophyIds.BRONZE_MEDAL, TrophyIds.SILVER_MEDAL, TrophyIds.GOLD_MEDAL));
+        CrewLook.COLOURS.forEach(c -> ids.add(TrophyIds.CREW_CUP + "_" + c.id()));
+        List<RegistryEntry<Item>> out = new ArrayList<>();
+        for (String id : ids) {
+            out.add(ITEMS.register(id, key -> new Item(PropertiesCompat.item(key).stacksTo(1))));
+        }
+        return List.copyOf(out);
     }
 
     /** Forces registration and queues the items in NeroTrophies' creative tab (common init step 3). */
@@ -53,5 +75,7 @@ public final class ModItems {
         ModCreativeTab.add(WALL_CABINET::get);
         ModCreativeTab.add(TROPHY_PLAQUE::get);
         ModCreativeTab.add(TROPHY_SPOTLIGHT::get);
+        ModCreativeTab.add(SEASON_BOARD::get);
+        ModCreativeTab.add(RECORD_WALL::get);
     }
 }

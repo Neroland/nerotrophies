@@ -23,11 +23,14 @@ make a new one whenever you want a fresh copy.
 | Trophy Cabinets | Pairs of cabinets joined into wide ones, in three trims | Open one and move the trophies around |
 | Trophy wall | A trophy with its plaque, a replica, and wall cabinets | Look for the difference between the original and the replica |
 | Finishes | Pedestals in six finishes | Use a dye on a pedestal |
+| Trophy Seasons | A Season Board, a Record Wall with made-up records, the medals and the Crew Cups | Use the board |
 
 ![The four trophy tiers](https://raw.githubusercontent.com/Neroland/nerotrophies/main/art/demo/nerotrophies_demo_tiers.png)
 
 ![Trophy Cabinets](https://raw.githubusercontent.com/Neroland/nerotrophies/main/art/demo/nerotrophies_demo_cabinets.png)
 
 ![The trophy wall](https://raw.githubusercontent.com/Neroland/nerotrophies/main/art/demo/nerotrophies_demo_wall.png)
+
+![Trophy Seasons](https://raw.githubusercontent.com/Neroland/nerotrophies/main/art/demo/nerotrophies_demo_season.png)
 
 To see every trophy, tier and trim, an operator can also build the hall with `/nerotrophies gallery`; see [Commands](Commands).

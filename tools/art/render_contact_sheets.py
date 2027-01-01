@@ -18,7 +18,8 @@ import tex_entity  # noqa: E402
 import tex_gui  # noqa: E402
 import tex_items  # noqa: E402
 import tex_trophy  # noqa: E402
-from palette import (DEFAULT_FINISH, GLASS, PANEL, PANEL_EDGE, PRISM_A, PRISM_B, PRISM_MID, RAMPS, REPLICA,  # noqa: E402
+from palette import (CREW_COLOURS, DEFAULT_FINISH, GLASS, PANEL, PANEL_EDGE, PRISM_A, PRISM_B, PRISM_MID,  # noqa: E402
+                     RAMPS, REPLICA,
                      STEEL_DK, TEXT, TEXT_2, TIERS, TRIMS, TROPHY_ACCENT, TROPHY_ACCENT_BRIGHT, rgba, scale as dim)
 from px import Canvas, pixels  # noqa: E402
 
@@ -353,9 +354,50 @@ def sheet_blocks(folder):
     sh.save(folder, "blocks.png")
 
 
+def record_wall_parts(columns, rows, col, row):
+    """Parts of one panel in a wall of columns x rows; col 0 is the viewer's right, row 0 the bottom."""
+    free = {"right": col == 0, "left": col == columns - 1, "down": row == 0, "up": row == rows - 1}
+    parts = ["record_wall"] + ["frame/record_wall_" + side for side, open_ in free.items() if open_]
+    for vertical, side, tag in (("up", "left", "tl"), ("up", "right", "tr"), ("down", "left", "bl"), ("down", "right", "br")):
+        if free[vertical] and free[side]:
+            parts.append("frame/record_wall_corner_" + tag)
+    return parts
+
+
+def record_wall(view, k, columns, rows):
+    quads = []
+    for col in range(columns):
+        for row in range(rows):
+            for name in record_wall_parts(columns, rows, col, row):
+                tx, els = iso.load_model(name)
+                quads += iso.model_quads(tx, els, view, None, offset=(16 * col, 16 * row, 0))
+    return iso.draw(quads, k)
+
+
+def sheet_seasons(folder):
+    """Trophy Seasons: the two wall panels, and every miniature from the front and at an angle."""
+    sh = Sheet(1420, 1010)
+    sh.text(10, 8, "TROPHY SEASONS  board and record wall (front, angled, 3 x 2 joined), miniatures")
+    x = 20
+    for im, label in ((iso.render("season_board", iso.FRONT, 16), "season board"),
+                      (iso.render("season_board", iso.ISO, 12), "angled"),
+                      (record_wall(iso.FRONT, 16, 1, 1), "record wall, alone"),
+                      (record_wall(iso.ISO, 12, 1, 1), "angled")):
+        sh.put(im, x, 30)
+        sh.text(x, 36 + im.height, label)
+        x += im.width + 24
+    sh.put(record_wall(iso.FRONT, 12, 3, 2), 20, 330)
+    sh.put(record_wall(iso.ISO, 11, 3, 2), 640, 330)
+    cups = ["../item/crew_cup_" + c for c in CREW_COLOURS]
+    for i, name in enumerate(["../item/bronze_medal", "../item/silver_medal", "../item/gold_medal"] + cups):
+        for j, view in enumerate((iso.FRONT, iso.ISO)):
+            sh.put(iso.render(name, view, 6), 20 + i * 126, 760 + j * 118)
+    sh.save(folder, "seasons.png")
+
+
 def sheet_trims(folder):
     sh = Sheet(1560, 1010)
-    sh.text(10, 8, "TRIMS  twelve ids on six styles (front and iso); accent is tint index 2")
+    sh.text(10, 8, "TRIMS  sixteen ids on six styles (front and iso); accent is tint index 2")
     x, y = 20, 30
     n = 0
     for style, trims in TRIMS.items():
@@ -371,6 +413,8 @@ def sheet_trims(folder):
             x += 258
             if n % 6 == 0:
                 x, y = 20, y + 200
+    if n % 6:
+        y += 200
     for i, (style, accent) in enumerate((("laurel", 0xD6424A), ("neon", 0xFF3FA4), ("prism", None))):
         tints = {0: rgb(DEFAULT_FINISH), 2: rgb(accent) if accent else (255, 255, 255)}
         im = joined(cabinet_parts("trophy_cabinet", "cabinet", style), iso.FRONT, 8, tints, n=3)
@@ -389,7 +433,8 @@ def sheet_items(folder):
     sprites = tex_items.build()
     order = ["trophy_bronze", "trophy_silver", "trophy_gold", "trophy_nero", "trophy_bronze_replica",
              "trophy_silver_replica", "trophy_gold_replica", "trophy_nero_replica", "trophy_unknown",
-             "trophy_book", "trophy_plaque", "trophy_spotlight"]
+             "trophy_book", "trophy_plaque", "trophy_spotlight", "season_board", "record_wall",
+             "bronze_medal", "silver_medal", "gold_medal"]
     sh = Sheet(len(order) * 84 + 20, 420)
     sh.text(10, 6, "ITEMS  1x, 2x, 4x on a dark and a light slot")
     for half, bg in enumerate(((20, 28, 38, 255), (139, 139, 139, 255))):
@@ -544,7 +589,7 @@ def main(argv):
     only = set(argv[1:])
     for name, fn in (("tiers", sheet_tiers), ("nameplates", sheet_nameplates), ("blocks", sheet_blocks),
                      ("trims", sheet_trims), ("items", sheet_items), ("gui", sheet_gui),
-                     ("entity", sheet_entity)):
+                     ("entity", sheet_entity), ("seasons", sheet_seasons)):
         if not only or name in only:
             fn(folder)
     return 0

@@ -1,0 +1,22 @@
+{
+  "icon": "minecraft:rotten_flesh",
+  "stat_type": "minecraft:killed",
+  "stats": [
+    "minecraft:zombie",
+    "minecraft:husk",
+    "minecraft:drowned",
+    "minecraft:zombie_villager",
+    "minecraft:skeleton",
+    "minecraft:stray",
+    "minecraft:wither_skeleton",
+    "minecraft:zombified_piglin",
+    "minecraft:phantom",
+    "minecraft:zoglin"
+  ],
+  "steps": [
+    20,
+    80,
+    240
+  ],
+  "daily": 48
+}

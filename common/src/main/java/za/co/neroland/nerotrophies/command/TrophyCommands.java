@@ -34,6 +34,7 @@ import za.co.neroland.nerolandcore.trophy.TrophyApi;
 import za.co.neroland.nerolandcore.trophy.TrophyDefinition;
 import za.co.neroland.nerolandcore.trophy.TrophyDefinitions;
 
+import za.co.neroland.nerotrophies.season.SeasonAwards;
 import za.co.neroland.nerotrophies.NeroTrophiesCommon;
 import za.co.neroland.nerotrophies.data.TrophyExport;
 import za.co.neroland.nerotrophies.data.TrophyRecord;
@@ -147,7 +148,7 @@ public final class TrophyCommands {
         int total = defs.trophies().size();
         if (record != null) {
             for (TrophyRecord.Earned e : record.earnedEntries()) {
-                TrophyDefinition def = defs.trophies().get(e.trophy());
+                TrophyDefinition def = SeasonAwards.find(defs, e.trophy()).orElse(null);
                 if (def != null) {
                     shown++;
                 }
@@ -157,7 +158,7 @@ public final class TrophyCommands {
         c.getSource().sendSuccess(() -> Component.translatable("nerotrophies.command.list.header", count, total), false);
         if (record != null) {
             for (TrophyRecord.Earned e : record.earnedEntries()) {
-                TrophyDefinition def = defs.trophies().get(e.trophy());
+                TrophyDefinition def = SeasonAwards.find(defs, e.trophy()).orElse(null);
                 if (def != null) {
                     MutableComponent line = Component.translatable("nerotrophies.command.list.entry",
                             Component.translatable("nerotrophies.tier." + def.tier().getSerializedName()),
@@ -186,7 +187,7 @@ public final class TrophyCommands {
 
     private static int award(CommandContext<CommandSourceStack> c, ServerPlayer target, Identifier trophy) {
         MinecraftServer server = c.getSource().getServer();
-        if (TrophyApi.definition(server, trophy).isEmpty()) {
+        if (SeasonAwards.find(server, trophy).isEmpty()) {
             c.getSource().sendFailure(Component.translatable("nerotrophies.command.unknown_trophy", trophy.toString()));
             return 0;
         }
